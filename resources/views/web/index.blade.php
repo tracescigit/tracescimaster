@@ -310,7 +310,7 @@
           data-transform_in="y:[100%];opacity:0;s:800;"
           data-transform_out="opacity:0;s:300" ;>
           <div class="text-center heading-rp-small" style="transition: none; line-height: 58px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 1px; font-weight: 800; font-size: 50px;">
-            Complete <span style="color:#7a0d7d;">Track &amp; Trace</span> Platform
+            Complete Business Solution<br>From <span style="color:#7a0d7d;">Printing to Traceability</span>
           </div>
         </div>
         <!-- LAYER 3 -->

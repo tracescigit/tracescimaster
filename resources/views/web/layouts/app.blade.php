@@ -99,7 +99,16 @@
   @php
   $year = date('Y');
   @endphp
-
+  <script type="text/javascript">
+    (function(w, s) {
+      var e = document.createElement("script");
+      e.type = "text/javascript";
+      e.async = true;
+      e.src = "https://cdn-in.pagesense.io/js/60098779549/1fe5149f0d9d40079f9e4e3ff21a6947.js";
+      var x = document.getElementsByTagName("script")[0];
+      x.parentNode.insertBefore(e, x);
+    })(window, "script");
+  </script>
 </head>
 
 <body class="home fixed-header">
