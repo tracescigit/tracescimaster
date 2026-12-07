@@ -534,6 +534,7 @@ data-bgrepeat="no-repeat">
 </div>
 ===== END PREVIOUS CAROUSEL HERO ===== --}}
 
+{{-- ===== PREVIOUS VIDEO HERO (commented out; the banner now lives in web/partials/home/banner.blade.php) =====
 <!-- VIDEO HERO STYLES (kept next to the markup so the layout cannot skip them) -->
 <style>
   /* =====================================================================
@@ -1017,6 +1018,10 @@ data-bgrepeat="no-repeat">
     </div>
   </div>
 </section>
+===== END PREVIOUS VIDEO HERO ===== --}}
+
+<!-- BANNER (video hero) -->
+@include('web.partials.home.banner')
 
 <!-- the content -->
 @include('web.partials.home.description')
