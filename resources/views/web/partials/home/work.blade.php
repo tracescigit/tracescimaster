@@ -24,7 +24,7 @@ $blankCard = [
 $workTabs = [
   [
     'id'    => 'wk-machine',
-    'label' => 'MACHINE',
+    'label' => 'Machine',
     'cards' => [
       [
         'title'       => 'Hyperloop',
@@ -69,12 +69,12 @@ $workTabs = [
   ],
   [
     'id'    => 'wk-software',
-    'label' => 'SOFTWARE',
+    'label' => 'Software',
     'cards' => [$blankCard, $blankCard, $blankCard], // replace with real cards later
   ],
   [
     'id'    => 'wk-govt',
-    'label' => 'GOVT',
+    'label' => 'Govt',
     'cards' => [$blankCard, $blankCard, $blankCard], // replace with real cards later
   ],
 ];

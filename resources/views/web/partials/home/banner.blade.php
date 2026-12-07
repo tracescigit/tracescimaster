@@ -67,16 +67,16 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
   }
 
   /* TEXT BOX: the dark frosted panel sits only behind the text and shrinks to fit it.
-     OPACITY: .35 = 35% black. Raise toward .6 for a darker panel. */
+     OPACITY: .6 = 60% black. Raise toward .75 for an even darker panel, lower toward .4 for lighter. */
   #bn26-banner .bn26-textbox {
     width: fit-content;
     max-width: 100%;
     margin: 0 auto 36px; /* space above the buttons */
     padding: 34px 44px 32px;
     border-radius: 16px;
-    background: rgba(0, 0, 0, .35);
+    background: rgba(0, 0, 0, .6);
     border: 1px solid rgba(255, 255, 255, .15);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .3);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
