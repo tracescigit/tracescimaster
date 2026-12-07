@@ -1135,74 +1135,7 @@ data-bgrepeat="no-repeat">
 <!-- Pricing Table -->
 
 <!-- Event Calendar -->
-@if($events->count() > 0)
-<div id="event_calendar" class="padding-content content-section" style="background-color:#fff">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12 col-sm-12 col-xs-12">
-        <div class="riven-heading text-center main-title wow zoomIn" style="margin-top: 0;" data-sr="enter bottom wait 0.3s">
-          <div class="main-shadow-heading">
-            <h2>Events <span>Calendar</span></h2>
-          </div>
-          <h2>Events<span style="color:#7a0d7d" ;> Calendar</span></h2>
-          <p class="text">Save the dates. We would love to see you..</p>
-        </div>
-      </div>
-    </div>
-    <div class="spacer-35"></div>
-    <div class="event-container">
-      <div class="event-contents row">
-
-        @foreach($events as $event)
-        <div class="event-content col-md-6 col-sm-12 col-xs-12">
-          <div class="row row-event">
-
-            <div class="event-box-conner col-md-10 col-sm-10 col-xs-10">
-              <div class="event_post_content bg-gradient">
-
-                <div class="event-thumb">
-                  <img src="{{ Storage::url($event->image_path) }}" class="event-img">
-                </div>
-
-
-                <div class="event-desc">
-                  <h3 class="title-eventpost">
-                    <p class="various fancybox.ajax">
-                      <b style="font-size: larger;color:#222222;">{{$event->name}}</b>
-                    </p>
-                  </h3>
-
-                  <div class="event_post_desc">
-                    <span style="color:#7a0d7d;"><strong>{{ $event->start_date ? \Carbon\Carbon::parse($event->start_date)->format('d-m-Y') : '' }}</strong>
-                      @if($event->end_date)
-                      - <strong>{{ \Carbon\Carbon::parse($event->end_date)->format('d-m-Y') }}</strong></span>
-                    @endif
-                    <br>
-                    <strong>{{ $event->address }}, {{ $event->city }}</strong>
-                  </div>
-                </div>
-
-
-              </div>
-            </div>
-
-            <div class="event-box-center col-md-2 col-sm-2 col-xs-2">
-              <div class="event_post_date">{{ $event->start_date ? \Carbon\Carbon::parse($event->start_date)->format('d-m-Y') : '' }}</div>
-            </div>
-
-          </div>
-        </div>
-        @endforeach
-
-
-
-      </div>
-    </div>
-  </div>
-  @endif
-  <div class="spacer-100"></div>
-</div>
-</div>
+@include('web.partials.home.events')
 <div id="howitworks" style="background-color: #f5f5f5; margin-top: 50px; ">
     <div class="container">
       <div class="row">
