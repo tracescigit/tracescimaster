@@ -41,9 +41,9 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     inset: 0;
     z-index: 1;
     background: linear-gradient(to bottom,
-        rgba(0, 0, 0, .15) 0%,
-        rgba(0, 0, 0, .4) 50%,
-        rgba(0, 0, 0, .15) 100%);
+        rgba(0, 0, 0, .05) 0%,
+        rgba(0, 0, 0, .05) 50%,
+        rgba(0, 0, 0, .05) 100%);
     pointer-events: none;
   }
 
