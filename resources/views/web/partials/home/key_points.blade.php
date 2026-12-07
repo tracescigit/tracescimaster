@@ -46,11 +46,11 @@
 width: 100%;
 min-height: 90vh;
 min-height: 90dvh;
-background-color: #f5f5f5;
+background-color: #fff;
 color: #101010;
 display: flex;
 flex-direction: column;
-padding: 0px 140px 100px 140px;
+padding: 0px 140px 35px 140px;
 box-sizing: border-box;
 overflow-x: hidden;
 }

@@ -21,7 +21,7 @@
     color: #000000;
     display: flex;
     flex-direction: column;
-    padding: 8px 140px 100px 140px;
+    padding: 0px 140px 100px 140px;
     box-sizing: border-box;
   }
 
