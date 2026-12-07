@@ -3,6 +3,8 @@
      Tab buttons + one full-width image tile per industry.
      The description slides in from the right on hover (or keyboard focus).
      TO ADD / REMOVE A SECTION: edit only the $industryTabs array below.
+     OPTIONAL 'position' per tab: which part of the image to keep if it gets
+     cropped, e.g. 'center top', 'center bottom', 'center 30%'. Default: center.
      ===================================================================== --}}
 @php
 $industryTabs = [
@@ -17,35 +19,28 @@ $industryTabs = [
     'id'          => 'ind-food',
     'label'       => 'Food & Beverages',
     'title'       => 'FOOD & BEVERAGE TRACEABILITY',
-    'image'       => 'dist/images/food.webp',
+    'image'       => 'dist/images/food22.webp',
     'description' => 'Print batch, date and unique codes on labels and packs with high-speed variable data printers, then link every lot to its production and distribution events. Trace products back to the batch in seconds, support recalls, and let consumers scan to check authenticity and connect with your brand.',
-  ],
-  [
-    'id'          => 'ind-agri',
-    'label'       => 'Agriculture & Seeds',
-    'title'       => 'AGRICULTURE & SEED AUTHENTICATION',
-    'image'       => 'dist/images/drink.webp',
-    'description' => 'Protect farmers from fake seeds and agrochemicals with unique codes on every bag and bottle. Dealers and farmers verify products with a simple scan, while you follow stock through distributors and retailers and spot diversion or suspicious scans by region.',
   ],
   [
     'id'          => 'ind-tobacco',
     'label'       => 'Tobacco & Tax Stamps',
     'title'       => 'TOBACCO & TAX STAMP MANAGEMENT',
-    'image'       => 'dist/images/tobacco.webp',
+    'image'       => 'dist/images/cig2.webp',
     'description' => 'Support government tax stamp programmes with regulated code issuance, production monitoring and compliance reporting. Every stamp carries a unique, verifiable identity, helping authorities and enforcement teams check products in the field and reduce illicit trade.',
   ],
   [
     'id'          => 'ind-auto',
     'label'       => 'Automobile',
     'title'       => 'AUTOMOTIVE SPARE PARTS AUTHENTICATION',
-    'image'       => 'dist/images/automobile.webp',
+    'image'       => 'dist/images/auto2.webp',
     'description' => 'Stop counterfeit spare parts reaching workshops and customers. Serialize each part and its packaging, let mechanics and buyers verify genuine parts by scan, and run loyalty and engagement programmes that reward genuine purchases across your dealer network.',
   ],
   [
     'id'          => 'ind-apparel',
     'label'       => 'Apparel',
     'title'       => 'APPAREL BRAND PROTECTION',
-    'image'       => 'dist/images/apprels.webp',
+    'image'       => 'dist/images/apparel2.webp',
     'description' => 'Add unique, scannable identities to tags and labels so customers can confirm a product is genuine. Track goods from factory to store, detect grey-market diversion, and turn every scan into consumer insight and a direct connection with your brand.',
   ],
 ];
@@ -66,29 +61,49 @@ $industryTabs = [
     padding: 0 15px 30px;
   }
 
-  #it26-industries .it26-tab {
+  /* TAB COLOURS: white with black text (no outline); the open tab is purple */
+  #it26-industries .it26-tab,
+  #it26-industries .it26-tab:hover,
+  #it26-industries .it26-tab:focus {
     background: #fff;
-    border: 2px solid #7a0d7d;
-    color: #7a0d7d;
+    border: 2px solid transparent; /* keeps the size equal to the open tab */
+    color: #000;
+    outline: none;
+  }
+
+  #it26-industries .it26-tab.is-active,
+  #it26-industries .it26-tab.is-active:hover,
+  #it26-industries .it26-tab.is-active:focus {
+    background: #7a0d7d;
+    border-color: #7a0d7d;
+    color: #fff;
+  }
+
+  #it26-industries .it26-tab {
     border-radius: 30px;
     padding: 10px 24px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: background .2s ease, color .2s ease;
+    /* SHADOW: raise the last value (.18) for a darker shadow */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+    transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
 
-  #it26-industries .it26-tab:hover,
-  #it26-industries .it26-tab.is-active {
-    background: #7a0d7d;
-    color: #fff;
+  /* hover: lift slightly with a deeper shadow */
+  #it26-industries .it26-tab:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .22);
+    transform: translateY(-2px);
   }
 
   /* ---------- Image tile ---------- */
+  /* TILE SHAPE: matches the image's shape so the whole image shows.
+     Use 21 / 9 for uncropped Kling 21:9 images, or 3 / 1 if you crop them to 1920x640. */
   #it26-industries .it26-tile {
     position: relative;
     width: 100%;
-    height: 560px;
+    aspect-ratio: 21 / 9;
+    min-height: 420px; /* room for the description text on smaller screens */
     overflow: hidden;
     outline: none;
   }
@@ -103,16 +118,20 @@ $industryTabs = [
     display: block;
   }
 
-  /* small label shown before hovering (bottom-right) */
+  /* title label: top-left corner, always visible (also while hovering) */
   #it26-industries .it26-hint {
     position: absolute;
-    right: 30px;
-    bottom: 30px;
-    z-index: 2;
+    left: 30px;
+    top: 30px;
+    z-index: 4; /* above the description panel */
+    max-width: calc(55% - 60px); /* stays clear of the panel that slides in from the right */
     background: rgba(255, 255, 255, .92);
     border-left: 4px solid #7a0d7d;
     padding: 12px 18px;
-    text-align: right;
+    text-align: left;
+  }
+
+  #it26-industries .it26-hint-action {
     transition: opacity .3s ease;
   }
 
@@ -155,8 +174,9 @@ $industryTabs = [
     transform: translateX(0);
   }
 
-  #it26-industries .it26-tile:hover .it26-hint,
-  #it26-industries .it26-tile:focus .it26-hint {
+  /* while the panel is open, the title stays; only "Hover to learn more" fades */
+  #it26-industries .it26-tile:hover .it26-hint-action,
+  #it26-industries .it26-tile:focus .it26-hint-action {
     opacity: 0;
   }
 
@@ -183,12 +203,19 @@ $industryTabs = [
   }
 
   @media (max-width: 991px) {
-    #it26-industries .it26-tile {
-      height: 460px;
-    }
-
     #it26-industries .it26-overlay {
       width: 60%;
+    }
+
+    #it26-industries .it26-hint {
+      left: 20px;
+      top: 20px;
+      max-width: calc(40% - 30px);
+      padding: 10px 14px;
+    }
+
+    #it26-industries .it26-hint-label {
+      font-size: 12px;
     }
   }
 
@@ -196,14 +223,31 @@ $industryTabs = [
   @media (max-width: 767px) {
     #it26-industries .it26-tile {
       height: auto;
+      aspect-ratio: auto;
+      min-height: 0;
     }
 
+    /* phones: the whole image, no cropping, text below it */
     #it26-industries .it26-image {
       position: relative;
-      height: 260px;
+      height: auto;
     }
 
+    /* phones: title stays on the image's top-left; no "hover" text (no hover on phones) */
     #it26-industries .it26-hint {
+      left: 12px;
+      top: 12px;
+      max-width: calc(100% - 24px);
+      padding: 6px 10px;
+      border-left-width: 3px;
+    }
+
+    #it26-industries .it26-hint-label {
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    #it26-industries .it26-hint-action {
       display: none;
     }
 
@@ -268,10 +312,11 @@ $industryTabs = [
     <div class="it26-tile" id="{{ $tab['id'] }}" tabindex="0">
       <img class="it26-image"
         src="{{ asset($tab['image']) }}"
+        style="object-position: {{ $tab['position'] ?? 'center center' }};"
         alt="{{ $tab['label'] }} solutions"
         loading="lazy">
 
-      {{-- small label shown before hovering (bottom-right) --}}
+      {{-- title label: top-left, always visible --}}
       <div class="it26-hint">
         <span class="it26-hint-label">{{ $tab['title'] }}</span>
         <span class="it26-hint-action">Hover to learn more</span>
