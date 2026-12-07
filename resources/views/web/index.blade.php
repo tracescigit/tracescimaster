@@ -1254,56 +1254,7 @@ data-bgrepeat="no-repeat">
       </div>
     </div>
     <!-- END TITLE -->
-    <section class="trace-process-section">
-      <div class="container">
-        <!-- SECTION TITLE -->
-        <!-- CENTER IMAGE -->
-        <div class="center-image text-center">
-          <img src="{{ asset('dist/images/bbchain.png') }}"
-            class="img-responsive center-block"
-            alt="Printing to traceability workflow">
-        </div>
-        <!-- PROCESS GRID -->
-        <div class="row process-grid">
-          <div class="col-md-6 col-sm-6 mb-4">
-            <div class="process-card">
-              <div class="step-badge"><span style="color:#7a0d7d;"><strong>01.</strong></span></div>
-              <h3><span style="color:#7a0d7d;">Create</span> Product Identity</h3>
-              <p>
-                Set up manufacturers and users, create SKUs and define packaging hierarchies. Serialization gives every unit, case and pallet a unique identity that the rest of the workflow builds on.
-              </p>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-6 mb-4">
-            <div class="process-card">
-              <div class="step-badge"><span style="color:#7a0d7d;"><strong>02.</strong></span></div>
-              <h3>Print and <span style="color:#7a0d7d;">Inspect</span></h3>
-              <p>
-                Print unique QR codes, barcodes and production information at line speed with Tracesci industrial printers, then inspect and verify the codes on configured production lines.
-              </p>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-6 mb-4">
-            <div class="process-card">
-              <div class="step-badge"><span style="color:#7a0d7d;"><strong>03.</strong></span></div>
-              <h3>Activate and <span style="color:#7a0d7d;">Record Events</span></h3>
-              <p>
-                Activate printed codes and link them to production and distribution events, so each product has a recorded history as it moves through packaging, dispatch and the supply chain.
-              </p>
-            </div>
-          </div>
-          <div class="col-md-6 col-sm-6 mb-4">
-            <div class="process-card">
-              <div class="step-badge"><span style="color:#7a0d7d;"><strong>04.</strong></span></div>
-              <h3>Verify, <span style="color:#7a0d7d;">Trace</span> and Investigate</h3>
-              <p>
-                Verify authenticity by scan, follow authorised events across the supply chain, and use scan intelligence to investigate suspicious activity and support enforcement and reporting.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    @include('web.partials.features')
   </div>
 </div>
 
