@@ -10,7 +10,7 @@ $industryTabs = [
     'id'          => 'ind-pharma',
     'label'       => 'Pharma',
     'title'       => 'PHARMA SERIALIZATION & TRACEABILITY',
-    'image'       => 'dist/images/medicine.webp',
+    'image'       => 'dist/images/med2.webp',
     'description' => 'Give every pack, shipper and pallet a unique identity at line speed. Print and inspect serialized codes, build packaging hierarchies through aggregation, and record each event from production to dispatch. Patients and distributors can verify authenticity by scan, while brand owners get scan intelligence and suspicious-activity alerts to support regulatory reporting and fight counterfeit medicines.',
   ],
   [
