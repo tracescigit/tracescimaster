@@ -1013,7 +1013,7 @@ data-bgrepeat="no-repeat">
         <a class="hx26-btn hx26-btn-dark" href="#printing-systems">Explore Our Solutions &rarr;</a>
         <a class="hx26-btn hx26-btn-light" href="{{ url('/demo-scheduling') }}">Book a Technical Demo</a>
       </div>
-      
+
     </div>
   </div>
 </section>
@@ -1081,7 +1081,7 @@ data-bgrepeat="no-repeat">
       </div>
     </div>
   </div>
-  
+
   <!-- refresh-phone -->
   <div id="printing-systems" class="refresh-phone padding-content">
     <div class="container">
@@ -1245,10 +1245,13 @@ data-bgrepeat="no-repeat">
         <div class="col-md-12 text-center">
           <div class="main-title wow zoomIn">
             <div class="main-shadow-heading">
-              <h2>From Production Line to Verification</h2>
+              <h2>Solutions Built Around Real Operational Needs</h2>
             </div>
-            <h2><span>From </span>Production Line to <span style="color:#7a0d7d;">Verification</span></h2>
-            <h3> A product code is most useful when it is printed, inspected, activated and linked to the business events that matter.</h3>
+            <h2><span>Solutions Built Around</span> <span style="color:#7a0d7d;">Real Operational Needs</span></h2>
+            <h3>
+              Explore the challenges TRACESCI can help address across manufacturing,
+              packaging, regulated supply chains and public-sector programmes.
+            </h3>
           </div>
         </div>
       </div>
