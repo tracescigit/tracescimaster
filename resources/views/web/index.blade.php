@@ -1612,6 +1612,7 @@ data-bgrepeat="no-repeat">
   </div>
 </section>
 @endif
+@include('web.partials.home.industry_tab')
 <!-- Testimonials -->
 
 
