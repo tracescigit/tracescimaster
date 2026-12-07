@@ -84,7 +84,7 @@ $workTabs = [
   /* ---------- Section ---------- */
   #wk26-work {
     background: #f5f5f5;
-    padding: 80px 0 100px;
+    padding: 0px 0 100px;
   }
 
   /* ---------- Layout: vertical tabs on the left, cards on the right ---------- */
@@ -407,8 +407,8 @@ $workTabs = [
 <section id="wk26-work">
   {{-- ===== Title (same style as the other home page sections) ===== --}}
   <div class="container">
-    <div class="row">
-      <div class="col-md-12 text-center">
+    <!-- <div class="row">
+       <div class="col-md-12 text-center">
         <div class="main-title wow zoomIn">
           <div class="main-shadow-heading">
             <h2>From Production Line to <span>Verification</span></h2>
@@ -416,8 +416,8 @@ $workTabs = [
           <h2>From Production Line to <span style="color:#7a0d7d;">Verification</span></h2>
           <h3>Industrial printing, serialization, authentication and traceability, together in one solution</h3>
         </div>
-      </div>
-    </div>
+      </div> 
+    </div> -->
   </div>
 
   <div class="wk26-wrap">

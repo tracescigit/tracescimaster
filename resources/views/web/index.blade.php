@@ -1024,147 +1024,37 @@ data-bgrepeat="no-repeat">
 @include('web.partials.home.banner')
 
 <!-- the content -->
-<div class="welcome-area" style="background-color:#fff">
-  <!-- MAIN TITLE AREA -->
+@include('web.partials.home.description')
+
+<!-- refresh-phone -->
+<div id="printing-systems" class="refresh-phone padding-content">
   <div class="container">
     <div class="row">
-      <div class="col-md-12 text-center">
-        <div class="main-title wow zoomIn">
-          <div class="main-shadow-heading">
-            <h2>Hello, We Are Tracesci</h2>
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="title-block">
+          <div class="riven-heading text-center" data-sr="enter top wait 0.3s">
+            <h2>
+              Integrated Printing, Software & <span style="color:#7a0d7d">Traceability Solutions</span>
+            </h2>
           </div>
-          <h2>Hello, We Are <span style="color:#7a0d7d" ;>Tracesci</span></h2>
-          <h3>One Partner. Complete Printing to Traceability Solution</h3>
         </div>
+        <div class="refresh-phone-content">
+          <div class="text-desc">
+            <p class="text-center">Explore our machines, intelligent software and integrated solutions designed to connect every stage of the product journey.</p>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
+            <span style="display:block; width:56px; height:2px; background:#000000;"></span>
+            <p style="margin:0; font-size:14px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#7a0d7d;">Integrated Printing & Software Solutions</p>
+            <span style="display:block; width:56px; height:2px; background:#000000;"></span>
+          </div>
+        </div>
+        <div class="spacer-100"></div>
       </div>
     </div>
   </div>
-  <div class="welcome-content">
-    <div class="container">
-      <div class="row">
-        <!-- ITEM 1 -->
-        <div class="col-sm-3 col-md-3">
-          <div class="welcome-single-content wow fadeInLeft text-center">
-
-            <h3>Industrial Printing</h3>
-            <h2><span>01.</span> Print</h2>
-            <p>
-              High-speed variable data and multicolour inkjet systems for your production line
-            </p>
-          </div>
-        </div>
-        <!-- ITEM 2 -->
-        <div class="col-sm-3 col-md-3">
-          <div class="welcome-single-content wow fadeInDown text-center">
-            <h3>Serialization</h3>
-            <h2><span>02.</span> Identify</h2>
-            <p>
-              Unique product identity and packaging hierarchy for every unit, case and pallet
-            </p>
-          </div>
-        </div>
-        <!-- ITEM 3 -->
-        <div class="col-sm-3 col-md-3">
-          <div class="welcome-single-content wow fadeInUp text-center">
-            <h3>Authentication</h3>
-            <h2><span>03.</span> Verify</h2>
-            <p>
-              Check code and status with scan intelligence and suspicious-scan investigation
-            </p>
-          </div>
-        </div>
-        <!-- ITEM 4 -->
-        <div class="col-sm-3 col-md-3">
-          <div class="welcome-single-content wow fadeInRight text-center">
-            <h3>Traceability</h3>
-            <h2><span>04.</span> Trace</h2>
-            <p>
-              Follow authorised supply-chain events from production to distribution
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- refresh-phone -->
-  <div id="printing-systems" class="refresh-phone padding-content">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-          <div class="title-block">
-            <div class="riven-heading text-center" data-sr="enter top wait 0.3s">
-              <h2>
-                High-Speed Variable Data Printing for <span style="color:#7a0d7d">24×7 Production</span>
-              </h2>
-            </div>
-          </div>
-          <div class="refresh-phone-content">
-            <div class="text-desc">
-              <p class="text-center">Multicolor variable data printing and automated digital slitting at up to 200 m/min (subject to substrate type), <br>with 100% online inspection at up to 250 m/min that detects scratches, stains, de-ink, foreign particles, colour deviations and logo errors.<br>UV-curable and aqueous ink systems, resolutions of 600×600 and 600×300 dpi and more, with easy operation and quick ROI.<br>Every printer connects to Tracesci serialization and authentication software, so printing, inspection and traceability work as one solution (scope depends on the selected hardware and platform configuration).</p>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
-              <span style="display:block; width:56px; height:2px; background:#000000;"></span>
-              <p style="margin:0; font-size:14px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#7a0d7d;">Our Printing Systems</p>
-              <span style="display:block; width:56px; height:2px; background:#000000;"></span>
-            </div>
-          </div>
-          <div class="spacer-100"></div>
-        </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="row">
-
-        <!-- HYPERLOOP -->
-        <div class="col-md-4 col-sm-4 col-xs-12 mb-4" data-sr="enter left and move 20px wait 0.3s">
-          <div class="thumbnail-game text-center">
-            <a href="{{ route('product-hyperloop') }}">
-              <img height="200" style="object-fit:cover;" src="{{asset('dist/images/hyperloop_mobile_banner.png')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Hyperloop high-speed inkjet printing system" />
-            </a>
-          </div>
-          <div class="desc text-center">
-            <h2>Hyperloop</h2>
-            <p style="color:#7a0d7d; font-weight:600; margin:6px 0 8px;">Slit. Inspect. Print. All in one loop.</p>
-            <p style="color:#555; font-size:14px; line-height:1.7; margin:0 0 10px;">Automated digital slitting, 100% online inspection and variable data printing in a single pass. Reads 1D, 2D, QR and security codes with OCR and ICV verification, generating inspection reports automatically.</p>
-            <a href="{{ route('product-hyperloop') }}" style="color:#7a0d7d; font-weight:700; font-size:14px;">Know more &rarr;</a>
-          </div>
-        </div>
-
-        <!-- ELITE 4 -->
-        <div class="col-md-4 col-sm-4 col-xs-12 mb-4" data-sr="enter left and move 20px wait 0.6s">
-          <div class="thumbnail-game text-center">
-            <a href="{{ route('product-elite4') }}">
-              <img height="200" style="object-fit:cover;" src="{{asset('dist/images/elite4_section.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Elite 4 high-speed inkjet printing system" />
-            </a>
-          </div>
-          <div class="desc text-center">
-            <h2>Elite 4</h2>
-            <p style="color:#7a0d7d; font-weight:600; margin:6px 0 8px;">High-speed inkjet for 24×7 production.</p>
-            <p style="color:#555; font-size:14px; line-height:1.7; margin:0 0 10px;">Multicolor high-speed variable data printing built for non-stop 24×7 production, running at up to 200 m/min depending on the substrate type. Dependable, consistent output with easy operation and quick ROI.</p>
-            <a href="{{ route('product-elite4') }}" style="color:#7a0d7d; font-weight:700; font-size:14px;">Know more &rarr;</a>
-          </div>
-        </div>
-
-        <!-- RAZOR 6 -->
-        <div class="col-md-4 col-sm-4 col-xs-12 mb-4" data-sr="enter left and move 20px wait 0.9s">
-          <div class="thumbnail-game text-center">
-            <a href="{{ route('product-razor6') }}">
-              <img height="200" style="object-fit:cover;" src="{{asset('dist/images/Razor6_small5.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Razor 6 high-speed inkjet printing system" />
-            </a>
-          </div>
-          <div class="desc text-center">
-            <h2>Razor 6</h2>
-            <p style="color:#7a0d7d; font-weight:600; margin:6px 0 8px;">Sharp, high-resolution variable data printing.</p>
-            <p style="color:#555; font-size:14px; line-height:1.7; margin:0 0 10px;">UV-curable and aqueous ink systems deliver high-speed printing at 600×600 and 600×300 dpi and more, with sharp, consistent print quality. Simple to operate, with a quick return on your investment.</p>
-            <a href="{{ route('product-razor6') }}" style="color:#7a0d7d; font-weight:700; font-size:14px;">Know more &rarr;</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <div class="spacer-100"></div>
-  </div>
+  @include('web.partials.home.work')
+  <div class="spacer-100"></div>
+</div>
 </div>
 <!-- features -->
 <div class="solution-area" style="padding: 0px 0;background-color:#fff;">
@@ -1190,7 +1080,7 @@ data-bgrepeat="no-repeat">
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
             <h2>Industrial variable data</h2>
-            <p>Print unique codes, barcodes, QR codes and other variable content on your products within configured production workflows.
+            <p>Print unique serial numbers, barcodes, QR codes and variable product information directly onto products and packaging, ensuring accurate identification and consistent coding across manufacturing operations.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-Chart"></i></span>
@@ -1199,7 +1089,7 @@ data-bgrepeat="no-repeat">
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInUp">
             <h2>CMYK inkjet printing</h2>
-            <p>Multicolour production printing with compatible application configurations for packaging and labels.
+            <p>Deliver high-quality multicolour printing for labels and packaging, supporting vibrant colour reproduction, consistent output and flexible configurations across different substrates and production requirements.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-Puzzle"></i></span>
@@ -1207,8 +1097,8 @@ data-bgrepeat="no-repeat">
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInRight">
-            <h2>Inspection and finishing</h2>
-            <p>Vision inspection, code verification, slitting and related production-line options that fit your line configuration.
+            <h2>Inspection & QC</h2>
+            <p>Improve production accuracy through automated vision inspection, code verification and digital slitting. Detect printing defects, identify code errors and maintain consistent output quality throughout manufacturing operations.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-Tools"></i></span>
@@ -1217,7 +1107,7 @@ data-bgrepeat="no-repeat">
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
             <h2>Product authentication</h2>
-            <p>Support verification journeys and suspicious-scan investigation with product identity and status information.
+            <p>Enable reliable product verification through unique digital identities and product status information. Investigate suspicious scans, identify potential counterfeit activity and strengthen consumer trust through transparent authentication journeys.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-Shield"></i></span>
@@ -1226,7 +1116,7 @@ data-bgrepeat="no-repeat">
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInUp">
             <h2>Supply-chain visibility</h2>
-            <p>Connect production and distribution events to support serialization, aggregation, traceability and reporting.
+            <p>Connect production and distribution activities through integrated traceability. Manage product serialization, aggregation and movement while maintaining accurate records, improving supply chain visibility and simplifying operational reporting.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-Antenna2"></i></span>
@@ -1234,8 +1124,8 @@ data-bgrepeat="no-repeat">
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInRight">
-            <h2>Tax stamp management</h2>
-            <p>Support regulated code issuance, production monitoring and compliance reporting workflows for government programmes.
+            <h2>Digital Tax Stamping</h2>
+            <p>Streamline government code issuance, monitor regulated production activities and simplify compliance reporting. Maintain accurate records, support product tracking and improve regulatory oversight through integrated digital workflows.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-MessageLeft"></i></span>
@@ -1244,26 +1134,7 @@ data-bgrepeat="no-repeat">
       </div>
     </div>
   </div>
-  <div id="howitworks" style="background-color: #f5f5f5; margin-top: 50px; ">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <div class="main-title wow zoomIn">
-            <div class="main-shadow-heading">
-              <h2>Solutions Built Around Real Operational Needs</h2>
-            </div>
-            <h2><span>Solutions Built Around</span> <span style="color:#7a0d7d;">Real Operational Needs</span></h2>
-            <h3>
-              Explore the challenges TRACESCI can help address across manufacturing,
-              packaging, regulated supply chains and public-sector programmes.
-            </h3>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- END TITLE -->
-    @include('web.partials.home.features')
-  </div>
+  @include('web.partials.home.industry_tab')
 </div>
 
 <!-- Pricing Table -->
@@ -1337,81 +1208,24 @@ data-bgrepeat="no-repeat">
   <div class="spacer-100"></div>
 </div>
 </div>
-<div id="application" class="refresh-phone padding-content">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12 col-sm-12 col-xs-12">
-        <div class="title-block">
-          <div class="riven-heading text-center" data-sr="enter top wait 0.3s">
-            <h2>
-              Built for <span style="color:#7a0d7d" ;>Industry-Specific</span> Requirements
-            </h2>
+<div id="howitworks" style="background-color: #f5f5f5; margin-top: 50px; ">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <div class="main-title wow zoomIn">
+            <div class="main-shadow-heading">
+              <h2>From Production Line to Verification</h2>
+            </div>
+            <h2><span>From </span>Production Line to <span style="color:#7a0d7d;">Verification</span></h2>
+            <h3> A product code is most useful when it is printed, inspected, activated and linked to the business events that matter.</h3>
           </div>
-        </div>
-        <div class="refresh-phone-content">
-          <div class="text-desc">
-            <p class="text-center">From pharmaceuticals, seeds and agriculture to printing and packaging and government programmes, the printers, serialization and authentication software are configured around your products, production environment and operating rules.<br>Brand owners get consumer and supply chain insights such as scanning patterns, location data and suspicious activity alerts, for better strategic and operational decisions.</p>
-          </div>
-          <p class="industries-text">Industries we cater</p>
-        </div>
-        <div class="spacer-100"></div>
-      </div>
-    </div>
-  </div>
-  <div class="container">
-    <div class="row">
-      <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.3s">
-        <div class="thumbnail-game text-center">
-          <img height="150" src="{{asset('dist/images/apprels.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="character-3" />
-        </div>
-        <div class="desc text-center">
-          <h3>Apparel</h3>
-        </div>
-      </div>
-      <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.6s">
-        <div class="thumbnail-game text-center">
-          <img height="150" src="{{asset('dist/images/food.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="character-3" />
-        </div>
-        <div class="desc text-center">
-          <h3>Food</h3>
-        </div>
-      </div>
-      <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.9s">
-        <div class="thumbnail-game text-center">
-          <img height="150" src="{{asset('dist/images/automobile.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="character-3" />
-        </div>
-        <div class="desc text-center">
-          <h3>Automobile</h3>
-        </div>
-      </div>
-      <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 1.2s">
-        <div class="thumbnail-game text-center">
-          <img height="150" src="{{asset('dist/images/tobacco.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="character-3" />
-        </div>
-        <div class="desc text-center">
-          <h3>Tobacco</h3>
-        </div>
-      </div>
-      <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.9s">
-        <div class="thumbnail-game text-center">
-          <img height="150" src="{{asset('dist/images/medicine.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="character-3" />
-        </div>
-        <div class="desc text-center">
-          <h3>Pharma</h3>
-        </div>
-      </div>
-      <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 1.2s">
-        <div class="thumbnail-game text-center">
-          <img height="150" src="{{asset('dist/images/drink.webp')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="character-3" />
-        </div>
-        <div class="desc text-center">
-          <h3>Beverages</h3>
         </div>
       </div>
     </div>
+    <!-- END TITLE -->
+    @include('web.partials.home.key_points')
+    
   </div>
-  <div class="spacer-100"></div>
-</div>
 @if(!empty($blogs) && count($blogs) > 0)
 <style>
   /* ---- Blog section: 3 cards visible, arrows slide to the rest ---- */
@@ -1620,8 +1434,8 @@ data-bgrepeat="no-repeat">
   </div>
 </section>
 @endif
-@include('web.partials.home.industry_tab')
-@include('web.partials.home.work')
+
+
 <!-- Testimonials -->
 
 

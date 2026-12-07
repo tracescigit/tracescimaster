@@ -49,7 +49,7 @@ $industryTabs = [
 <style>
   /* ---------- Tab buttons ---------- */
   #it26-industries {
-    background: #fff;
+    background: #f5f5f5;
     padding: 60px 0 0;
   }
 
