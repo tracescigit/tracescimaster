@@ -1013,7 +1013,7 @@ data-bgrepeat="no-repeat">
         <a class="hx26-btn hx26-btn-dark" href="#printing-systems">Explore Our Solutions &rarr;</a>
         <a class="hx26-btn hx26-btn-light" href="{{ url('/demo-scheduling') }}">Book a Technical Demo</a>
       </div>
-
+      
     </div>
   </div>
 </section>
@@ -1081,7 +1081,7 @@ data-bgrepeat="no-repeat">
       </div>
     </div>
   </div>
-
+  
   <!-- refresh-phone -->
   <div id="printing-systems" class="refresh-phone padding-content">
     <div class="container">
@@ -1185,7 +1185,7 @@ data-bgrepeat="no-repeat">
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
             <h2>Industrial variable data</h2>
-            <p>Print unique codes, barcodes, QR codes and other variable content on your products within configured production workflows.
+            <p>Print unique product codes, barcodes and QR codes directly onto products throughout production.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-Chart"></i></span>
@@ -1202,7 +1202,7 @@ data-bgrepeat="no-repeat">
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInRight">
-            <h2>Inspection and finishing</h2>
+            <h2>Inspection & QC</h2>
             <p>Vision inspection, code verification, slitting and related production-line options that fit your line configuration.
             </p>
             <a href="#"></a>
@@ -1229,8 +1229,8 @@ data-bgrepeat="no-repeat">
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInRight">
-            <h2>Tax stamp management</h2>
-            <p>Support regulated code issuance, production monitoring and compliance reporting workflows for government programmes.
+            <h2>Digital Tax Stamping</h2>
+            <p>Streamline government code issuance, production tracking and regulatory compliance reporting.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-MessageLeft"></i></span>
@@ -1245,19 +1245,16 @@ data-bgrepeat="no-repeat">
         <div class="col-md-12 text-center">
           <div class="main-title wow zoomIn">
             <div class="main-shadow-heading">
-              <h2>Solutions Built Around Real Operational Needs</h2>
+              <h2>From Production Line to Verification</h2>
             </div>
-            <h2><span>Solutions Built Around</span> <span style="color:#7a0d7d;">Real Operational Needs</span></h2>
-            <h3>
-              Explore the challenges TRACESCI can help address across manufacturing,
-              packaging, regulated supply chains and public-sector programmes.
-            </h3>
+            <h2><span>From </span>Production Line to <span style="color:#7a0d7d;">Verification</span></h2>
+            <h3> A product code is most useful when it is printed, inspected, activated and linked to the business events that matter.</h3>
           </div>
         </div>
       </div>
     </div>
     <!-- END TITLE -->
-    @include('web.partials.home.features')
+   @include('web.partials.home.key_points')
   </div>
 </div>
 
@@ -1615,7 +1612,6 @@ data-bgrepeat="no-repeat">
   </div>
 </section>
 @endif
-@include('web.partials.home.industry_tab')
 <!-- Testimonials -->
 
 
