@@ -1254,7 +1254,7 @@ data-bgrepeat="no-repeat">
       </div>
     </div>
     <!-- END TITLE -->
-    @include('web.partials.features')
+    @include('web.partials.home.features')
   </div>
 </div>
 
