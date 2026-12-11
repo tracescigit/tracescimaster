@@ -81,7 +81,7 @@
         <!-- LOGO -->
         <a href="{{ url('/') }}" class="menuzord-brand">
           @if (request()->route()->uri!='p/{code}')
-          <span>tracesci.</span>
+          <span>trace<span style="color:#7a0d7d">sci.</span></span>
         </a>
         @else
         <a href="#" class="menuzord-brand" style="display: none;">

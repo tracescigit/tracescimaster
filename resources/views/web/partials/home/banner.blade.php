@@ -334,6 +334,113 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     }
   }
 
+  /* ---------- Contact card: top-left corner ---------- */
+  #bn26-banner .bn26-contact {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 3;
+    width: 250px;
+    padding: 16px 18px 18px;
+    border-radius: 14px;
+    text-align: left;
+    background: rgba(0, 0, 0, .6);
+    border: 1px solid rgba(255, 255, 255, .15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: bn26Rise .8s ease both;
+    animation-delay: 1.2s;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  #bn26-banner .bn26-contact:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .45);
+  }
+
+  #bn26-banner .bn26-contact-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-family: "Raleway", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #e08ee3;
+  }
+
+  #bn26-banner .bn26-contact-tag i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5df2a0;
+    box-shadow: 0 0 0 0 rgba(93, 242, 160, .6);
+    animation: bn26Pulse 2s ease-out infinite;
+  }
+
+  #bn26-banner .bn26-contact p {
+    margin: 0 0 12px;
+    font-family: "Raleway", sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 21px;
+    color: rgba(255, 255, 255, .9);
+  }
+
+  #bn26-banner .bn26-contact-btn {
+    display: inline-block;
+    height: 34px;
+    line-height: 30px;
+    padding: 0 18px;
+    border: 2px solid #7a0d7d;
+    border-radius: 20px;
+    background: #7a0d7d;
+    color: #fff;
+    font-family: "Raleway", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all .2s ease;
+  }
+
+  #bn26-banner .bn26-contact-btn:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #7a0d7d;
+  }
+
+  @keyframes bn26Pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(93, 242, 160, .6); }
+    100% { box-shadow: 0 0 0 9px rgba(93, 242, 160, 0); }
+  }
+
+  @media (max-width: 767px) {
+    #bn26-banner .bn26-contact {
+      top: 12px;
+      left: 12px;
+      width: 200px;
+      padding: 12px 14px 14px;
+    }
+
+    #bn26-banner .bn26-contact p {
+      font-size: 12px;
+      line-height: 18px;
+      margin-bottom: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #bn26-banner .bn26-contact,
+    #bn26-banner .bn26-contact-tag i {
+      animation: none;
+    }
+  }
+
   /* ---------- Smaller screens ---------- */
   @media (max-width: 991px) {
     #bn26-banner .bn26-textbox {
@@ -426,6 +533,13 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     <source src="{{ asset($bannerVideo) }}" type="video/mp4">
   </video>
   <div class="bn26-veil"></div>
+
+  {{-- Contact card: top-left corner --}}
+  <div class="bn26-contact">
+    <div class="bn26-contact-tag"><i></i> Need help?</div>
+    <p>Questions about Tracesci? Talk to our experts and learn everything in detail.</p>
+    <a class="bn26-contact-btn" href="{{ url('/contact') }}">Contact Us</a>
+  </div>
 
   <div class="bn26-inner">
     <div class="bn26-card">

@@ -9,17 +9,18 @@
 <style>
 /* ===== Pinned scroll-driven events section ===== */
 #event_calendar, #event_calendar h2, #event_calendar h3, #event_calendar p, #event_calendar a, #event_calendar button, #event_calendar span{ font-family: "Raleway", Arial, sans-serif; }
-.evp{ position: relative; width: 100%; background: #f5f5f5; }
-.evp-pin{ position: relative; width: 100%; }
+/* whole section (heading + cards) sits on the blurred event image; no grey background */
+.evp{ position: relative; width: 100%; height: 100vh; height: 100svh; background: transparent; overflow: hidden; display: flex; flex-direction: column; }
+.evp-pin{ position: relative; z-index: 2; width: 100%; flex: 1 1 auto; min-height: 0; }
 .evp-stage{
   position: relative;
-  height: 100vh; height: 100svh;
+  height: 100%;
   overflow: hidden;
   display: flex; align-items: center; justify-content: center;
-  background: #ece6da;
+  background: transparent;
 }
-/* frozen, blurred background that changes with the active event */
-.evp-bg{ position: absolute; inset: 0; }
+/* blurred, opaque background image: fills the heading area AND the stage, changes with the active event */
+.evp-bg{ position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .evp-bg i{
   position: absolute; inset: -30px;
   background-size: cover; background-position: center;
@@ -28,6 +29,13 @@
 }
 .evp-bg i.is-active{ opacity: 1; }
 .evp-bg:after{ content:""; position:absolute; inset:0; background: rgba(240,234,222,.55); }
+
+/* heading sits above the background image */
+.evp-heading{ position: relative; z-index: 2; flex: 0 0 auto; }
+#event_calendar .evp-heading .main-title{ margin-bottom: 0; padding-bottom: 0; }
+#event_calendar .evp-heading .text{ margin-bottom: 0; }
+#event_calendar .evp-heading h2{ color: #14130f; }
+#event_calendar .evp-heading .text{ color: #4a483f; font-weight: 600; }
 
 /* layout: event list on the left, cards on the right */
 .evp-layout{
@@ -192,7 +200,8 @@
   .evp-arrow{ width: 28px; height: 32px; flex: 0 0 auto; }
   .evp-arrow svg{ transform: rotate(-90deg); }
 
-  .evp-cards{ flex: none; width: 100%; height: min(70vh, 560px); }
+  .evp-cards{ flex: none; width: 100%; height: min(58vh, 520px); }
+  .evp-heading{ padding-top: 20px !important; }
   .evp-card{ grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .evp-frame{ width: 100%; max-width: none; height: auto; aspect-ratio: 455 / 215; }
   .evp-body{ padding: 16px 16px 8px; }
@@ -213,14 +222,21 @@
 
 <div id="event_calendar" class="evp">
 
+  {{-- blurred event image: now behind the heading AND the cards (changes with the active event) --}}
+  <div class="evp-bg">
+    @foreach($events as $event)
+      <i class="{{ $loop->first ? 'is-active' : '' }}" style="background-image:url('{{ Storage::url($event->image_path) }}')"></i>
+    @endforeach
+  </div>
+
   {{-- heading: scrolls away normally, then the cards pin --}}
-  <div class="container" style="padding-top:60px;padding-bottom:30px;">
+  <div class="container evp-heading" style="padding-top:100px;padding-bottom:6px;">
     <div class="row">
       <div class="col-md-12 col-sm-12 col-xs-12">
         <div class="riven-heading text-center main-title wow zoomIn" style="margin-top:0;" data-sr="enter bottom wait 0.3s">
-          <div class="main-shadow-heading">
+          <!-- <div class="main-shadow-heading">
             <h2>Events <span>Calendar</span></h2>
-          </div>
+          </div> -->
           <h2>Events<span style="color:#7a0d7d"> Calendar</span></h2>
           <p class="text">Save the dates. We would love to see you..</p>
         </div>
@@ -231,13 +247,6 @@
   {{-- full-screen stage: the page locks here while the cards change, then releases --}}
   <div class="evp-pin" id="evpPin">
     <div class="evp-stage">
-
-      {{-- frozen background (changes with the active event) --}}
-      <div class="evp-bg">
-        @foreach($events as $event)
-          <i class="{{ $loop->first ? 'is-active' : '' }}" style="background-image:url('{{ Storage::url($event->image_path) }}')"></i>
-        @endforeach
-      </div>
 
       <div class="evp-layout">
 
@@ -338,9 +347,9 @@
   var pin = document.getElementById("evpPin");
   if (!pin) return;
 
-  var stage = pin.querySelector(".evp-stage");
+  var stage = document.getElementById("event_calendar");   // lock the whole section (heading + cards) as one frame
   var cards = pin.querySelectorAll(".evp-card");
-  var bgs   = pin.querySelectorAll(".evp-bg i");
+  var bgs   = document.querySelectorAll("#event_calendar .evp-bg i");   // background now sits outside the pinned stage
   var box   = document.getElementById("evpItems");
   var items = box.querySelectorAll("button");
   var upBtn = document.getElementById("evpUp");
