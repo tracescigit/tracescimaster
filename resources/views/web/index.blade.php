@@ -1469,7 +1469,7 @@ padding: 0 24px;
     </div>
 
     <div class="h26-right">
-      <a class="h26-tile" href="{{ url('/contact') }}">
+      <a class="h26-tile" href="{{ route('contact-us') }}">
         <span class="h26-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
         <span class="h26-txt"><strong>Talk to an expert</strong><small>Get answers to your questions</small></span>
         <span class="h26-go">&rarr;</span>

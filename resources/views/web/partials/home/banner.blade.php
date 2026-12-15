@@ -334,12 +334,13 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     }
   }
 
-  /* ---------- Contact card: top-left corner ---------- */
+  /* ---------- Contact card: right corner, sticky on scroll ---------- */
   #bn26-banner .bn26-contact {
-    position: absolute;
-    top: 24px;
-    left: 24px;
-    z-index: 3;
+    position: fixed;   /* sticky: stays on screen while the page scrolls (top is set by the script at the bottom) */
+    top: 130px;        /* fallback only; the script below keeps it below the header and sticks it on scroll */
+    right: 24px;
+    left: auto;
+    z-index: 900;
     width: 250px;
     padding: 16px 18px 18px;
     border-radius: 14px;
@@ -351,7 +352,14 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     backdrop-filter: blur(6px);
     animation: bn26Rise .8s ease both;
     animation-delay: 1.2s;
-    transition: transform .3s ease, box-shadow .3s ease;
+    transition: transform .3s ease, box-shadow .3s ease, opacity .35s ease, visibility .35s ease;
+  }
+
+  /* hidden while the page is at the #help26 section (class toggled by the script at the bottom) */
+  #bn26-banner .bn26-contact.is-away {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   #bn26-banner .bn26-contact:hover {
@@ -421,8 +429,9 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
 
   @media (max-width: 767px) {
     #bn26-banner .bn26-contact {
-      top: 12px;
-      left: 12px;
+      top: 80px;
+      right: 12px;
+      left: auto;
       width: 200px;
       padding: 12px 14px 14px;
     }
@@ -534,11 +543,11 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
   </video>
   <div class="bn26-veil"></div>
 
-  {{-- Contact card: top-left corner --}}
+  {{-- Contact card: right corner, sticky on scroll --}}
   <div class="bn26-contact">
     <div class="bn26-contact-tag"><i></i> Need help?</div>
     <p>Questions about Tracesci? Talk to our experts and learn everything in detail.</p>
-    <a class="bn26-contact-btn" href="{{ url('/contact') }}">Contact Us</a>
+    <a class="bn26-contact-btn" href="{{ route('contact-us') }}">Contact Us</a>
   </div>
 
   <div class="bn26-inner">
@@ -627,5 +636,48 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     v.addEventListener('error', function() {
       console.log('Banner video error', v.error && v.error.code, v.currentSrc);
     });
+  })();
+</script>
+
+<script>
+  /* Sticky contact card: sits below the header over the banner, stays pinned while the page scrolls, and hides at #help26 */
+  (function() {
+    var banner = document.getElementById('bn26-banner');
+    var card = banner && banner.querySelector('.bn26-contact');
+    if (!card) return;
+
+    var ticking = false;
+    var help = document.getElementById('help26');
+
+    // once the entrance animation ends, release it so the fade-out (opacity) can work
+    card.addEventListener('animationend', function(e) {
+      if (e.target === card) card.style.animation = 'none';
+    });
+
+    function place() {
+      var mobile = window.innerWidth <= 767;
+      var offset = mobile ? 80 : 130;   // distance below the banner's top edge (clears the header)
+      var stick  = mobile ? 70 : 100;   // distance from the top of the screen once the page scrolls (set higher if you have a fixed header)
+      var top = Math.max(banner.getBoundingClientRect().top + offset, stick);
+      card.style.top = top + 'px';
+
+      // hide the card once the #help26 section reaches it (and keep it hidden below that)
+      if (help) {
+        var away = help.getBoundingClientRect().top < top + card.offsetHeight;
+        card.classList.toggle('is-away', away);
+      }
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(place);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    place();
   })();
 </script>

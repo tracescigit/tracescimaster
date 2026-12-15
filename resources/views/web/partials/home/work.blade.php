@@ -263,7 +263,7 @@ $workTabs = [
   #wk26-work .wk26-back {
     transform: rotateY(180deg);
     background: #fff;
-    border-top: 4px solid #7a0d7d;
+    border-top: 4px solid #b9b9b9;
     color: #333;
     padding: 26px 28px 22px;
     overflow: hidden; /* no scrollbar */
@@ -290,8 +290,8 @@ $workTabs = [
 
   #wk26-work .wk26-tag {
     padding: 6px 14px;
-    background: #f6eaf7;
-    border-left: 3px solid #7a0d7d;
+    background: #f3f7fb;
+    border-left: 3px solid #b9b9b9;
     border-radius: 8px;
     margin-top: 8px;
     font-size: 13px;
