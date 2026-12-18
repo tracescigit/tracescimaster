@@ -82,6 +82,62 @@
     text-align: right;
   }
 
+  /* ---------- Footer quick links: Home | About | Blogs | Get In Touch ---------- */
+  .footer-links-section {
+    background: #222222;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 22px 0;
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 34px;
+  }
+
+  .footer-links li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-links a {
+    position: relative;
+    display: inline-block;
+    padding: 4px 0;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  /* purple underline that grows on hover */
+  .footer-links a:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #7a0d7d;
+    transition: width 0.3s ease;
+  }
+
+  .footer-links a:hover {
+    color: #fff;
+  }
+
+  .footer-links a:hover:after {
+    width: 100%;
+  }
+
   /* Mobile */
   @media (max-width: 767px) {
 
@@ -123,6 +179,14 @@
 
     #subsmessage {
       text-align: center;
+    }
+
+    .footer-links-section {
+      padding: 18px 20px;
+    }
+
+    .footer-links {
+      gap: 8px 24px;
     }
   }
 </style>
@@ -173,6 +237,20 @@
       </div>
     </div>
   </section>
+
+  {{-- Quick links (hidden on the public product page, like the newsletter form) --}}
+  @if (request()->route()->uri!='p/{code}')
+  <section class="footer-links-section">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="{{ route('home') }}">Home</a></li>
+        <li><a href="{{ url('/about') }}">About</a></li>
+        <li><a href="{{ route('blog') }}">Blogs</a></li>
+        <li><a href="{{ route('contact-us') }}">Get In Touch</a></li>
+      </ul>
+    </div>
+  </section>
+  @endif
 
   <div class="footer-bottom">
     <div class="container">

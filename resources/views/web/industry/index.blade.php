@@ -154,6 +154,51 @@
         margin-top: 20px;
     }
 
+    /* Print modes (CMYK / Monochrome) */
+    .print-modes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 14px 0 6px;
+    }
+
+    .print-mode {
+        flex: 1 1 200px;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-left: 3px solid #7a0d7d;
+        border-radius: 4px;
+        padding: 14px 16px;
+    }
+
+    .print-mode strong {
+        display: block;
+        font-size: 15px;
+        color: #000;
+        margin-top: 8px;
+    }
+
+    .print-mode small {
+        display: block;
+        font-size: 13px;
+        color: #666;
+        line-height: 1.5;
+        margin-top: 2px;
+    }
+
+    .print-mode .swatches {
+        display: flex;
+        gap: 4px;
+    }
+
+    .print-mode .swatches i {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, .15);
+        display: inline-block;
+    }
+
     .industry-cta {
         display: inline-flex;
         align-items: center;
@@ -488,6 +533,106 @@
         background: #7a0d7d;
         color: #fff !important;
     }
+
+    /* Image lightbox (click-to-zoom) */
+    .industry-img.zoomable {
+        cursor: zoom-in;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .industry-img.zoomable:hover {
+        transform: scale(1.02);
+        box-shadow: 0 16px 48px rgba(122, 13, 125, 0.28);
+    }
+
+    .img-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: rgba(10, 10, 10, 0.88);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .img-modal.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .img-modal-figure {
+        margin: 0;
+        max-width: 100%;
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: scale(.94);
+        transition: transform .3s ease;
+    }
+
+    .img-modal.open .img-modal-figure {
+        transform: scale(1);
+    }
+
+    .img-modal-figure img {
+        display: block;
+        max-width: 92vw;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .img-modal-caption {
+        margin-top: 14px;
+        color: #e8e8e8;
+        font-size: 14px;
+        text-align: center;
+        max-width: 760px;
+    }
+
+    .img-modal-close {
+        position: absolute;
+        top: 18px;
+        right: 22px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #000000;
+        font-size: 35px;
+        line-height: 44px;
+        text-align: center;
+        cursor: pointer;
+        
+    }
+
+    .img-modal-close:hover {
+        background: #f9f9f9;
+        
+    }
+
+    body.img-modal-open {
+        overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .img-modal,
+        .img-modal-figure,
+        .industry-img.zoomable {
+            transition: none;
+        }
+    }
 </style>
 
 {{-- HERO --}}
@@ -516,7 +661,7 @@
                     data-start="1800" data-transform_in="y:[100%];opacity:0;s:800;"
                     data-transform_out="opacity:0;s:300">
                     <div class="text-center heading-rp-small" style="transition: none; line-height: 58px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 1px; font-weight: 800; font-size: 50px;">
-                        Expertise from Printing to Traceability
+                        Expertise from <span style="color:#7a0d7d;">Printing to Traceability</span>
                     </div>
                 </div>
 
@@ -557,6 +702,11 @@
                             style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
                             onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='translateY(-2px)';"
                             onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='none';">Foam</a>
+
+                        <a href="#corrugation"
+                            style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
+                            onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='translateY(-2px)';"
+                            onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='none';">Packaging</a>
 
                         <a href="#other-industries"
                             style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
@@ -771,7 +921,7 @@
                 </div>
             </div>
             <div class="col-md-6 wow fadeInRight">
-                <img src="{{ asset('web/images/wood_interior.jpg') }}" alt="Wood and interior panels with variable data marking" class="industry-img" style="margin-top:70px;">
+                <img src="{{ asset('web/images/wood_interior.jpg') }}" alt="Wood and interior panels with variable data marking" class="industry-img zoomable" style="margin-top:70px;">
             </div>
         </div>
     </div>
@@ -799,7 +949,7 @@
             </div>
             <div class="col-md-6 wow fadeInRight">
                 {{-- Replace with a dedicated pharma image if you have one --}}
-                <img src="{{ asset('web/images/pharma_image.jpg') }}" alt="Pharmaceutical serialization and authentication" class="industry-img" style="margin-top:70px;">
+                <img src="{{ asset('web/images/pharma_image.jpg') }}" alt="Pharmaceutical serialization and authentication" class="industry-img zoomable" style="margin-top:70px;">
             </div>
         </div>
     </div>
@@ -812,7 +962,7 @@
         <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft">
                 {{-- Add this image to public/dist/images/ --}}
-                <img src="{{ asset('dist/images/industry-foam.jpg') }}" alt="Variable data marking on foam and industrial products" class="industry-img" style="margin-top:70px;">
+                <img src="{{ asset('dist/images/industry-foam.jpg') }}" alt="Variable data marking on foam and industrial products" class="industry-img zoomable" style="margin-top:70px;">
             </div>
             <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
                 <div class="main-title text-left">
@@ -834,8 +984,55 @@
 </div>
 
 
+{{-- CORRUGATION & PACKAGING --}}
+<div id="corrugation" class="software-screen-section industry-section" style="background:#f5f5f5;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 wow fadeInLeft" style="padding-right:40px;">
+                <div class="main-title text-left">
+                    <h2>Corrugation <span style="color:#7a0d7d;">&amp; Packaging</span></h2>
+                    <p style="color:#555; font-size:16px; margin-top:15px;">
+                        Turn every carton into a traceable unit. Tracesci prints sharp CMYK colour graphics or crisp monochrome text and codes directly on corrugated cartons and packaging, along with a unique QR code on each one, so every carton can be identified, authenticated and tracked from the line to the customer.
+                    </p>
+
+                    <div class="app-label">Print modes</div>
+                    <div class="print-modes">
+                        <div class="print-mode">
+                            <span class="swatches">
+                                <i style="background:#00aeef"></i><i style="background:#ec008c"></i><i style="background:#fff200"></i><i style="background:#231f20"></i>
+                            </span>
+                            <strong>CMYK Colour</strong>
+                            <small>Full-colour branding, graphics and codes</small>
+                        </div>
+                        <div class="print-mode">
+                            <span class="swatches">
+                                <i style="background:#000"></i>
+                            </span>
+                            <strong>Monochrome</strong>
+                            <small>High-contrast text, barcodes and QR codes</small>
+                        </div>
+                    </div>
+
+                    <div class="app-label">Key applications</div>
+                    <div class="app-chips">
+                        <span>Carton Printing</span><span>CMYK &amp; Monochrome</span><span>QR on Carton</span><span>Serial / Batch Numbers</span><span>Product Identification</span><span>Traceability</span>
+                    </div>
+                    <a href="mailto:connect@tracesci.in?subject=Corrugation%20%26%20Packaging%20Enquiry" class="industry-cta">
+                        <i class="fa fa-envelope"></i> Discuss Your Application
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 wow fadeInRight">
+                {{-- Add this image to public/dist/images/ --}}
+                <img src="{{ asset('/dist/images/index_wallpaper6.png') }}" alt="QR code printed on a corrugated carton" class="industry-img zoomable" style="margin-top:70px;">
+            </div>
+        </div>
+    </div>
+</div>
+
+
 {{-- VARIABLE DATA PRINTING --}}
-<div id="vdp" class="software-screen-section" style="padding: 70px 0; background:#f5f5f5; scroll-margin-top:90px;">
+<div id="vdp" class="software-screen-section" style="padding: 70px 0; background:#fff; scroll-margin-top:90px;">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft">
@@ -1016,10 +1213,72 @@
     </div>
 </div>
 
+{{-- IMAGE LIGHTBOX MODAL --}}
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+    <button type="button" class="img-modal-close" id="imgModalClose" aria-label="Close image preview">&times;</button>
+    <figure class="img-modal-figure">
+        <img src="" alt="" id="imgModalImg">
+        <figcaption class="img-modal-caption" id="imgModalCaption"></figcaption>
+    </figure>
+</div>
+
 @endsection
 
 
 @section('script')
+<script>
+    // Image lightbox: click an industry image to view it full size
+    (function() {
+        var modal = document.getElementById('imgModal');
+        var modalImg = document.getElementById('imgModalImg');
+        var caption = document.getElementById('imgModalCaption');
+        var closeBtn = document.getElementById('imgModalClose');
+        var lastFocus = null;
+
+        function openModal(img) {
+            lastFocus = document.activeElement;
+            modalImg.src = img.currentSrc || img.src;
+            modalImg.alt = img.alt || '';
+            caption.textContent = img.alt || '';
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('img-modal-open');
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('img-modal-open');
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        document.querySelectorAll('.industry-img.zoomable').forEach(function(img) {
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
+            img.addEventListener('click', function() {
+                openModal(img);
+            });
+            img.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(img);
+                }
+            });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+
+        // Click on the dark backdrop (not the image) closes it
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+    })();
+</script>
 <script>
     // Solutions dropdown: tap to open on touch devices, tap outside to close
     document.addEventListener('click', function(e) {

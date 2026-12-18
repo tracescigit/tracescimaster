@@ -96,7 +96,7 @@
 <script>
 	var tabulatorUrl =  "{{ route('admin-events') }}";
 	var tabulatorColumns = [
-	{	
+	{
 		formatter: "responsiveCollapse",
 		width: 40,
 		minWidth: 30,
@@ -106,7 +106,9 @@
 		print: false,
 		download: false,
 		collapsed:true,
-	},@if(hasRoutePermission('admin-events-create', Auth::id()) || hasRoutePermission('admin-events-edit', Auth::id())) { {	{
+	},
+	
+	{
 		title: "ACTIONS",
 		maxWidth: 150,
 		field: "actions",
@@ -119,7 +121,9 @@
 		formatter: function formatter(cell, formatterParams) {
 			return cell.getData().actions;
 		}
-	},{
+	},
+	
+	{
 		title: "{{strtoupper(__('event.name'))}}",
 		minWidth: 220,
 		responsive: 0,

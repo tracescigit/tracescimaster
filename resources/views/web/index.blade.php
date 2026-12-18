@@ -1027,31 +1027,27 @@ padding: 0 24px;
 @include('web.partials.home.description')
 
 <!-- refresh-phone -->
-<div id="printing-systems" class="refresh-phone padding-content">
+<div id="printing-systems" class="refresh-phone padding-content" style="padding-top: 0px !important;">
   <div class="container">
     <div class="row">
-      <div class="col-md-12 col-sm-12 col-xs-12">
-        <div class="title-block">
-          <div class="riven-heading text-center" data-sr="enter top wait 0.3s">
-            <h2>
-              Integrated Printing, Software & <span style="color:#7a0d7d">Traceability Solutions</span>
-            </h2>
+      <div class="col-md-12 text-center">
+        <div class="main-title wow zoomIn">
+          <div class="main-shadow-heading">
+            <h2>Integrated Printing, Software &amp; <span>Traceability Solutions</span></h2>
           </div>
+          <h2>Integrated Printing, Software &amp; <span style="color:#7a0d7d">Traceability Solutions</span></h2>
+          <h3>Explore our machines, intelligent software and integrated solutions designed to connect every stage of the product journey</h3>
         </div>
-        <div class="refresh-phone-content">
-          <div class="text-desc">
-            <p class="text-center">Explore our machines, intelligent software and integrated solutions designed to connect every stage of the product journey.</p>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
-            <span style="display:block; width:56px; height:2px; background:#000000;"></span>
-            <p style="margin:0; font-size:14px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#7a0d7d;">Integrated Printing & Software Solutions</p>
-            <span style="display:block; width:56px; height:2px; background:#000000;"></span>
-          </div>
+
+        <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
+          <span style="display:block; width:56px; height:2px; background:#000000;"></span>
+          <p style="margin:0; font-size:14px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#7a0d7d;">Integrated Printing &amp; Software Solutions</p>
+          <span style="display:block; width:56px; height:2px; background:#000000;"></span>
         </div>
-        <div class="spacer-100"></div>
       </div>
     </div>
   </div>
+  <div class="spacer-100"></div>
   @include('web.partials.home.work')
   <div class="spacer-100"></div>
 </div>
@@ -1079,7 +1075,7 @@ padding: 0 24px;
       <div class="row">
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
-            <h2>Industrial variable data</h2>
+            <h2>Industrial VDP</h2>
             <p>Print unique serial numbers, barcodes, QR codes and variable product information directly onto products and packaging, ensuring accurate identification and consistent coding across manufacturing operations.
             </p>
             <a href="#"></a>
@@ -1124,8 +1120,8 @@ padding: 0 24px;
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInRight">
-            <h2>Digital Tax Stamping</h2>
-            <p>Streamline government code issuance, monitor regulated production activities and simplify compliance reporting. Maintain accurate records, support product tracking and improve regulatory oversight through integrated digital workflows.
+            <h2>Complete Traceability</h2>
+            <p>Streamline code issuance, monitor regulated production activities and simplify compliance reporting. Maintain accurate records, enable end-to-end product traceability and improve operational oversight through integrated digital workflows.
             </p>
             <a href="#"></a>
             <span><i class="icon icon-MessageLeft"></i></span>
@@ -1372,89 +1368,239 @@ padding: 0 24px;
 
 {{-- ===== Help / Contact CTA card (above footer) ===== --}}
 <style>
-  #help26 { padding: 60px 15px 80px; background: #fff; }
+  #help26 {
+    padding: 60px 15px 80px;
+    background: #fff;
+  }
+
   #help26 .h26-card {
-    max-width: 1100px; margin: 0 auto; border-radius: 24px; overflow: hidden;
-    display: grid; grid-template-columns: 1.1fr 1fr;
-    background: #fff; border: 1px solid #ece3ee;
-    box-shadow: 0 20px 55px rgba(60,20,62,.12);
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background: #fff;
+    border: 1px solid #ece3ee;
+    box-shadow: 0 20px 55px rgba(60, 20, 62, .12);
   }
 
   /* left: message */
-  #help26 .h26-left { padding: 48px 44px; }
+  #help26 .h26-left {
+    padding: 48px 44px;
+  }
+
   #help26 .h26-eyebrow {
-    display: inline-block; margin-bottom: 16px; padding: 6px 14px; border-radius: 20px;
-    background: #f6e9f7; color: #7a0d7d;
-    font: 700 12px "Raleway", Arial, sans-serif; letter-spacing: 1.4px; text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #f6e9f7;
+    color: #7a0d7d;
+    font: 700 12px "Raleway", Arial, sans-serif;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
   }
+
   #help26 h2 {
-    margin: 0 0 14px; font: 800 34px/1.25 "Raleway", Arial, sans-serif;
-    color: #14130f; text-transform: none; letter-spacing: 0;
+    margin: 0 0 14px;
+    font: 800 34px/1.25 "Raleway", Arial, sans-serif;
+    color: #14130f;
+    text-transform: none;
+    letter-spacing: 0;
   }
+
   #help26 h2 .h26-word {
-    display: inline-block; color: #7a0d7d; border-bottom: 3px solid #e7c6e9;
+    display: inline-block;
+    color: #7a0d7d;
+    border-bottom: 3px solid #e7c6e9;
     transition: opacity .35s ease, transform .35s ease;
   }
-  #help26 h2 .h26-word.is-out { opacity: 0; transform: translateY(8px); }
-  #help26 .h26-left p { margin: 0 0 26px; font: 500 16px/1.7 "Raleway", Arial, sans-serif; color: #5c5a52; }
+
+  #help26 h2 .h26-word.is-out {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  #help26 .h26-left p {
+    margin: 0 0 26px;
+    font: 500 16px/1.7 "Raleway", Arial, sans-serif;
+    color: #5c5a52;
+  }
 
   #help26 .h26-main {
-    display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 30px;
-    border-radius: 30px; text-decoration: none; color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #fff;
     background: linear-gradient(135deg, #8f1a92, #6a0a6c);
-    font: 800 13px "Raleway", Arial, sans-serif; letter-spacing: .8px; text-transform: uppercase;
-    box-shadow: 0 10px 22px rgba(122,13,125,.35);
+    font: 800 13px "Raleway", Arial, sans-serif;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 22px rgba(122, 13, 125, .35);
     transition: transform .25s ease, box-shadow .25s ease;
   }
-  #help26 .h26-main:hover { transform: translateY(-3px); box-shadow: 0 16px 28px rgba(122,13,125,.45); color: #fff; }
-  #help26 .h26-main .arr { display: inline-block; transition: transform .25s ease; }
-  #help26 .h26-main:hover .arr { transform: translateX(6px); }
+
+  #help26 .h26-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px rgba(122, 13, 125, .45);
+    color: #fff;
+  }
+
+  #help26 .h26-main .arr {
+    display: inline-block;
+    transition: transform .25s ease;
+  }
+
+  #help26 .h26-main:hover .arr {
+    transform: translateX(6px);
+  }
 
   /* right: clickable option tiles */
   #help26 .h26-right {
-    padding: 36px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    padding: 36px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
     background: radial-gradient(circle at 85% 10%, #f3dff4 0%, #f8f2f4 55%, #f5f0e6 100%);
   }
+
   #help26 .h26-tile {
-    position: relative; display: flex; align-items: center; gap: 16px;
-    padding: 16px 20px; border-radius: 16px; text-decoration: none;
-    background: #fff; border: 1px solid #efe6f0; color: #14130f;
-    box-shadow: 0 4px 14px rgba(40,35,25,.08);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #efe6f0;
+    color: #14130f;
+    box-shadow: 0 4px 14px rgba(40, 35, 25, .08);
     transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
   }
+
   #help26 .h26-tile:hover {
-    transform: translateX(-8px); border-color: #c98ccc; color: #14130f;
-    box-shadow: 0 14px 28px rgba(122,13,125,.2);
+    transform: translateX(-8px);
+    border-color: #c98ccc;
+    color: #14130f;
+    box-shadow: 0 14px 28px rgba(122, 13, 125, .2);
   }
+
   #help26 .h26-ico {
-    flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: #f6e9f7; color: #7a0d7d; transition: background .3s, color .3s;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6e9f7;
+    color: #7a0d7d;
+    transition: background .3s, color .3s;
   }
-  #help26 .h26-tile:hover .h26-ico { background: #7a0d7d; color: #fff; }
-  #help26 .h26-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  #help26 .h26-txt { flex: 1; min-width: 0; }
-  #help26 .h26-txt strong { display: block; font: 700 15px/1.3 "Raleway", Arial, sans-serif; }
-  #help26 .h26-txt small { display: block; margin-top: 2px; font: 500 12.5px/1.4 "Raleway", Arial, sans-serif; color: #77735f; }
-  #help26 .h26-go { color: #7a0d7d; font-size: 20px; transition: transform .3s ease; }
-  #help26 .h26-tile:hover .h26-go { transform: translateX(5px); }
+
+  #help26 .h26-tile:hover .h26-ico {
+    background: #7a0d7d;
+    color: #fff;
+  }
+
+  #help26 .h26-ico svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #help26 .h26-txt {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #help26 .h26-txt strong {
+    display: block;
+    font: 700 15px/1.3 "Raleway", Arial, sans-serif;
+  }
+
+  #help26 .h26-txt small {
+    display: block;
+    margin-top: 2px;
+    font: 500 12.5px/1.4 "Raleway", Arial, sans-serif;
+    color: #77735f;
+  }
+
+  #help26 .h26-go {
+    color: #7a0d7d;
+    font-size: 20px;
+    transition: transform .3s ease;
+  }
+
+  #help26 .h26-tile:hover .h26-go {
+    transform: translateX(5px);
+  }
 
   @media (max-width: 860px) {
-    #help26 .h26-card { grid-template-columns: 1fr; }
-    #help26 .h26-left { padding: 34px 26px 26px; }
-    #help26 .h26-right { padding: 26px; }
-    #help26 h2 { font-size: 27px; }
-    #help26 .h26-tile:hover { transform: translateY(-4px); }
+    #help26 .h26-card {
+      grid-template-columns: 1fr;
+    }
+
+    #help26 .h26-left {
+      padding: 34px 26px 26px;
+    }
+
+    #help26 .h26-right {
+      padding: 26px;
+    }
+
+    #help26 h2 {
+      font-size: 27px;
+    }
+
+    #help26 .h26-tile:hover {
+      transform: translateY(-4px);
+    }
   }
+
   @media (max-width: 480px) {
-    #help26 { padding: 40px 12px 60px; }
-    #help26 .h26-card { border-radius: 18px; }
-    #help26 h2 { font-size: 23px; }
-    #help26 .h26-left p { font-size: 14.5px; }
-    #help26 .h26-main { width: 100%; justify-content: center; }
+    #help26 {
+      padding: 40px 12px 60px;
+    }
+
+    #help26 .h26-card {
+      border-radius: 18px;
+    }
+
+    #help26 h2 {
+      font-size: 23px;
+    }
+
+    #help26 .h26-left p {
+      font-size: 14.5px;
+    }
+
+    #help26 .h26-main {
+      width: 100%;
+      justify-content: center;
+    }
   }
+
   @media (prefers-reduced-motion: reduce) {
-    #help26 .h26-word, #help26 .h26-tile, #help26 .h26-main, #help26 .h26-go, #help26 .h26-ico { transition: none; }
+
+    #help26 .h26-word,
+    #help26 .h26-tile,
+    #help26 .h26-main,
+    #help26 .h26-go,
+    #help26 .h26-ico {
+      transition: none;
+    }
   }
 </style>
 
@@ -1462,20 +1608,25 @@ padding: 0 24px;
   <div class="h26-card">
 
     <div class="h26-left">
-      <span class="h26-eyebrow">We are here to help</span>
-      <h2>Having <span class="h26-word" id="h26Word">doubts</span> about Tracesci?</h2>
+      <span class="h26-eyebrow">Curious? Let's talk</span>
+      <h2>Want to know more about <span class="h26-word" id="h26Word">Hyperloop</span>?</h2>
       <p>Contact us and learn everything in detail from our experts. From printing systems to serialization, authentication and traceability, we will walk you through it.</p>
       <!-- <a class="h26-main" href="{{ url('/contact') }}">Contact Us <span class="arr">&rarr;</span></a> -->
     </div>
 
     <div class="h26-right">
       <a class="h26-tile" href="{{ route('contact-us') }}">
-        <span class="h26-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+        <span class="h26-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16v11H8l-4 4z" />
+          </svg></span>
         <span class="h26-txt"><strong>Talk to an expert</strong><small>Get answers to your questions</small></span>
         <span class="h26-go">&rarr;</span>
       </a>
       <a class="h26-tile" href="{{ url('/demo-scheduling') }}">
-        <span class="h26-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <span class="h26-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4" />
+          </svg></span>
         <span class="h26-txt"><strong>Book a technical demo</strong><small>See the platform in action</small></span>
         <span class="h26-go">&rarr;</span>
       </a>
@@ -1490,14 +1641,15 @@ padding: 0 24px;
 </section>
 
 <script>
-  // rotating word in the heading: doubts -> issues -> questions
-  (function () {
+  // rotating word in the heading: Hyperloop -> Elite 4 -> Razor 6 -> Cloud Solution -> Enterprise Solution
+  (function() {
     var el = document.getElementById('h26Word');
     if (!el) return;
-    var words = ['doubts', 'issues', 'questions'], i = 0;
-    setInterval(function () {
+    var words = ['Hyperloop', 'Elite 4', 'Razor 6', 'Cloud Solution', 'Enterprise Solution'],
+      i = 0;
+    setInterval(function() {
       el.classList.add('is-out');
-      setTimeout(function () {
+      setTimeout(function() {
         i = (i + 1) % words.length;
         el.textContent = words[i];
         el.classList.remove('is-out');

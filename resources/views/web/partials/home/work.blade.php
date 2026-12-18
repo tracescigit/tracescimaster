@@ -13,70 +13,93 @@
      ===================================================================== --}}
 @php
 $blankCard = [
-  'title'       => '',
-  'subtitle'    => '',
-  'image'       => '',
-  'description' => '',
-  'tags'        => [],
-  'link'        => '',
+'title' => '',
+'subtitle' => '',
+'image' => '',
+'description' => '',
+'tags' => [],
+'link' => '',
 ];
 
 $workTabs = [
-  [
-    'id'    => 'wk-machine',
-    'label' => 'Machine',
-    'cards' => [
-      [
-        'title'       => 'Hyperloop',
-        'subtitle'    => 'Slit. Inspect. Print. All in one loop.',
-        'image'       => 'dist/images/hyperloop_mobile_banner.png',
-        'description' => 'Automated digital slitting, 100% online inspection and variable data printing in a single pass. Reads 1D, 2D, QR and security codes with OCR and ICV verification, generating inspection reports automatically.',
-        'tags'        => [
-          'Automated Digital Slitting',
-          '100% Online Inspection',
-          'Reads 1D, 2D, QR and Security Codes',
-          'OCR and ICV Verification',
-        ],
-        'link'        => route('product-hyperloop'),
-      ],
-      [
-        'title'       => 'Elite 4',
-        'subtitle'    => 'High-speed inkjet for 24×7 production.',
-        'image'       => 'dist/images/elite4_section.webp',
-        'description' => 'Multicolor high-speed variable data printing built for non-stop 24×7 production, running at up to 200 m/min depending on the substrate type. Dependable, consistent output with easy operation and quick ROI.',
-        'tags'        => [
-          'Multicolor Variable Data Printing',
-          'Built for Non-Stop 24×7 Production',
-          'Up to 200 m/min (Subject to Substrate)',
-          'Easy Operation and Quick ROI',
-        ],
-        'link'        => route('product-elite4'),
-      ],
-      [
-        'title'       => 'Razor 6',
-        'subtitle'    => 'Sharp, high-resolution variable data printing.',
-        'image'       => 'dist/images/Razor6_small5.webp',
-        'description' => 'UV-curable and aqueous ink systems deliver high-speed printing at 600×600 and 600×300 dpi and more, with sharp, consistent print quality. Simple to operate, with a quick return on your investment.',
-        'tags'        => [
-          'UV-Curable and Aqueous Inks',
-          '600×600 and 600×300 dpi and More',
-          'Sharp, Consistent Print Quality',
-          'Simple to Operate, Quick ROI',
-        ],
-        'link'        => route('product-razor6'),
-      ],
-    ],
-  ],
-  [
-    'id'    => 'wk-software',
-    'label' => 'Software',
-    'cards' => [$blankCard, $blankCard, $blankCard], // replace with real cards later
-  ],
-  [
-    'id'    => 'wk-govt',
-    'label' => 'Govt',
-    'cards' => [$blankCard, $blankCard, $blankCard], // replace with real cards later
-  ],
+[
+'id' => 'wk-machine',
+'label' => 'Systems',
+'cards' => [
+[
+'title' => 'Hyperloop',
+'subtitle' => 'Print. Inspect. Finish. All in one loop.',
+'image' => 'dist/images/hyperloop_mobile_banner.png',
+'description' => 'Print, inspect and finish in one pass with sharp monochrome and CMYK variable data printing. 100% online inspection checks every print and code as it is produced, while automatic reports help increase production speed and reduce errors on every production run.',
+'tags' => [
+'VDP in Monochrome and CMYK',
+'100% Online Inspection',
+'Automated Digital Finishing',
+'Reads 1D, 2D, QR and Security Codes',
+],
+'link' => route('product-hyperloop'),
+],
+[
+'title' => 'Elite 4',
+'subtitle' => 'High-speed inkjet for 24×7 production.',
+'image' => 'dist/images/elite4_section.webp',
+'description' => 'Deliver high-speed multicolor variable data printing for continuous 24×7 production at speeds up to 200 m/min, depending on substrate. Engineered for dependable output, it combines easy operation, consistent performance and quick return on investment.',
+'tags' => [
+'Multicolor Variable Data Printing',
+'Built for Non-Stop 24×7 Production',
+'Up to 200 m/min (Subject to Substrate)',
+'Easy Operation and Quick ROI',
+],
+'link' => route('product-elite4'),
+],
+[
+'title' => 'Razor 6',
+'subtitle' => 'Sharp, high-resolution variable data printing.',
+'image' => 'dist/images/Razor6_small5.webp',
+'description' => 'UV-curable and aqueous ink systems enable high-speed printing at 600×600 and 600×300 dpi, delivering sharp, consistent print quality. Designed for simple operation and reliable performance, they help improve productivity while ensuring a quick return on your investment.',
+'tags' => [
+'UV-Curable and Aqueous Inks',
+'600×600 and 600×300 dpi and More',
+'Sharp, Consistent Print Quality',
+'Simple to Operate, Quick ROI',
+],
+'link' => route('product-razor6'),
+],
+],
+],
+[
+'id' => 'wk-software',
+'label' => 'Software',
+'cards' => [
+[
+'title' => 'Cloud',
+'subtitle' => 'One platform. Every stakeholder. Zero counterfeits.',
+'image' => 'dist/images/analytics.webp',
+'description' => 'Serialize every product unit with a unique QR code and track its complete journey from manufacturer to end consumer. Accessible by brands, inspectors and governments, with real-time fraud alerts and blockchain-backed traceability on one unified platform.',
+'tags' => [
+'Anti-Counterfeiting and Verification',
+'Real-Time Supply Chain Visibility',
+'Real-Time Fraud Alerts',
+'GS1 Compliant',
+],
+'link' => route('cloud-solution'),
+],
+[
+'title' => 'Enterprise',
+'subtitle' => 'Full control. Every stakeholder. Zero counterfeits.',
+'image' => 'dist/images/enterprise.webp',
+'description' => 'A fully customized, large-scale serialization and authentication platform for governments, large brands and enterprises. Hosted, on-premise or dedicated portal, with role-based access and support for unlimited brands, SKUs and product volumes.',
+'tags' => [
+'Fully Customized Platform',
+'Multi-Stakeholder Integration',
+'Hosted, On-Premise or Dedicated Portal',
+'Scalable to Unlimited SKUs and Volumes',
+],
+'link' => route('enterprise-solution'),
+],
+],
+],
+
 ];
 @endphp
 
@@ -237,7 +260,8 @@ $workTabs = [
     font-size: 28px;
     line-height: 1.2;
     font-weight: 400;
-    color: #000; /* front (image side) title: black; the back title stays purple */
+    color: #000;
+    /* front (image side) title: black; the back title stays purple */
     margin: 0;
   }
 
@@ -266,7 +290,8 @@ $workTabs = [
     border-top: 4px solid #b9b9b9;
     color: #333;
     padding: 26px 28px 22px;
-    overflow: hidden; /* no scrollbar */
+    overflow: hidden;
+    /* no scrollbar */
   }
 
   #wk26-work .wk26-back .wk26-card-title {
@@ -446,7 +471,7 @@ $workTabs = [
           role="tabpanel"
           id="panel-{{ $tab['id'] }}"
           aria-labelledby="tab-{{ $tab['id'] }}"
-          @if($i !== 0) hidden @endif>
+          @if($i !==0) hidden @endif>
 
           <div class="wk26-cards">
             @foreach($tab['cards'] as $card)

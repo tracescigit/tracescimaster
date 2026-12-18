@@ -158,12 +158,11 @@
   margin: 0 0 12px; font-family: "Raleway", Arial, sans-serif;
   font-size: 25px; line-height: 1.22; font-weight: 700; color: #14130f;
 }
-.evp-desc{ margin: 0 0 16px; font-size: 14px; line-height: 1.55; font-weight: 700; color: #4a483f; }
-
-.evp-count{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 16px; }
-.evp-box{ box-shadow: 0 2px 5px rgba(60,50,30,.18); text-align: center; background: #eee8da; }
-.evp-box b{ display: block; padding: 6px 0 2px; font-size: 44px; line-height: 1.15; font-weight: 400; color: #2b2a26; }
-.evp-box span{ display: block; padding: 8px 0; background: #e3dccb; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #4a483f; }
+.evp-desc{
+  flex: 1 1 auto; min-height: 0; margin: 0 0 14px;
+  overflow: hidden; white-space: pre-line;      /* the script below trims the words so the text always fits the card */
+  font-size: 14.5px; line-height: 1.65; font-weight: 600; color: #4a483f;
+}
 
 .evp-info{ margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-family: "Raleway", Arial, sans-serif; font-style: italic; font-size: 13.5px; font-weight: 600; color: #4a483f; }
 .evp-info div{ display: flex; gap: 8px; align-items: flex-start; }
@@ -207,9 +206,6 @@
   .evp-body{ padding: 16px 16px 8px; }
   .evp-title{ font-size: 19px; margin-bottom: 6px; }
   .evp-desc{ font-size: 12.5px; margin-bottom: 10px; }
-  .evp-count{ gap: 10px; margin-bottom: 10px; }
-  .evp-box b{ font-size: 28px; }
-  .evp-box span{ font-size: 11px; padding: 5px 0; }
   .evp-foot{ padding: 10px 16px; }
   .evp-date{ left: 10px; top: 10px; width: 52px; }
   .evp-hint{ display: none; }
@@ -286,7 +282,7 @@
                 $address = trim(($event->address ?? '') . ', ' . ($event->city ?? ''), ', ');
                 $plain   = trim(strip_tags($event->description ?? ''));
                 $desc    = $plain !== ''
-                    ? \Illuminate\Support\Str::words($plain, 30, '...')
+                    ? \Illuminate\Support\Str::words($plain, 50, '...')   // max 50 words (change 50 to adjust)
                     : 'Join us at ' . $event->name . ($event->city ? ' in ' . $event->city : '') . ' to see our latest printing and traceability solutions and speak with our team.';
             @endphp
 
@@ -304,13 +300,7 @@
               <div class="evp-panel">
                 <div class="evp-body">
                   <h3 class="evp-title">{{ $event->name }}</h3>
-                  <p class="evp-desc">{{ $desc }}</p>
-
-                  <div class="evp-count">
-                    <div class="evp-box"><b data-u="d">0</b><span>Days</span></div>
-                    <div class="evp-box"><b data-u="h">0</b><span>Hours</span></div>
-                    <div class="evp-box"><b data-u="m">0</b><span>Minutes</span></div>
-                  </div>
+                  <p class="evp-desc" data-full="{{ $desc }}">{{ $desc }}</p>
 
                   <div class="evp-info">
                     <div>
@@ -489,19 +479,27 @@
     });
   });
 
-  // countdowns
-  function tick() {
-    var now = Date.now();
-    cards.forEach(function (c) {
-      var s = c.getAttribute("data-start");
-      var diff = s ? Math.max(0, new Date(s).getTime() - now) : 0;
-      c.querySelector('[data-u="d"]').textContent = Math.floor(diff / 864e5);
-      c.querySelector('[data-u="h"]').textContent = Math.floor(diff % 864e5 / 36e5);
-      c.querySelector('[data-u="m"]').textContent = Math.floor(diff % 36e5 / 6e4);
+  // fit each description to the space available in its card (trims words and adds an ellipsis)
+  var descs = pin.querySelectorAll(".evp-desc");
+  function fitDesc() {
+    descs.forEach(function (el) {
+      var full = el.getAttribute("data-full") || "";
+      el.textContent = full;
+      if (el.scrollHeight <= el.clientHeight + 1) return;      // already fits
+      var words = full.split(/\s+/), lo = 0, hi = words.length;
+      while (lo < hi) {                                        // find the most words that fit
+        var mid = Math.ceil((lo + hi) / 2);
+        el.textContent = words.slice(0, mid).join(" ") + "\u2026";
+        if (el.scrollHeight <= el.clientHeight + 1) lo = mid; else hi = mid - 1;
+      }
+      el.textContent = lo ? words.slice(0, lo).join(" ") + "\u2026" : "";
     });
   }
-  tick();
-  setInterval(tick, 30000);
+  fitDesc();
+  window.addEventListener("load", fitDesc);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDesc);
+  var fitTimer;
+  window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitDesc, 150); });
 
   render();
   onScroll();

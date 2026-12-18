@@ -334,7 +334,7 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     }
   }
 
-  /* ---------- Contact card: right corner, sticky on scroll ---------- */
+  /* ---------- Promo card: right corner, sticky on scroll ---------- */
   #bn26-banner .bn26-contact {
     position: fixed;   /* sticky: stays on screen while the page scrolls (top is set by the script at the bottom) */
     top: 130px;        /* fallback only; the script below keeps it below the header and sticks it on scroll */
@@ -377,7 +377,7 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: #e08ee3;
+    color: #fff;
   }
 
   #bn26-banner .bn26-contact-tag i {
@@ -395,7 +395,74 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     font-size: 13.5px;
     font-weight: 500;
     line-height: 21px;
-    color: rgba(255, 255, 255, .9);
+    color: #fff;
+  }
+
+  /* "Presenting Elite 4": white label, purple product name */
+  #bn26-banner .bn26-promo-present {
+    margin: 0 0 8px;
+    font-family: "Raleway", sans-serif;
+  }
+
+  /* label pill: purple-tinted capsule with a barcode icon and a soft light sweep */
+  #bn26-banner .bn26-promo-present small {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 6px;
+    padding: 3px 9px 3px 7px;
+    border-radius: 20px;
+    border: 1px solid rgba(224, 142, 227, .4);
+    background: linear-gradient(135deg, rgba(143, 26, 146, .35), rgba(122, 13, 125, .15));
+    box-shadow: 0 2px 8px rgba(122, 13, 125, .25), inset 0 1px 0 rgba(255, 255, 255, .12);
+    overflow: hidden;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .9px;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: #fff;
+  }
+
+  #bn26-banner .bn26-promo-present small svg {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: #e08ee3;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  #bn26-banner .bn26-promo-present small:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent);
+    transform: skewX(-20deg);
+    animation: bn26Sheen 4s ease-in-out infinite;
+  }
+
+  /* full name on desktop, short "VDP" on phones */
+  #bn26-banner .bn26-promo-present .vdp-short {
+    display: none;
+  }
+
+  @keyframes bn26Sheen {
+    0%, 55% { left: -60%; }
+    100%    { left: 130%; }
+  }
+
+  #bn26-banner .bn26-promo-present strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #e08ee3;
   }
 
   #bn26-banner .bn26-contact-btn {
@@ -441,11 +508,29 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
       line-height: 18px;
       margin-bottom: 10px;
     }
+
+    #bn26-banner .bn26-promo-present small {
+      font-size: 8.5px;
+      padding: 2px 8px 2px 6px;
+    }
+
+    #bn26-banner .bn26-promo-present .vdp-full {
+      display: none;
+    }
+
+    #bn26-banner .bn26-promo-present .vdp-short {
+      display: inline;
+    }
+
+    #bn26-banner .bn26-promo-present strong {
+      font-size: 22px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     #bn26-banner .bn26-contact,
-    #bn26-banner .bn26-contact-tag i {
+    #bn26-banner .bn26-contact-tag i,
+    #bn26-banner .bn26-promo-present small:after {
       animation: none;
     }
   }
@@ -543,11 +628,19 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
   </video>
   <div class="bn26-veil"></div>
 
-  {{-- Contact card: right corner, sticky on scroll --}}
+  {{-- Product info card: right corner, sticky on scroll (static Elite 4 content for now) --}}
   <div class="bn26-contact">
-    <div class="bn26-contact-tag"><i></i> Need help?</div>
-    <p>Questions about Tracesci? Talk to our experts and learn everything in detail.</p>
-    <a class="bn26-contact-btn" href="{{ route('contact-us') }}">Contact Us</a>
+    <div class="bn26-contact-tag"><i></i> At a glance</div>
+    <div class="bn26-promo-present">
+      <small>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12" /></svg>
+        <span class="vdp-full">Variable Data Printing</span>
+        <span class="vdp-short" aria-label="Variable Data Printing">VDP</span>
+      </small>
+      <strong>Elite 4</strong>
+    </div>
+    <p>Questions about Elite4? Talk to our experts and learn everything in detail.</p>
+    <a class="bn26-contact-btn" href="{{ \Illuminate\Support\Facades\Route::has('get_in_touch') ? route('get_in_touch') : route('contact-us') }}">Contact Us</a>
   </div>
 
   <div class="bn26-inner">
@@ -640,7 +733,7 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
 </script>
 
 <script>
-  /* Sticky contact card: sits below the header over the banner, stays pinned while the page scrolls, and hides at #help26 */
+  /* Sticky promo card: sits below the header over the banner, stays pinned while the page scrolls, and hides at #help26 */
   (function() {
     var banner = document.getElementById('bn26-banner');
     var card = banner && banner.querySelector('.bn26-contact');

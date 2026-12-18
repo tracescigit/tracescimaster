@@ -44,7 +44,7 @@ class Event extends Model
             if ($search_value == 'active') {
                 $search_value = '1';
             }
-
+            
             $q->where(function ($query) use ($search_field, $search_type, $search_value) {
                 $query->where($search_field, $search_type, ($search_type == 'like' ? ('%' . $search_value . '%') : $search_value));
             });

@@ -22,10 +22,10 @@ class EventController extends Controller
             $search_value   = $request['filters'] ? $request['filters']['0']['value'] : '';
             $orderby        = $request['sorters'] ? $request['sorters']['0']['field'] : '';
             $order          = $orderby != "" ? $request['sorters']['0']['dir'] : "";
-
+            
             $start_date = $request['filters'] ? $request['filters']['1']['value'] : '';
             $end_date = $request['filters'] ? $request['filters']['2']['value'] : '';
-
+            
             $response       = Event::getAdminUserModel($limit, $page, $orderby, $order, $search_field, $search_type, $search_value, $start_date, $end_date);
 
             if (!$response) {
@@ -38,7 +38,7 @@ class EventController extends Controller
                 $total      = $response['total'];
             }
 
-            $BlogsData = array();
+            $EventsData = array();
             $i = 1;
 
             foreach ($events as $event) {
@@ -56,14 +56,14 @@ class EventController extends Controller
                 $actions            = view('admin.events.actions', ['id' => $event->id]);
                 $u['actions']       = $actions->render();
 
-                $BlogsData[] = $u;
+                $EventsData[] = $u;
                 $i++;
                 unset($u);
             }
 
             $return = [
                 "last_page"         =>  $last_page,
-                "data"              =>  $BlogsData,
+                "data"              =>  $EventsData,
                 "total" => $total
             ];
 
