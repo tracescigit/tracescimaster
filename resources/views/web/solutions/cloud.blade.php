@@ -804,6 +804,35 @@
             padding: 0 24px;
         }
     }
+    /* Real-Time Tracking: equal-size image cards */
+    .rt-cards {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .rt-cards > [class*="col-"] {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .rt-cards .rt-img {
+        width: 100%;
+        aspect-ratio: 4 / 3;   /* same frame for every card: change to 16 / 9 for wider cards */
+        object-fit: cover;     /* crops to fill the frame instead of stretching */
+        object-position: center;
+        border-radius: 8px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        display: block;
+    }
+
+    .rt-cards .rt-caption {
+        text-align: center;
+        margin-top: 12px;
+        color: #000;
+        font-weight: 600;
+    }
+
     /* the section after the banner slides over the fixed image */
     #overview {
         position: relative;
@@ -1146,18 +1175,18 @@
                 </p>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-4 wow fadeInLeft" style="margin-bottom:20px;">
-                <img src="{{ asset('dist/images/location_tracking.jpg') }}" alt="Live GPS Tracking" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
-                <p style="text-align:center; margin-top:12px; color:#000000; font-weight:600;">Point to Point Tracking</p>
+        <div class="row rt-cards">
+            <div class="col-md-4 wow fadeInLeft">
+                <img src="{{ asset('dist/images/location_tracking.jpg') }}" alt="Live GPS Tracking" class="rt-img">
+                <p class="rt-caption">Point to Point Tracking</p>
             </div>
-            <div class="col-md-4 wow fadeInUp" style="margin-bottom:20px;">
-                <img src="{{ asset('dist/images/scan_history.jpg') }}" alt="Scan History Timeline" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
-                <p style="text-align:center; margin-top:12px; color:#000000; font-weight:600;">Full Scan History Timeline</p>
+            <div class="col-md-4 wow fadeInUp">
+                <img src="{{ asset('dist/images/scan_timeline2.webp') }}" alt="Scan History Timeline" class="rt-img">
+                <p class="rt-caption">Full Scan History Timeline</p>
             </div>
-            <div class="col-md-4 wow fadeInRight" style="margin-bottom:20px;">
-                <img src="{{ asset('dist/images/blogchain.webp') }}" alt="Blockchain Verification Ledger" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
-                <p style="text-align:center; margin-top:12px; color:#000000; font-weight:600;">Immutable Blockchain Ledger</p>
+            <div class="col-md-4 wow fadeInRight">
+                <img src="{{ asset('dist/images/blogchain.webp') }}" alt="Blockchain Verification Ledger" class="rt-img">
+                <p class="rt-caption">Immutable Blockchain Ledger</p>
             </div>
         </div>
     </div>
