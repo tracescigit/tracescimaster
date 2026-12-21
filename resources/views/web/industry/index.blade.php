@@ -2,7 +2,7 @@
 @section('content')
 <style>
     .product_demo {
-        background: #f5f5f5;
+        background: #fff;
         padding: 10px 0px 20px 0;
         text-align: center;
         position: relative;
@@ -53,74 +53,6 @@
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
-    /* Image matches the text column height exactly: from the heading to the
-       "Discuss Your Application" button (Corrugation section). */
-    .industry-img.industry-img--short {
-        width: 100%;
-        object-fit: cover;
-        /* crops instead of squashing */
-        object-position: center;
-        border-radius: 8px;
-        display: block;
-        margin-top: 0 !important;
-    }
-
-    @media (min-width: 992px) {
-
-        /* Both columns become the same height (works with Bootstrap 3 or 4) */
-        .industry-row {
-            display: flex;
-            align-items: stretch !important;
-            position: relative;
-        }
-
-        /* Remove theme spacing above the heading */
-        .industry-row .main-title {
-            margin-top: 0 !important;
-            padding-top: 0 !important;
-        }
-
-        .industry-row .main-title h2 {
-            margin-top: 0 !important;
-        }
-
-        .industry-row>[class*="col-"] {
-            float: none;
-        }
-
-        /* Remove extra space above the heading and below the button */
-        .industry-row .main-title {
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .industry-row .main-title h2 {
-            margin-top: 0;
-        }
-
-        /* Image fills its column, so its height follows the text column */
-        .industry-row .industry-media {
-            position: relative;
-        }
-
-        .industry-row .industry-media .industry-img--short {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 15px;
-            right: 15px;
-            width: calc(100% - 30px);
-            height: 100% !important;
-        }
-    }
-
-    /* On mobile the columns stack, so let the image size naturally */
-    @media (max-width: 991px) {
-        .industry-img.industry-img--short {
-            height: auto !important;
-            margin-top: 25px !important;
-        }
-    }
 
     .product_demo .enterprise-btn::before {
         content: "";
@@ -702,123 +634,413 @@
             transition: none;
         }
     }
+    /* SOLUTIONS (industry cards): 70px above and below, like the other sections.
+       The theme's own spacing is reset first, so only these 70px values apply. */
+    #overview {
+        padding-top: 70px !important;
+        padding-bottom: 0 !important;
+        margin: 0 !important;
+    }
+
+    #overview > .container .main-title {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        /* GAP between the heading and the cards: lower to bring them closer */
+        margin-bottom: 30px !important;
+        padding-bottom: 0 !important;
+    }
+
+    #overview > .container .main-title h3 {
+        margin-bottom: 0 !important;
+    }
+
+    #overview .welcome-content {
+        margin: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 70px !important;
+    }
+
+    #overview .welcome-content .row {
+        margin-bottom: 0 !important;
+    }
+
+    #overview .welcome-single-content {
+        margin-bottom: 0 !important;
+        /* CARD PADDING: space inside each card (top/bottom, left/right) */
+        padding: 32px 24px !important;
+    }
+
+    @media (max-width: 991px) {
+        #overview .welcome-single-content {
+            padding: 26px 18px !important;
+        }
+    }
+
+    /* phones: the cards stack, so keep a small gap between them */
+    @media (max-width: 767px) {
+        #overview .welcome-content [class*="col-"] + [class*="col-"] .welcome-single-content {
+            margin-top: 20px !important;
+        }
+    }
+
+    /* ALL INDUSTRY SECTIONS (Wood, Pharma, Foam, Packaging, VDP):
+       equal space above and below. Image and text are centred against each other,
+       so only the section's 70px padding (.industry-section) sets the top and bottom space. */
+    .industry-section .main-title {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .industry-section .main-title h2 {
+        margin-top: 0 !important;
+    }
+
+    .industry-section .industry-img,
+    .industry-section .vdp-box {
+        display: block;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    @media (min-width: 992px) {
+        .industry-section .row {
+            display: flex;
+            align-items: center;
+        }
+
+        .industry-section .row:before,
+        .industry-section .row:after {
+            display: none;
+        }
+
+        .industry-section .row > [class*="col-"] {
+            float: none;
+        }
+    }
+
+    /* phones/tablets: columns stack, small gap between them */
+    @media (max-width: 991px) {
+        .industry-section .row > [class*="col-"] + [class*="col-"] {
+            margin-top: 25px;
+        }
+    }
+
+    /* OTHER INDUSTRIES: no extra theme space above the heading */
+    #other-industries .title-block,
+    #other-industries .riven-heading,
+    #other-industries .riven-heading h2 {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Packaging image: same height as the text (heading -> Discuss button) on desktop */
+    #corrugation .pack-img {
+        display: block;
+        object-fit: cover; /* crops instead of squashing */
+        object-position: center;
+    }
+
+    @media (max-width: 991px) {
+        #corrugation .pack-img {
+            height: auto !important;
+            margin-top: 0 !important;
+        }
+    }
+
+    /* =====================================================================
+       INDUSTRIES HERO: same look as the home banner (#bn26-banner)
+       ===================================================================== */
+    #ind26-hero {
+        position: relative;
+        width: 100%;
+        /* BANNER HEIGHT: 80% of the screen height (change 80vh to adjust).
+           It only grows taller if the card would not fit. */
+        min-height: 95vh;
+        display: flex;
+        overflow: hidden;
+        background: #000;
+        /* clips the fixed image to this section, so it only shows here and
+           the next section slides over it while scrolling down */
+        -webkit-clip-path: inset(0);
+        clip-path: inset(0);
+    }
+
+    /* FIXED IMAGE: stays still while the card scrolls up over it */
+    #ind26-hero .ind26-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100lvh; /* phones: full screen even when the address bar hides */
+        z-index: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+
+    /* DARK FILM over the image: flat 30% black (raise .3 to darken) */
+    #ind26-hero .ind26-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, .1);
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-inner {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    #ind26-hero .ind26-card {
+        position: relative;
+        width: 100%;
+        max-width: 1130px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* frosted dark panel behind the text only */
+    #ind26-hero .ind26-textbox {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 34px 44px 36px;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, .3);
+        border: 1px solid rgba(255, 255, 255, .15);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    #ind26-hero .ind26-eyebrow {
+        font-family: "Lora", serif;
+        font-style: italic;
+        font-size: 17px;
+        color: rgba(255, 255, 255, .85);
+        margin: 0 0 22px;
+    }
+
+    #ind26-hero .ind26-title {
+        font-family: "Raleway", sans-serif;
+        font-size: 38px;
+        line-height: 52px;
+        font-weight: 800;
+        text-transform: none;
+        letter-spacing: 0;
+        color: #fff;
+        margin: 0 0 26px;
+        padding: 0;
+    }
+
+    #ind26-hero .ind26-title span {
+        color: #e08ee3;
+    }
+
+    #ind26-hero .ind26-text {
+        font-family: "Lora", serif;
+        font-style: italic;
+        font-size: 16px;
+        line-height: 30px;
+        color: rgba(255, 255, 255, .85);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* industry quick links, in the banner's pill style */
+    #ind26-hero .ind26-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 26px 0 28px;
+    }
+
+    #ind26-hero .ind26-pills a {
+        background: rgba(255, 255, 255, .1);
+        border: 1px solid rgba(255, 255, 255, .25);
+        border-radius: 20px;
+        padding: 7px 20px;
+        font-family: "Raleway", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+        text-decoration: none;
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        transition: all .2s ease;
+    }
+
+    #ind26-hero .ind26-pills a:hover {
+        background: #fff;
+        border-color: #fff;
+        color: #7a0d7d;
+    }
+
+    #ind26-hero .ind26-btns {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+    }
+
+    #ind26-hero .ind26-btn {
+        display: block;
+        height: 52px;
+        line-height: 48px;
+        padding: 0 40px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 2px solid #fff;
+        transition: all .2s ease;
+    }
+
+    #ind26-hero .ind26-btn-dark {
+        background: #7a0d7d;
+        border-color: #7a0d7d;
+        color: #fff;
+    }
+
+    #ind26-hero .ind26-btn-light {
+        background: transparent;
+        color: #fff;
+    }
+
+    #ind26-hero .ind26-btn:hover {
+        background: #fff;
+        border-color: #fff;
+        color: #7a0d7d;
+    }
+
+    #ind26-hero .ind26-in {
+        animation: ind26Rise .8s ease both;
+    }
+
+    @keyframes ind26Rise {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #ind26-hero .ind26-in {
+            animation: none;
+        }
+    }
+
+    @media (max-width: 991px) {
+        #ind26-hero .ind26-textbox {
+            padding: 28px 30px 26px;
+        }
+
+        #ind26-hero .ind26-title {
+            font-size: 30px;
+            line-height: 42px;
+        }
+    }
+
+    @media (max-width: 767px) {
+
+        #ind26-hero .ind26-card {
+            padding: 10px 0;
+        }
+
+        #ind26-hero .ind26-textbox {
+            padding: 22px 18px 22px;
+        }
+
+        #ind26-hero .ind26-eyebrow {
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        #ind26-hero .ind26-title {
+            font-size: 22px;
+            line-height: 32px;
+            margin-bottom: 18px;
+        }
+
+        #ind26-hero .ind26-text {
+            font-size: 14px;
+            line-height: 24px;
+        }
+
+        #ind26-hero .ind26-text br {
+            display: none;
+        }
+
+        #ind26-hero .ind26-pills {
+            gap: 8px;
+            margin: 20px 0 22px;
+        }
+
+        #ind26-hero .ind26-btns {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #ind26-hero .ind26-btn {
+            padding: 0 24px;
+        }
+    }
 </style>
 
-{{-- HERO --}}
-<div class="rev_slider_wrapper">
-    <div id="slider1" class="rev_slider" data-version="5.0">
-        <ul>
-            <li data-index="rs-3" data-transition="parallaxtoright" data-delay="6500">
+{{-- HERO (styled like the home banner: frosted text panel, Lora / Raleway, light-purple highlights) --}}
+<section class="ind26-hero" id="ind26-hero">
+    <div class="ind26-bg" style="background-image:url('{{ asset('dist/images/industry_banner.webp') }}');"></div>
+    <div class="ind26-veil"></div>
 
-                <img src="{{asset('dist/images/industry_cover.jpg')}}"
-                    class="rev-slidebg"
-                    data-bgposition="center center"
-                    data-bgfit="cover"
-                    data-bgrepeat="no-repeat">
+    <div class="ind26-inner">
+        <div class="ind26-card">
 
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="120"
-                    data-start="1200" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300">
-                    <span style='transition: none; line-height: 28px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 0px; font-weight: 200; font-size: 17px; font-family: "Lora", serif;'>
-                        Inkjet Printing. Traceability Software. One Partner.
-                    </span>
-                </div>
+            {{-- Card: text, industry links and buttons all sit inside the dark panel --}}
+            <div class="ind26-textbox ind26-in" style="animation-delay:.2s">
+                <p class="ind26-eyebrow ind26-in" style="animation-delay:.2s">Inkjet Printing. Traceability Software. One Partner.</p>
 
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="190"
-                    data-start="1800" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300">
-                    <div class="text-center heading-rp-small" style="transition: none; line-height: 58px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 1px; font-weight: 800; font-size: 50px;">
-                        Expertise from <span style="color:#7a0d7d;">Printing to Traceability</span>
-                    </div>
-                </div>
+                <h1 class="ind26-title ind26-in" style="animation-delay:.4s">
+                    Expertise from <span>Printing to Traceability</span>
+                </h1>
 
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="300"
-                    data-start="2400" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300">
-                    <div class="text-center" style='transition: none; line-height: 28px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 0px; font-weight: 200; font-size: 17px; font-family: "Lora", serif;'>
-                        Software and inkjet printing expertise, built around how your industry works.<br>
-                        Here are some of the industries we serve:
-                    </div>
-                </div>
+                <p class="ind26-text ind26-in" style="animation-delay:.6s">
+                    Software and inkjet printing expertise, built around how your industry works.<br>
+                    Here are some of the industries we serve:
+                </p>
 
                 {{-- Industry quick links --}}
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top"
-                    data-voffset="['410','410','400','380']"
-                    data-width="['900','720','480','300']"
-                    data-height="auto"
-                    data-whitespace="normal"
-                    data-start="3000"
-                    data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300"
-                    data-responsive_offset="on">
-                    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
-
-                        <a href="#wood"
-                            style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
-                            onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='translateY(-2px)';"
-                            onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='none';">Wood</a>
-
-                        <a href="#pharmaceutical"
-                            style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
-                            onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='translateY(-2px)';"
-                            onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='none';">Pharma</a>
-
-                        <a href="#foam"
-                            style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
-                            onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='translateY(-2px)';"
-                            onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='none';">Foam</a>
-
-                        <a href="#corrugation"
-                            style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
-                            onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='translateY(-2px)';"
-                            onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='none';">Packaging</a>
-
-                        <a href="#other-industries"
-                            style="display:inline-block; padding:9px 26px; border:1.5px solid #000; border-radius:0; background:#fff; color:#000; font-size:15px; font-weight:700; letter-spacing:.5px; text-decoration:none; transition:background .25s, color .25s, transform .25s;"
-                            onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='translateY(-2px)';"
-                            onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='none';">Custom</a>
-
-                    </div>
+                <div class="ind26-pills ind26-in" style="animation-delay:.8s">
+                    <a href="#wood">Wood</a>
+                    <a href="#pharmaceutical">Pharma</a>
+                    <a href="#foam">Foam</a>
+                    <a href="#corrugation">Packaging</a>
+                    <a href="#other-industries">Custom</a>
                 </div>
 
-                {{-- Explore more + down arrow --}}
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top"
-                    data-voffset="['490','490','480','450']"
-                    data-width="auto" data-height="auto"
-                    data-start="3600"
-                    data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300"
-                    data-responsive_offset="on">
-                    <a href="#overview" id="hero-explore"
-                        style="display:inline-flex; flex-direction:column; align-items:center; color:#222; font-size:15px; font-weight:700; letter-spacing:1px; text-transform:uppercase; text-decoration:none;"
-                        onmouseover="this.style.color='#7a0d7d';"
-                        onmouseout="this.style.color='#222';">
-                        <span>Explore more</span>
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a0d7d" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:6px;">
-                            <g>
-                                <animateTransform attributeName="transform" type="translate"
-                                    values="0 0; 0 4; 0 0" dur="1.4s" repeatCount="indefinite" />
-                                <path d="M12 3v14" />
-                                <polyline points="19 11 12 18 5 11" />
-                            </g>
-                        </svg>
-                    </a>
+                {{-- Buttons --}}
+                <div class="ind26-btns ind26-in" style="animation-delay:1s">
+                    <a class="ind26-btn ind26-btn-dark" href="#overview" id="hero-explore">Explore More &darr;</a>
+                    <a class="ind26-btn ind26-btn-light" href="{{ route('demo-schedule-create') }}">Book a Technical Demo</a>
                 </div>
+            </div>
 
-            </li>
-        </ul>
+        </div>
     </div>
-</div>
+</section>
 
 
 {{-- INDUSTRIES OVERVIEW (clickable cards) --}}
-<div id="overview" class="welcome-area" style="background-color:#fff">
+<div id="overview" class="welcome-area" style="background-color:#fff; position:relative; z-index:3;">
     <div class="container">
         <div class="row">
             <div class="col-md-12 text-center">
@@ -969,7 +1191,10 @@
 <div id="wood" class="software-screen-section industry-section" style="background:#fff;">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6 wow fadeInLeft" style="padding-right:40px;">
+            <div class="col-md-6 wow fadeInLeft">
+                <img src="{{ asset('web/images/wood_interior.webp') }}" alt="Wood and interior panels with variable data marking" class="industry-img zoomable">
+            </div>
+            <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
                 <div class="main-title text-left">
                     <h2>Wood <span style="color:#7a0d7d;">&amp; Interior</span></h2>
                     <p style="color:#555; font-size:16px; margin-top:15px;">
@@ -988,9 +1213,6 @@
                         <i class="fa fa-envelope"></i> Discuss Your Application
                     </a>
                 </div>
-            </div>
-            <div class="col-md-6 wow fadeInRight">
-                <img src="{{ asset('web/images/wood_interior.webp') }}" alt="Wood and interior panels with variable data marking" class="industry-img zoomable" style="margin-top:70px;">
             </div>
         </div>
     </div>
@@ -1018,7 +1240,7 @@
             </div>
             <div class="col-md-6 wow fadeInRight">
                 {{-- Replace with a dedicated pharma image if you have one --}}
-                <img src="{{ asset('web/images/pharma_image.jpg') }}" alt="Pharmaceutical serialization and authentication" class="industry-img zoomable" style="margin-top:70px;">
+                <img src="{{ asset('web/images/pharma_image.jpg') }}" alt="Pharmaceutical serialization and authentication" class="industry-img zoomable">
             </div>
         </div>
     </div>
@@ -1031,7 +1253,7 @@
         <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft">
                 {{-- Add this image to public/dist/images/ --}}
-                <img src="{{ asset('dist/images/industry-foam.webp') }}" alt="Variable data marking on foam and industrial products" class="industry-img zoomable" style="margin-top:70px;">
+                <img src="{{ asset('dist/images/industry-foam.webp') }}" alt="Variable data marking on foam and industrial products" class="industry-img zoomable">
             </div>
             <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
                 <div class="main-title text-left">
@@ -1056,10 +1278,10 @@
 {{-- CORRUGATION & PACKAGING --}}
 <div id="corrugation" class="software-screen-section industry-section" style="background:#f5f5f5;">
     <div class="container">
-        <div class="row align-items-center industry-row">
+        <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft" style="padding-right:40px;">
                 <div class="main-title text-left">
-                    <h2>Corrugation <span style="color:#7a0d7d;">&amp; Packaging</span></h2>
+                    <h2 class="pack-heading">Corrugation <span style="color:#7a0d7d;">&amp; Packaging</span></h2>
                     <p style="color:#555; font-size:16px; margin-top:15px;">
                         Turn every carton into a traceable unit. Tracesci prints sharp CMYK colour graphics or crisp monochrome text and codes directly on corrugated cartons and packaging, along with a unique QR code on each one, so every carton can be identified, authenticated and tracked from the line to the customer.
                     </p>
@@ -1086,16 +1308,14 @@
                     <div class="app-chips">
                         <span>Carton Printing</span><span>CMYK &amp; Monochrome</span><span>QR on Carton</span><span>Serial / Batch Numbers</span><span>Product Identification</span><span>Traceability</span>
                     </div>
-                    <a href="mailto:connect@tracesci.in?subject=Corrugation%20%26%20Packaging%20Enquiry" class="industry-cta">
+                    <a href="mailto:connect@tracesci.in?subject=Corrugation%20%26%20Packaging%20Enquiry" class="industry-cta pack-cta">
                         <i class="fa fa-envelope"></i> Discuss Your Application
                     </a>
                 </div>
             </div>
-            <div class="col-md-6 wow fadeInRight industry-media">
-                {{-- Add this image to public/dist/images/ --}}
-                <img src="{{ asset('/dist/images/carton.webp') }}"
-                    alt="QR code printed on a corrugated carton"
-                    class="industry-img industry-img--short zoomable">
+            <div class="col-md-6 wow fadeInRight pack-media">
+                {{-- Height is set by the script at the bottom: heading top -> "Discuss" button bottom --}}
+                <img src="{{ asset('/dist/images/carton3.webp') }}" alt="QR code printed on a corrugated carton" class="industry-img zoomable pack-img">
             </div>
         </div>
     </div>
@@ -1103,10 +1323,10 @@
 
 
 {{-- VARIABLE DATA PRINTING --}}
-<div id="vdp" class="software-screen-section" style="padding: 70px 0; background:#fff; scroll-margin-top:90px;">
+<div id="vdp" class="software-screen-section industry-section" style="background:#fff;">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6 wow fadeInLeft">
+            <div class="col-md-6 wow fadeInLeft" style="padding-right:40px;">
                 <div class="main-title text-left">
                     <h2>Variable Data Printing <span style="color:#7a0d7d;">at the Core</span></h2>
                     <p style="color:#555; font-size:16px; margin-top:15px;">
@@ -1118,7 +1338,7 @@
                 </div>
             </div>
             <div class="col-md-6 wow fadeInRight">
-                <div class="vdp-box" style="margin-top:50px;">
+                <div class="vdp-box">
                     <h3>What we can print</h3>
                     <div class="app-chips" style="margin:0;">
                         <span>QR Codes</span><span>1D / 2D Barcodes</span><span>Serial Numbers</span><span>Unique Product IDs</span><span>Batch Numbers</span><span>Lot Numbers</span><span>Product-Specific Data</span>
@@ -1131,7 +1351,7 @@
 
 
 {{-- OTHER INDUSTRIES --}}
-<div id="other-industries" class="refresh-phone padding-content" style="background:#fff; padding-top:70px; scroll-margin-top:90px;">
+<div id="other-industries" class="refresh-phone padding-content" style="background:#f4f4f4; padding:70px 0; scroll-margin-top:90px;">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
@@ -1298,45 +1518,43 @@
 
 @section('script')
 <script>
-    // Corrugation section: image top = heading top, image bottom = button bottom
+    // Packaging section: image top = heading top, image bottom = "Discuss Your Application" bottom
     (function() {
-        function offTop(el, ancestor) {
+        var sec = document.getElementById('corrugation');
+        if (!sec) return;
+        var img = sec.querySelector('.pack-img');
+        var col = sec.querySelector('.pack-media');
+        var heading = sec.querySelector('.pack-heading');
+        var cta = sec.querySelector('.pack-cta');
+        if (!img || !col || !heading || !cta) return;
+
+        // distance from the top of the section, ignoring animation transforms
+        function offTop(el) {
             var t = 0;
-            while (el && el !== ancestor) {
+            while (el && el !== sec) {
                 t += el.offsetTop;
                 el = el.offsetParent;
             }
             return t;
         }
 
-        function alignIndustryMedia() {
-            document.querySelectorAll('.industry-row').forEach(function(row) {
-                var img = row.querySelector('.industry-media .industry-img--short');
-                var heading = row.querySelector('.main-title h2');
-                var cta = row.querySelector('.industry-cta');
-                if (!img || !heading || !cta) return;
-
-                if (window.innerWidth < 992) {
-                    img.style.removeProperty('top');
-                    img.style.removeProperty('bottom');
-                    img.style.removeProperty('height');
-                    return;
-                }
-
-                var colTop = offTop(img.parentElement, row);
-                var top = offTop(heading, row) - colTop;
-                var bottom = offTop(cta, row) + cta.offsetHeight - colTop;
-
-                img.style.setProperty('top', top + 'px', 'important');
-                img.style.setProperty('bottom', 'auto', 'important');
-                img.style.setProperty('height', (bottom - top) + 'px', 'important');
-            });
+        function fit() {
+            if (window.innerWidth < 992) {
+                img.style.removeProperty('height');
+                img.style.removeProperty('margin-top');
+                return;
+            }
+            var headTop = offTop(heading);
+            var ctaBottom = offTop(cta) + cta.offsetHeight;
+            img.style.setProperty('margin-top', (headTop - offTop(col)) + 'px', 'important');
+            img.style.setProperty('height', (ctaBottom - headTop) + 'px', 'important');
         }
 
-        window.addEventListener('load', alignIndustryMedia);
-        window.addEventListener('resize', alignIndustryMedia);
-        document.addEventListener('DOMContentLoaded', alignIndustryMedia);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignIndustryMedia);
+        document.addEventListener('DOMContentLoaded', fit);
+        window.addEventListener('load', fit);
+        window.addEventListener('resize', fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        fit();
     })();
 </script>
 <script>
@@ -1402,22 +1620,6 @@
         } else if (!e.target.closest('.sol-dd')) {
             dd.classList.remove('open');
         }
-    });
-</script>
-<script>
-    var revapi;
-    jQuery(document).ready(function() {
-        revapi = jQuery("#slider1").show().revolution({
-            sliderType: "standard",
-            sliderLayout: "fullscreen",
-            delay: 999999999,
-            stopLoop: "on",
-            stopAfterLoops: 0,
-            stopAtSlide: 1,
-            disableProgressBar: "on",
-            fullScreenOffsetContainer: ""
-        });
-        revapi.revpause();
     });
 </script>
 <script>
