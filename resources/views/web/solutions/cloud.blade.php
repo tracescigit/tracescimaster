@@ -558,53 +558,293 @@
     [class="col-"] {
         box-sizing: border-box;
     }
+    /* =====================================================================
+       CLOUD HERO: same look as the Industries page banner
+       ===================================================================== */
+    #ind26-hero {
+        position: relative;
+        width: 100%;
+        /* BANNER HEIGHT: 95% of the screen height (change 95vh to adjust).
+           It only grows taller if the card would not fit. */
+        min-height: 95vh;
+        display: flex;
+        overflow: hidden;
+        background: #000;
+        /* clips the fixed image to this section, so it only shows here and
+           the next section slides over it while scrolling down */
+        -webkit-clip-path: inset(0);
+        clip-path: inset(0);
+    }
+
+    /* FIXED IMAGE: stays still while the card scrolls up over it */
+    #ind26-hero .ind26-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100lvh; /* phones: full screen even when the address bar hides */
+        z-index: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+
+    /* DARK FILM over the image: flat 30% black (raise .3 to darken) */
+    #ind26-hero .ind26-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, .1);
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-inner {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    #ind26-hero .ind26-card {
+        position: relative;
+        width: 100%;
+        max-width: 1130px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* frosted dark panel behind the text only */
+    #ind26-hero .ind26-textbox {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 34px 44px 36px;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, .5);
+        border: 1px solid rgba(255, 255, 255, .15);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    #ind26-hero .ind26-eyebrow {
+        font-family: "Lora", serif;
+        font-style: italic;
+        font-size: 17px;
+        color: rgba(255, 255, 255, .85);
+        margin: 0 0 22px;
+    }
+
+    #ind26-hero .ind26-title {
+        font-family: "Raleway", sans-serif;
+        font-size: 38px;
+        line-height: 52px;
+        font-weight: 800;
+        text-transform: none;
+        letter-spacing: 0;
+        color: #fff;
+        margin: 0 0 26px;
+        padding: 0;
+    }
+
+    #ind26-hero .ind26-title span {
+        color: #e08ee3;
+    }
+
+    #ind26-hero .ind26-text {
+        font-family: "Lora", serif;
+        font-style: italic;
+        font-size: 16px;
+        line-height: 30px;
+        color: rgba(255, 255, 255, .85);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* industry quick links, in the banner's pill style */
+    #ind26-hero .ind26-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 26px 0 28px;
+    }
+
+    #ind26-hero .ind26-pills a {
+        background: rgba(255, 255, 255, .1);
+        border: 1px solid rgba(255, 255, 255, .25);
+        border-radius: 20px;
+        padding: 7px 20px;
+        font-family: "Raleway", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+        text-decoration: none;
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        transition: all .2s ease;
+    }
+
+    #ind26-hero .ind26-pills a:hover {
+        background: #fff;
+        border-color: #fff;
+        color: #7a0d7d;
+    }
+
+    #ind26-hero .ind26-btns {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+    }
+
+    #ind26-hero .ind26-btn {
+        display: block;
+        height: 52px;
+        line-height: 48px;
+        padding: 0 40px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 2px solid #fff;
+        transition: all .2s ease;
+    }
+
+    #ind26-hero .ind26-btn-dark {
+        background: #7a0d7d;
+        border-color: #7a0d7d;
+        color: #fff;
+    }
+
+    #ind26-hero .ind26-btn-light {
+        background: transparent;
+        color: #fff;
+    }
+
+    #ind26-hero .ind26-btn:hover {
+        background: #fff;
+        border-color: #fff;
+        color: #7a0d7d;
+    }
+
+    #ind26-hero .ind26-in {
+        animation: ind26Rise .8s ease both;
+    }
+
+    @keyframes ind26Rise {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #ind26-hero .ind26-in {
+            animation: none;
+        }
+    }
+
+    @media (max-width: 991px) {
+        #ind26-hero .ind26-textbox {
+            padding: 28px 30px 26px;
+        }
+
+        #ind26-hero .ind26-title {
+            font-size: 30px;
+            line-height: 42px;
+        }
+    }
+
+    @media (max-width: 767px) {
+
+        #ind26-hero .ind26-card {
+            padding: 10px 0;
+        }
+
+        #ind26-hero .ind26-textbox {
+            padding: 22px 18px 22px;
+        }
+
+        #ind26-hero .ind26-eyebrow {
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        #ind26-hero .ind26-title {
+            font-size: 22px;
+            line-height: 32px;
+            margin-bottom: 18px;
+        }
+
+        #ind26-hero .ind26-text {
+            font-size: 14px;
+            line-height: 24px;
+        }
+
+        #ind26-hero .ind26-text br {
+            display: none;
+        }
+
+        #ind26-hero .ind26-pills {
+            gap: 8px;
+            margin: 20px 0 22px;
+        }
+
+        #ind26-hero .ind26-btns {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #ind26-hero .ind26-btn {
+            padding: 0 24px;
+        }
+    }
+    /* the section after the banner slides over the fixed image */
+    #overview {
+        position: relative;
+        z-index: 3;
+    }
+
 </style>
-<div class="rev_slider_wrapper">
-    <div id="slider1" class="rev_slider" data-version="5.0">
-        <ul>
-            <!-- SLIDE 1 -->
-            <li data-index="rs-3" data-transition="parallaxtoright" data-delay="6500">
-                <!-- MAIN IMAGE -->
-                <img src="{{asset('dist/images/cloud_dashboard2.webp')}}" 
-                    class="rev-slidebg"
-                    data-bgposition="center center"
-                    data-bgfit="cover"
-                    data-bgrepeat="no-repeat">
-                <!-- LAYER 1 -->
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="120"
-                    data-start="1200" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300" ;>
-                    <span style="transition: none; line-height: 28px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 0px; font-weight: 200; font-size: 17px;font-family: 'Lora', serif;">
-                        One Platform. Every Stakeholder. Zero Counterfeits.
-                    </span>
+{{-- HERO (same style as the Industries page banner) --}}
+<section class="ind26-hero" id="ind26-hero">
+    <div class="ind26-bg" style="background-image:url('{{ asset('dist/images/cloud_dashboard3.webp') }}');"></div>
+    <div class="ind26-veil"></div>
+
+    <div class="ind26-inner">
+        <div class="ind26-card">
+
+            {{-- Card: text and buttons sit inside the frosted panel --}}
+            <div class="ind26-textbox ind26-in" style="animation-delay:.2s">
+                <p class="ind26-eyebrow ind26-in" style="animation-delay:.2s">One Platform. Every Stakeholder. Zero Counterfeits.</p>
+
+                <h1 class="ind26-title ind26-in" style="animation-delay:.4s">
+                    Cloud-Based <span>Product Tracking</span>
+                </h1>
+
+                <p class="ind26-text ind26-in" style="animation-delay:.6s">
+                    Serialize every product unit with a unique QR code. Track its complete journey<br>
+                    from manufacturer to end consumer &mdash; accessible by brands, inspectors, and governments.
+                </p>
+
+                {{-- Buttons --}}
+                <div class="ind26-btns ind26-in" style="animation-delay:.8s; margin-top:28px;">
+                    <a class="ind26-btn ind26-btn-dark" href="#overview" id="hero-explore">Explore More &darr;</a>
+                    <a class="ind26-btn ind26-btn-light" href="{{ route('demo-schedule-create') }}">Schedule Cloud Demo</a>
                 </div>
-                <!-- LAYER 2 -->
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="190"
-                    data-start="1800" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300" ;>
-                    <div class="text-center heading-rp-small" style="transition: none; line-height: 58px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 1px; font-weight: 800; font-size: 50px;">
-                        Cloud-Based Product Tracking
-                    </div>
-                </div>
-                <!-- LAYER 3 -->
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="300"
-                    data-start="2400" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300" ;>
-                    <div class="text-center" style="transition: none; line-height: 28px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 0px; font-weight: 200; font-size: 17px;font-family: 'Lora', serif;">
-                        Serialize every product unit with a unique QR code. Track its complete journey<br>
-                        from manufacturer to end consumer — accessible by brands, inspectors, and governments.
-                    </div>
-                </div>
-            </li>
-        </ul>
+            </div>
+
+        </div>
     </div>
-</div>
+</section>
 
 <!-- the content -->
-<div class="welcome-area" style="background-color:#fff">
+<div id="overview" class="welcome-area" style="background-color:#fff">
     <!-- MAIN TITLE AREA -->
     <div class="container">
         <div class="row">
@@ -909,7 +1149,7 @@
         <div class="row">
             <div class="col-md-4 wow fadeInLeft" style="margin-bottom:20px;">
                 <img src="{{ asset('dist/images/location_tracking.jpg') }}" alt="Live GPS Tracking" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
-                <p style="text-align:center; margin-top:12px; color:#000000; font-weight:600;">Live GPS Location Tracking</p>
+                <p style="text-align:center; margin-top:12px; color:#000000; font-weight:600;">Point to Point Tracking</p>
             </div>
             <div class="col-md-4 wow fadeInUp" style="margin-bottom:20px;">
                 <img src="{{ asset('dist/images/scan_history.jpg') }}" alt="Scan History Timeline" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
@@ -1087,19 +1327,15 @@ Elite4 High-Speed Inkjet System
     })
 </script>
 <script>
-    var revapi;
-    jQuery(document).ready(function() {
-        revapi = jQuery("#slider1").show().revolution({
-            sliderType: "standard",
-            sliderLayout: "fullscreen",
-            delay: 999999999,
-            stopLoop: "on",
-            stopAfterLoops: 0,
-            stopAtSlide: 1,
-            disableProgressBar: "on",
-            fullScreenOffsetContainer: ""
+    // "Explore More": smooth scroll to the first section
+    (function() {
+        var btn = document.getElementById('hero-explore');
+        var target = document.getElementById('overview');
+        if (!btn || !target) return;
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
         });
-        revapi.revpause();
-    });
+    })();
 </script>
 @endsection
