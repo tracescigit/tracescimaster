@@ -1017,7 +1017,7 @@
         --ts-accent: #7a0d7d;
         --ts-light: #e08ee3;
         --ts-h1: 44px;
-        --ts-h2: 40px;
+        --ts-h2: 28px;
         --ts-sub: 17px;
         --ts-card: 20px;
         --ts-text: 15px;
@@ -1181,10 +1181,8 @@
         <div class="row">
             <div class="col-md-12 text-center">
                 <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Industries</h2>
-                    </div>
-                    <h2><span style="color:#7a0d7d">Solutions</span> Designed for Your Industry</h2>
+                   
+                    <h2>Solutions  Designed for <span style="color:#7a0d7d">Your Industry</span></h2>
                     <h3>Choose your industry to see how Tracesci applies</h3>
                 </div>
             </div>
@@ -1248,7 +1246,7 @@
             <div class="row align-items-center">
 
                 <div class="col-md-5 wow fadeInLeft">
-                    <div class="id-eyebrow">Print · Identify · Authenticate · Track · Trace</div>
+                    <div class="id-eyebrow" style="color: #fff !important;">Print · Identify · Authenticate · Track · Trace</div>
                     <h2>
                         More Than Track &amp; Trace. <span>A Complete Product Identity Solution.</span>
                     </h2>
