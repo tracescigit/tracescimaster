@@ -6,13 +6,13 @@
       </div>
       <div class="right-menu-list">
         <ul>
-          <li class="{{ request()->routeIs('home') ? 'active' : '' }}">
+          <!-- <li class="{{ request()->routeIs('home') ? 'active' : '' }}">
             <a href="{{ url('/') }}">Home</a>
           </li>
 
           <li class="{{ request()->is('about') ? 'active' : '' }}">
             <a href="{{ url('/about') }}">About</a>
-          </li>
+          </li> -->
 
           <li class="{{ request()->is('solutions/*') || request()->is('product/*') ? 'active' : '' }}">
             <a>Solutions</a>
@@ -81,7 +81,7 @@
         <!-- LOGO -->
         <a href="{{ url('/') }}" class="menuzord-brand">
           @if (request()->route()->uri!='p/{code}')
-          <span>trace<span style="color:#7a0d7d">sci.</span></span>
+          <img src="{{ asset('dist/images/tracesci_new_logo.png') }}" alt="Tracesci" style="height:45px; width:auto; display:block;">
         </a>
         @else
         <a href="#" class="menuzord-brand" style="display: none;">
@@ -104,13 +104,13 @@
         @if (request()->route()->uri!='p/{code}')
         <ul class="menuzord-menu menuzord-menu-bg">
 
-          <li class="{{ request()->is('/') ? 'active' : '' }}">
+          <!-- <li class="{{ request()->is('/') ? 'active' : '' }}">
             <a href="{{ url('/') }}">Home</a>
-          </li>
+          </li> -->
 
-          <li class="{{ request()->is('about') ? 'active' : '' }}">
+          <!-- <li class="{{ request()->is('about') ? 'active' : '' }}">
             <a href="{{ url('/about') }}">About</a>
-          </li>
+          </li> -->
 
           <!-- <li class="{{ request()->is('Industries') ? 'active' : '' }}">
             <a href="{{ route('industry') }}">Industry</a>

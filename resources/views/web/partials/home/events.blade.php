@@ -47,7 +47,7 @@
 /* left list: 5 events at a time, arrows page through the rest */
 .evp-list{
   position: relative; flex: 0 0 270px;
-  height: clamp(340px, 54vh, 430px);
+  height: 384px;                       /* same height as the card, so list and card line up */
   display: flex; flex-direction: column; align-items: stretch; gap: 8px;
 }
 .evp-items{
@@ -104,8 +104,8 @@
 .evp-arrow:hover{ background: #7a0d7d; color: #fff; transform: scale(1.1); }
 .evp-arrow.is-dim{ opacity: 0; pointer-events: none; }
 
-/* cards */
-.evp-cards{ position: relative; flex: 1; min-width: 0; height: clamp(340px, 54vh, 430px); }
+/* cards: height is exactly 384px, the same as the event image */
+.evp-cards{ position: relative; flex: 1; min-width: 0; height: 384px; }
 .evp-card{
   position: absolute; inset: 0;
   display: grid; grid-template-columns: 455px 1fr;
@@ -120,22 +120,21 @@
 .evp-card.is-active{ opacity: 1; pointer-events: auto; transform: none; }
 .evp-card.is-past{ opacity: 0; transform: translateY(-70px) scale(.96); }
 
-/* image side: image box is exactly 455 x 215 and the image fills it completely */
+/* image side: the image is 455 x 384 and fills the whole left side of the card, edge to edge, same height as the content */
 .evp-media{ position: relative; overflow: hidden; background: #cfc8b8; display: flex; align-items: center; justify-content: center; }
-.evp-media-bg{                       /* soft blurred copy fills the space above/below the image box */
+.evp-media-bg{                       /* soft blurred copy (only visible if the column is ever wider than the image) */
   position: absolute; inset: -20px; background-size: cover; background-position: center;
   filter: blur(18px) saturate(.9); transform: scale(1.1);
 }
 .evp-media-bg:after{ content:""; position:absolute; inset:0; background: rgba(240,234,222,.35); }
 .evp-frame{
   position: relative; z-index: 1; overflow: hidden;
-  width: 455px; height: 215px; flex: 0 0 auto;
-  box-shadow: 0 10px 28px rgba(25,18,8,.3);
+  width: 455px; height: 384px; flex: 0 0 auto;
 }
 .evp-frame img{
   display: block; width: 100%; height: 100%;
-  object-fit: fill;                  /* fills the full 455 x 215 box, nothing cropped or letterboxed */
-  transform: none;                   /* removed the zoom so the image is never enlarged/cropped */
+  object-fit: cover;                 /* a 455 x 384 image fills the box exactly; nothing is cropped or letterboxed */
+  transform: none;                   /* no zoom, so the image is never enlarged/cropped */
 }
 .evp-date{
   position: absolute; left: 14px; top: 14px; z-index: 2;
@@ -179,10 +178,10 @@
 
 .evp-hint{ position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font: 700 11px "Raleway", Arial, sans-serif; letter-spacing: 1.6px; text-transform: uppercase; color: #6d6a5c; transition: opacity .4s; z-index: 2; }
 
-/* tablet: column shrinks, image keeps the 455:215 ratio */
+/* tablet: image column shrinks, image still fills the full card height */
 @media (max-width: 1100px){
   .evp-card{ grid-template-columns: min(455px, 46%) 1fr; }
-  .evp-frame{ width: 100%; height: auto; aspect-ratio: 455 / 215; }
+  .evp-frame{ width: 100%; height: 384px; }
 }
 @media (max-width: 1000px){
   .evp-list{ flex-basis: 220px; }
@@ -199,10 +198,10 @@
   .evp-arrow{ width: 28px; height: 32px; flex: 0 0 auto; }
   .evp-arrow svg{ transform: rotate(-90deg); }
 
-  .evp-cards{ flex: none; width: 100%; height: min(58vh, 520px); }
+  .evp-cards{ flex: none; width: 100%; height: min(70vh, 600px); }
   .evp-heading{ padding-top: 20px !important; }
   .evp-card{ grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .evp-frame{ width: 100%; max-width: none; height: auto; aspect-ratio: 455 / 215; }
+  .evp-frame{ width: 100%; max-width: none; height: auto; aspect-ratio: 455 / 384; }
   .evp-body{ padding: 16px 16px 8px; }
   .evp-title{ font-size: 19px; margin-bottom: 6px; }
   .evp-desc{ font-size: 12.5px; margin-bottom: 10px; }
@@ -290,7 +289,7 @@
               <div class="evp-media">
                 <div class="evp-media-bg" style="background-image:url('{{ Storage::url($event->image_path) }}')"></div>
                 <div class="evp-frame">
-                  <img src="{{ Storage::url($event->image_path) }}" width="455" height="215" alt="{{ $event->name }}">
+                  <img src="{{ Storage::url($event->image_path) }}" width="455" height="384" alt="{{ $event->name }}">
                   @if($start)
                     <div class="evp-date"><b>{{ $start->format('d') }}</b><span>{{ $start->format('M') }}</span></div>
                   @endif

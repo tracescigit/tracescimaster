@@ -324,7 +324,7 @@
                                 aria-describedby="error-event_img hint-event_img">
                             <p id="hint-event_img" class="input-hint">
                                 Upload an associated image (JPG, PNG, JPEG). Max size: 2MB.
-                                <strong style="color:red;">Image dimensions must be exactly (455px × 215px)</strong>, otherwise the image will not be displayed properly on the homepage.
+                                <strong style="color:red;">Image dimensions must be exactly (455px × 384px)</strong>, otherwise the image will not be displayed properly on the homepage.
                             </p>
                             <div id="error-event_img" class="login__input-error w-5/6 text-theme-6" role="alert" aria-live="polite"></div>
                         </div>
@@ -411,7 +411,7 @@
 <script>
     cash(function() {
         var REQUIRED_W = 455;
-        var REQUIRED_H = 215;
+        var REQUIRED_H = 384;
         var MAX_FILE_SIZE = 2 * 1024 * 1024;
         var isSubmitting = false;
 
@@ -614,7 +614,7 @@
                     if (width !== REQUIRED_W || height !== REQUIRED_H) {
                         showError(
                             'event_img',
-                            'Image must be exactly 455 × 215 pixels. ' +
+                            'Image must be exactly 455 × 384 pixels. ' +
                             'Selected image: ' + width + ' × ' + height + ' pixels.'
                         );
 

@@ -634,8 +634,8 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     <div class="bn26-promo-present">
       <small>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12" /></svg>
-        <span class="vdp-full">Variable Data Printing</span>
-        <span class="vdp-short" aria-label="Variable Data Printing">VDP</span>
+        <span class="vdp-full">Color Variable Data Printing</span>
+        <span class="vdp-short" aria-label="Variable Data Printing">Color VDP</span>
       </small>
       <strong>Elite 4</strong>
     </div>

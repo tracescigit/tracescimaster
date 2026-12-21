@@ -243,7 +243,7 @@
   <section class="footer-links-section">
     <div class="container">
       <ul class="footer-links">
-        <li><a href="{{ route('home') }}">Home</a></li>
+        <!-- <li><a href="{{ route('home') }}">Home</a></li> -->
         <li><a href="{{ url('/about') }}">About</a></li>
         <li><a href="{{ route('blog') }}">Blogs</a></li>
         <li><a href="{{ route('contact-us') }}">Get In Touch</a></li>
