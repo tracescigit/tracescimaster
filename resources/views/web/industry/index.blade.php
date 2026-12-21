@@ -990,7 +990,7 @@
                 </div>
             </div>
             <div class="col-md-6 wow fadeInRight">
-                <img src="{{ asset('web/images/wood_interior.jpg') }}" alt="Wood and interior panels with variable data marking" class="industry-img zoomable" style="margin-top:70px;">
+                <img src="{{ asset('web/images/wood_interior.webp') }}" alt="Wood and interior panels with variable data marking" class="industry-img zoomable" style="margin-top:70px;">
             </div>
         </div>
     </div>
@@ -1031,7 +1031,7 @@
         <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft">
                 {{-- Add this image to public/dist/images/ --}}
-                <img src="{{ asset('dist/images/industry-foam.jpg') }}" alt="Variable data marking on foam and industrial products" class="industry-img zoomable" style="margin-top:70px;">
+                <img src="{{ asset('dist/images/industry-foam.webp') }}" alt="Variable data marking on foam and industrial products" class="industry-img zoomable" style="margin-top:70px;">
             </div>
             <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
                 <div class="main-title text-left">

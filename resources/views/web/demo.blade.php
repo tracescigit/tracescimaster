@@ -35,6 +35,11 @@
     {{-- Favicon --}}
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
+    {{-- Raleway font --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
     {{-- Axios --}}
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
@@ -51,8 +56,24 @@
             scroll-behavior: smooth;
         }
 
+        /* ── Typography: Raleway, sans-serif across the whole page ──
+           (scoped to the page title banner, the booking page and form controls,
+           so icon fonts in the site header/footer are not affected) */
+        .page-title-area,
+        .page-title-area *,
+        .demo-page,
+        .demo-page *,
+        button,
+        input,
+        select,
+        optgroup,
+        option,
+        textarea {
+            font-family: 'Raleway', sans-serif !important;
+        }
+
         body {
-            font-family: 'Raleway', system-ui, -apple-system, sans-serif;
+            font-family: 'Raleway', sans-serif;
             background: #f8f9fb;
             color: #1a1a2e;
             min-height: 100vh;
@@ -587,6 +608,36 @@
             line-height: 1.6;
         }
 
+        /* ── Product dropdown ── */
+        .form-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            height: 42px;
+            padding-right: 38px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a0d7d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        /* grey placeholder colour until a product is chosen */
+        .form-select:invalid {
+            color: #b0bec5;
+        }
+
+        .form-select option,
+        .form-select optgroup {
+            color: #0d1b2a;
+            font-family: inherit;
+        }
+
+        .form-select optgroup {
+            font-weight: 700;
+            font-size: 12px;
+            color: #7a0d7d;
+        }
+
         .alert {
             padding: 11px 14px;
 
@@ -910,6 +961,36 @@
                         </div>
                     </div>
 
+                    {{-- Product the visitor wants to see in the demo --}}
+                    <div class="form-group" style="margin-top:12px;">
+                        <label class="form-label" for="product">Which product would you like to see? <span class="req">*</span></label>
+                        <select
+                            class="form-input form-select"
+                            id="product"
+                            name="product"
+                            required
+                            aria-required="true"
+                            aria-describedby="err-product">
+                            <option value="" disabled {{ old('product') ? '' : 'selected' }}>Select a product for your demo…</option>
+
+                            <optgroup label="Printing Equipment">
+                                <option value="hyperloop" data-name="Hyperloop" {{ old('product') === 'hyperloop' ? 'selected' : '' }}>Hyperloop — Inkjet Printing System</option>
+                                <option value="elite4" data-name="Elite 4" {{ old('product') === 'elite4' ? 'selected' : '' }}>Elite 4 — Inkjet Printing System</option>
+                                <option value="razor6" data-name="Razor 6" {{ old('product') === 'razor6' ? 'selected' : '' }}>Razor 6 — Inkjet Printing System</option>
+                            </optgroup>
+
+                            <optgroup label="Traceability Software">
+                                <option value="cloud" data-name="Cloud Solution" {{ old('product') === 'cloud' ? 'selected' : '' }}>Cloud Solution — Ready to use, no setup</option>
+                                <option value="enterprise" data-name="Enterprise Solution" {{ old('product') === 'enterprise' ? 'selected' : '' }}>Enterprise Solution — Built for large operations</option>
+                            </optgroup>
+
+                            <optgroup label="Not sure yet?">
+                                <option value="other" data-name="Other / Not sure yet" {{ old('product') === 'other' ? 'selected' : '' }}>Other — Help me find the right fit</option>
+                            </optgroup>
+                        </select>
+                        <span class="field-error" id="err-product" role="alert"></span>
+                    </div>
+
                     <div class="form-group" style="margin-top:12px;">
                         <label class="form-label" for="message">Anything you'd like us to know?</label>
                         <textarea class="form-textarea" id="message" name="message"
@@ -1174,17 +1255,20 @@
                 const input = document.getElementById(id.replace('err-', ''));
                 if (input) input.classList.remove('error');
             }
-            ['full_name', 'email', 'phone', 'company_name', 'company_email'].forEach(f => {
+            ['full_name', 'email', 'phone', 'company_name', 'company_email', 'product'].forEach(f => {
                 const el = document.getElementById(f);
                 if (el) el.addEventListener('input', () => clearFieldError(`err-${f}`));
             });
+            /* a <select> fires "change" (not always "input") in some browsers */
+            document.getElementById('product').addEventListener('change', () => clearFieldError('err-product'));
 
             function validateForm() {
                 let valid = true;
-                ['full_name', 'email', 'company_name'].forEach(f => clearFieldError(`err-${f}`));
+                ['full_name', 'email', 'company_name', 'product'].forEach(f => clearFieldError(`err-${f}`));
                 const name = document.getElementById('full_name').value.trim();
                 const email = document.getElementById('email').value.trim();
                 const company = document.getElementById('company_name').value.trim();
+                const product = document.getElementById('product').value;
                 if (!name) {
                     showFieldError('err-full_name', 'Please enter your full name.');
                     valid = false;
@@ -1195,6 +1279,10 @@
                 }
                 if (!company) {
                     showFieldError('err-company_name', 'Please enter your company name.');
+                    valid = false;
+                }
+                if (!product) {
+                    showFieldError('err-product', 'Please select the product you would like to see.');
                     valid = false;
                 }
                 return valid;
@@ -1223,8 +1311,12 @@
                         document.getElementById('booking-grid').style.display = 'none';
                         const screen = document.getElementById('success-screen');
                         screen.style.display = 'block';
+                        const productSelect = document.getElementById('product');
+                        const productName = productSelect.selectedOptions[0] ?
+                            (productSelect.selectedOptions[0].dataset.name || productSelect.selectedOptions[0].text) : '';
                         document.getElementById('success-details').innerHTML =
-                            `<strong>Date:</strong> ${fmtDate(selectedDate)}<br><strong>Time:</strong> ${fmtSlot(selectedSlot)} IST`;
+                            `<strong>Date:</strong> ${fmtDate(selectedDate)}<br><strong>Time:</strong> ${fmtSlot(selectedSlot)} IST` +
+                            (productName ? `<br><strong>Product:</strong> ${productName}` : '');
                         screen.scrollIntoView({
                             behavior: 'smooth',
                             block: 'start'
