@@ -840,6 +840,171 @@
     }
 
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    /* =====================================================================
+       FONT SYSTEM: one style per text type, for the whole page
+       1. Heading     h1, h2
+       2. Subheading  h3, .subhead
+       3. Text        p, li
+       4. Small       card numbers, buttons
+       ===================================================================== */
+    .cl {
+        --head: #14130f;
+        --subhead: #343434;
+        --body: #5c5a52;
+        --accent: #7a0d7d;
+        --light: #e08ee3;
+        --h1: 44px;
+        --h2: 28px;
+        --h3: 18px;
+        --text: 15px;
+        --small: 13px;
+    }
+    /* icons are left alone */
+    body:not(#_) .cl *:not(i) {
+        font-family: 'Raleway', sans-serif !important;
+        font-style: normal !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        font-variant-numeric: lining-nums;
+    }
+    body:not(#_) .cl :is(h1, h2) {
+        font-size: var(--h2) !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        color: var(--head) !important;
+        margin: 0 0 16px !important;
+    }
+    body:not(#_) .cl h1 { font-size: var(--h1) !important; }
+    body:not(#_) .cl :is(h1, h2) span {
+        font: inherit !important;
+        color: var(--accent) !important;
+    }
+    body:not(#_) .cl :is(h3, .subhead) {
+        font-size: var(--h3) !important;
+        font-weight: 700 !important;
+        line-height: 1.4 !important;
+        color: var(--subhead) !important;
+        margin: 0 0 14px !important;
+    }
+    body:not(#_) .cl :is(p:not(.subhead), li, li *, .pricing-table-title, .pricing-table-title strong) {
+        font-size: var(--text) !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: var(--body) !important;
+    }
+    body:not(#_) .cl .num {
+        display: block;
+        margin-bottom: 14px;
+        font-size: var(--small) !important;
+        font-weight: 700 !important;
+        color: var(--accent) !important;
+    }
+    /* pricing card head: the theme keeps its own colours, so text stays readable */
+    body:not(#_) .cl .pricing-head-top span {
+        font-size: var(--h3) !important;
+        font-weight: 700 !important;
+    }
+    body:not(#_) .cl .pricing-head-content > span {
+        font-size: var(--h2) !important;
+        font-weight: 800 !important;
+        line-height: 1.3 !important;
+    }
+    body:not(#_) .cl .pricing-head-content > span span {
+        font-size: var(--small) !important;
+        font-weight: 700 !important;
+    }
+
+    /* all buttons */
+    body:not(#_) .cl :is(.ind26-btn, .enterprise-btn, .pricinig-bottom-btn a, .btn-play) {
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: .06em !important;
+        text-transform: uppercase !important;
+    }
+    body:not(#_) .cl .pricinig-bottom-btn a {
+        display: inline-block;
+        padding: 14px 28px;
+        border: 2px solid var(--accent);
+        background: var(--accent);
+        color: #fff !important;
+        text-decoration: none;
+    }
+    body:not(#_) .cl .pricinig-bottom-btn a:hover {
+        background: #fff;
+        color: var(--accent) !important;
+    }
+
+    /* banner: white text on the dark panel */
+    body:not(#_) .cl #ind26-hero .ind26-eyebrow {
+        font-size: var(--small) !important;
+        font-weight: 700 !important;
+        letter-spacing: .16em !important;
+        text-transform: uppercase !important;
+        color: #fff !important;
+    }
+    body:not(#_) .cl #ind26-hero h1 {
+        color: #fff !important;
+        margin-bottom: 26px !important;
+    }
+    body:not(#_) .cl #ind26-hero h1 span { color: var(--light) !important; }
+    body:not(#_) .cl #ind26-hero .ind26-text {
+        font-size: 17px !important;
+        line-height: 1.7 !important;
+        color: rgba(255, 255, 255, .85) !important;
+    }
+
+    /* Verify / Trace / Observe / Unify cards */
+    .cl .welcome-content { padding: 30px 0 50px; }
+    .cl .cl-cards { display: flex; flex-wrap: wrap; }
+    .cl .cl-cards::before, .cl .cl-cards::after { display: none; }
+    .cl .cl-cards > [class*="col-"] { display: flex; margin-bottom: 30px; }
+    body:not(#_) .cl .cl-card {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        margin: 0;
+        padding: 32px 22px 24px;
+        background: #fff;
+        border: 1px solid #000;
+        border-radius: 8px;
+        transition: transform .35s ease, box-shadow .35s ease;
+    }
+    /* purple line that grows across the top on hover */
+    .cl .cl-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .35s ease;
+    }
+    body:not(#_) .cl .cl-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, .18);
+    }
+    .cl .cl-card:hover::after { transform: scaleX(1); }
+    .cl .cl-card .num { transition: transform .35s ease; }
+    .cl .cl-card:hover .num { transform: scale(1.25); }
+    @media (prefers-reduced-motion: reduce) {
+        .cl .cl-card, .cl .cl-card::after, .cl .cl-card .num { transition: none; }
+    }
+
+    @media (max-width: 991px) {
+        .cl { --h1: 36px; }
+    }
+    @media (max-width: 767px) {
+        .cl { --h1: 28px; --h2: 24px; --h3: 17px; }
+    }
+</style>
+
+<div class="cl">
+
 {{-- HERO (same style as the Industries page banner) --}}
 <section class="ind26-hero" id="ind26-hero">
     <div class="ind26-bg" style="background-image:url('{{ asset('dist/images/cloud_dashboard3.webp') }}');"></div>
@@ -879,10 +1044,7 @@
         <div class="row">
             <div class="col-md-12 text-center">
                 <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Cloud-Powered Traceability</h2>
-                    </div>
-                    <h2>Cloud-Powered <span style="color:#7a0d7d">Traceability Platform</span></h2>
+                    <h2>Cloud-Powered <span>Traceability Platform</span></h2>
                     <h3>Cloud-Based Product Serialization, Authentication & Supply Chain Traceability</h3>
                 </div>
             </div>
@@ -890,44 +1052,45 @@
     </div>
     <div class="welcome-content">
         <div class="container">
-            <div class="row">
+            <div class="row cl-cards">
                 <!-- ITEM 1 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInLeft text-center">
+                <div class="col-sm-3 col-md-3 wow fadeInLeft">
+                    <div class="welcome-single-content cl-card text-center">
+                        <span class="num">01. Verify</span>
                         <h3>Anti-Counterfeiting</h3>
-                        <h2><span>01.</span> Verify</h2>
                         <p>
                             Detect suspicious scans and diversion risks with advanced analytics for faster enforcement response and stronger supply chain protection.
                         </p>
                     </div>
                 </div>
                 <!-- ITEM 2 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInDown text-center">
+                <div class="col-sm-3 col-md-3 wow fadeInDown">
+                    <div class="welcome-single-content cl-card text-center">
+                        <span class="num">02. Trace</span>
                         <h3>Supply Chain Visibility</h3>
-                        <h2><span>02.</span> Trace</h2>
                         <p>
                             Track legitimate products with real-time supply chain transparency on one unified platform for governments, brands, and distributors.
                         </p>
                     </div>
                 </div>
                 <!-- ITEM 3 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInUp text-center">
+                <div class="col-sm-3 col-md-3 wow fadeInUp">
+                    <div class="welcome-single-content cl-card text-center">
+                        <span class="num">03. Observe</span>
                         <h3>Real-Time Fraud Alerts</h3>
-                        <h2><span>03.</span> Observe</h2>
                         <p>
                             Flag abnormal scans, geo-location anomalies, and product diversion risks with instant intelligence for brands and enforcement agencies.
                         </p>
                     </div>
                 </div>
                 <!-- ITEM 4 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInRight text-center">
+                <div class="col-sm-3 col-md-3 wow fadeInRight">
+                    <div class="welcome-single-content cl-card text-center">
+                        <span class="num">04. Unify</span>
                         <h3>GS1 Compliant</h3>
-                        <h2><span>04.</span> Unify</h2>
                         <p>
                             Enable governments to prevent illicit trade, secure tax revenues, and help brands protect markets while driving innovation and economic growth.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -941,7 +1104,7 @@
                     <div class="title-block">
                         <div class="riven-heading text-center" data-sr="enter top wait 0.3s">
                             <h2>
-                                Unified <span style="color:#7a0d7d">Blockchain Platform</span> for Complete Supply Chain Visibility
+                                Unified Blockchain Platform for <span>Complete Supply Chain Visibility</span>
                             </h2>
                         </div>
                     </div>
@@ -951,7 +1114,7 @@
                                 Tracesci's cloud-based Track & Trace platform provides end-to-end product authentication, real-time visibility, and blockchain-backed traceability. Unique QR codes enable instant verification and secure monitoring throughout the supply chain.
                             </p>
                         </div>
-                        <p class="industries-text">Industries We Serve</p>
+                        <p class="subhead text-center">Industries We Serve</p>
                     </div>
                     <div class="spacer-100"></div>
                 </div>
@@ -1019,8 +1182,8 @@
         <div class="row align-items-center">
             <div class="col-md-6">
                 <div class="main-title wow fadeInLeft">
-                    <h2>Interactive <span style="color:#7a0d7d;">Analytics Dashboard</span></h2>
-                    <p style="color:#555; font-size:16px; margin-top:15px;">
+                    <h2>Interactive <span>Analytics Dashboard</span></h2>
+                    <p>
                         Get a real-time, bird's-eye view of your entire product ecosystem from one centralized dashboard.
                         Monitor live serialization status, track active shipments, generate enforcement reports,
                         visualise geo-location data and receive instant fraud alerts — all accessible by
@@ -1041,10 +1204,7 @@
         <div class="row">
             <div class="col-md-12 text-center">
                 <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Platform <span>Features</span></h2>
-                    </div>
-                    <h2>Platform <span style="color:#7a0d7d">Features</span></h2>
+                    <h2>Platform <span>Features</span></h2>
                     <h3>Cloud, Mobile & Software — Everything to Secure Your Supply Chain</h3>
                 </div>
             </div>
@@ -1055,7 +1215,7 @@
             <div class="row">
                 <div class="col-sm-6 col-md-4">
                     <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
-                        <h2>Encrypted QR Authentication</h2>
+                        <h3>Encrypted QR Authentication</h3>
                         <p>Every product unit is assigned a cryptographically unique QR or barcode label at the point of manufacture. Codes are activated in real time on the production line and registered on an immutable blockchain record...</p>
                         <a href="#"></a>
                         <span><i class="icon icon-Antenna2"></i></span>
@@ -1063,7 +1223,7 @@
                 </div>
                 <div class="col-sm-6 col-md-4">
                     <div class="solution-single-content wow fadeInUp">
-                        <h2>Advanced Brand Protection</h2>
+                        <h3>Advanced Brand Protection</h3>
                         <p>Non-additive digital authentication secures your packaging without modifying your existing production line. Eliminate revenue loss from counterfeits and build lasting consumer trust in your brand...</p>
                         <a href="#"></a>
                         <span><i class="icon icon-Shield"></i></span>
@@ -1071,7 +1231,7 @@
                 </div>
                 <div class="col-sm-6 col-md-4">
                     <div class="solution-single-content wow fadeInRight">
-                        <h2>Stakeholder Mobile Applications</h2>
+                        <h3>Stakeholder Mobile Applications</h3>
                         <p>Dedicated Android and iOS apps for consumers to verify authenticity, and for inspectors to perform quick field audits. Works online and offline. Consumers can also report counterfeit products directly through the app...</p>
                         <a href="#"></a>
                         <span><i class="icon icon-MessageLeft"></i></span>
@@ -1079,7 +1239,7 @@
                 </div>
                 <div class="col-sm-6 col-md-4">
                     <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
-                        <h2>Complete Supply Traceability</h2>
+                        <h3>Complete Supply Traceability</h3>
                         <p>Track every product from raw material intake through manufacturing, packaging, distribution and last-mile delivery. Each checkpoint is immutably recorded — accessible to all authorised stakeholders in real time...</p>
                         <a href="#"></a>
                         <span><i class="icon icon-Chart"></i></span>
@@ -1087,7 +1247,7 @@
                 </div>
                 <div class="col-sm-6 col-md-4">
                     <div class="solution-single-content wow fadeInUp">
-                        <h2>Regulatory Compliance Management</h2>
+                        <h3>Regulatory Compliance Management</h3>
                         <p>Stay ahead of government traceability mandates. Our GS1-compliant platform supports compliance requirements across pharma, food, tobacco and more — with quick report generation built for enforcement agencies...</p>
                         <a href="#"></a>
                         <span><i class="icon icon-Tools"></i></span>
@@ -1095,7 +1255,7 @@
                 </div>
                 <div class="col-sm-6 col-md-4">
                     <div class="solution-single-content wow fadeInRight">
-                        <h2>Integrated Hardware Connectivity</h2>
+                        <h3>Integrated Hardware Connectivity</h3>
                         <p>Plug directly into your existing printing, labelling and conveyor systems. Compatible with vision inspection cameras, high-speed production lines and all major barcode formats — no production disruption...</p>
                         <a href="#"></a>
                         <span><i class="icon icon-Puzzle"></i></span>
@@ -1115,8 +1275,8 @@
             </div>
             <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
                 <div class="main-title text-left">
-                    <h2>Product <span style="color:#7a0d7d;">Serialization</span> at Scale</h2>
-                    <p style="color:#555; font-size:16px; margin-top:15px;">
+                    <h2>Product <span>Serialization at Scale</span></h2>
+                    <p>
                         Assign a tamper-evident digital identity to every unit you produce — from a single carton
                         to millions of SKUs. The serialization module integrates directly with your label supplier
                         and printing hardware, generates codes on demand, and activates them in real time as
@@ -1143,14 +1303,12 @@
                 </div>
                 <div class="title-block">
                     <div class="riven-heading text-center">
-                        <h2 style="color: #000 !important; font-weight: 400 !important;margin-top:0px !important">
-                            <span style="font-weight: 800 !important;">Make Every Consumer</span> a Brand Protector
-                        </h2>
+                        <h2>Make Every Consumer <span>a Brand Protector</span></h2>
                     </div>
                 </div>
                 <div class="wpb_text_column wpb_content_element">
                     <div class="wpb_wrapper">
-                        <p style="color: #000 !important; font-weight: 300 !important;">
+                        <p>
                             Counterfeiting costs global businesses over $4 trillion a year. With Tracesci, every consumer who scans
                             a QR code becomes an active participant in brand protection — verifying authenticity, reporting fakes
                             and connecting with the brands they trust. Affordable for manufacturers of every size, from startups to enterprises.
@@ -1166,8 +1324,8 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 text-center wow zoomIn" style="margin-bottom:40px;">
-                <h2>Real-Time <span style="color:#7a0d7d;">Supply Chain Visibility</span></h2>
-                <p style="color:#555; font-size:16px; max-width:650px; margin:15px auto 0;">
+                <h2>Real-Time <span>Supply Chain Visibility</span></h2>
+                <p>
                     Know exactly where every product is at every moment. From the instant a QR code is
                     activated on the production line to the moment a consumer or inspector scans it for
                     verification — every event is geo-tagged, timestamped and tamper-proof on the blockchain.
@@ -1178,15 +1336,15 @@
         <div class="row rt-cards">
             <div class="col-md-4 wow fadeInLeft">
                 <img src="{{ asset('dist/images/location_tracking.jpg') }}" alt="Live GPS Tracking" class="rt-img">
-                <p class="rt-caption">Point to Point Tracking</p>
+                <p class="subhead rt-caption">Point to Point Tracking</p>
             </div>
             <div class="col-md-4 wow fadeInUp">
                 <img src="{{ asset('dist/images/scan_timeline2.webp') }}" alt="Scan History Timeline" class="rt-img">
-                <p class="rt-caption">Full Scan History Timeline</p>
+                <p class="subhead rt-caption">Full Scan History Timeline</p>
             </div>
             <div class="col-md-4 wow fadeInRight">
                 <img src="{{ asset('dist/images/blogchain.webp') }}" alt="Blockchain Verification Ledger" class="rt-img">
-                <p class="rt-caption">Immutable Blockchain Ledger</p>
+                <p class="subhead rt-caption">Immutable Blockchain Ledger</p>
             </div>
         </div>
     </div>
@@ -1201,11 +1359,8 @@
         <div class="row">
             <div class="col-md-12 text-center">
                 <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Flexible Pricing Plans</h2>
-                    </div>
-                    <h2>Flexible <span style="color:#7a0d7d;">Pricing Plan</span></h2>
-                    <h3>Explore plans designed to deliver maximum value and convenience for your business.</h3>
+                    <h2>Flexible <span>Pricing Plans</span></h2>
+                    <h3>Explore Plans Designed to Deliver Maximum Value and Convenience for Your Business</h3>
                 </div>
             </div>
         </div>
@@ -1263,8 +1418,8 @@
         <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft" style="padding-right:40px;">
                 <div class="main-title text-left">
-                    <h2>Analytics & <span style="color:#7a0d7d;">Anti-Counterfeit Intelligence</span></h2>
-                    <p style="color:#555; font-size:16px; margin-top:15px;">
+                    <h2>Analytics & <span>Anti-Counterfeit Intelligence</span></h2>
+                    <p>
                         Data is your most powerful weapon against counterfeiting. Tracesci's analytics engine
                         surfaces geo-location heat maps, consumer scanning behaviour and behavior-based fraud
                         signals — revealing exactly where fakes are entering your supply chain and which markets
@@ -1288,7 +1443,7 @@
 Elite4 High-Speed Inkjet System
 </div> -->
                 <h2>
-                    Blockchain-Powered Product &amp; <span style="color: #7a0d7d;">Traceability & Authentication</span>
+                    Blockchain-Powered Product <span>Traceability & Authentication</span>
                 </h2>
                 <p>
                     Tracesci Cloud Solution enables secure product serialization, anti-counterfeit
@@ -1306,6 +1461,8 @@ Elite4 High-Speed Inkjet System
         </div>
     </div>
 </div>
+
+</div><!-- /.cl -->
 @endsection
 
 @section('script')

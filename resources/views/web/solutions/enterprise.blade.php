@@ -1,639 +1,606 @@
 @extends('web.layouts.app')
 @section('content')
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    .product_demo {
-        background: #f5f5f5;
-        padding: 10px 0px 20px 0;
-        /* reduced top padding from 30px to 10px */
-        text-align: center;
+    /* Change these values to restyle the whole page */
+    #ent {
+        --space: 100px;
+        --head: #14130f;
+        --body: #5c5a52;
+        --accent: #7a0d7d;
+        --light: #e08ee3;
+        --h1: 44px;
+        --h2: 28px;
+        --subhead: #343434;
+        --h3: 18px;
+        --text: 15px;
+        --small: 13px;
+    }
+
+    /* ===== FONT SYSTEM: only 4 text styles on this page =====
+       1. Heading     h1, h2
+       2. Subheading  h3, .subhead
+       3. Text        p, li
+       4. Small       .num, pills, chips, buttons                       */
+    body:not(#_) #ent *:not(i) {
+        font-family: 'Raleway', sans-serif !important;
+        font-style: normal !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        font-variant-numeric: lining-nums;
+    }
+    body:not(#_) #ent :is(h1, h2) {
+        font-size: var(--h2) !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        color: var(--head) !important;
+        margin: 0 0 16px !important;
+    }
+    body:not(#_) #ent h1 { font-size: var(--h1) !important; } /* banner title: same style, bigger */
+    body:not(#_) #ent :is(h1, h2) span { color: var(--accent) !important; }
+    body:not(#_) #ent :is(h3, .subhead) {
+        font-size: var(--h3) !important;
+        font-weight: 700 !important;
+        line-height: 1.4 !important;
+        color: var(--subhead) !important;
+        margin: 0 0 14px !important;
+    }
+    body:not(#_) #ent :is(p:not(.subhead), li) {
+        font-size: var(--text) !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: var(--body) !important;
+    }
+    body:not(#_) #ent :is(.num, .app-chips span, .btn-ts) {
+        font-size: var(--small) !important;
+        font-weight: 700 !important;
+        line-height: 1.5 !important;
+    }
+    body:not(#_) #ent .num { color: var(--accent) !important; }
+    /* buttons */
+    body:not(#_) #ent .btn-ts {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 28px;
+        border: 2px solid var(--accent);
+        border-radius: 4px;
+        background: var(--accent);
+        color: #fff !important;
+        text-decoration: none;
+        transition: all .25s ease;
+    }
+    body:not(#_) #ent .btn-ts:hover {
+        background: #fff;
+        color: var(--accent) !important;
+    }
+
+    /* ===== HERO: centre card styled like the home banner ===== */
+    #ent .hero {
         position: relative;
-        overflow: hidden;
         display: flex;
         align-items: center;
-        min-height: 60vh;
+        justify-content: center;
+        min-height: 700px;
+        padding: 30px 15px;
+        overflow: hidden;
+        background: #000;
+        -webkit-clip-path: inset(0);
+        clip-path: inset(0);
     }
-
-    .product_demo::before {
-        content: "";
+    #ent .hero-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100lvh;
+        background: center / cover no-repeat;
+        pointer-events: none;
+    }
+    #ent .hero-veil {
         position: absolute;
-        width: 700px;
-        height: 700px;
-        border-radius: 50%;
-        background: radial-gradient(rgba(255, 255, 255, 0.08), transparent 70%);
-        top: -320px;
-        left: -180px;
-        animation: floatGlow 10s ease-in-out infinite;
+        inset: 0;
+        background: rgba(0, 0, 0, .3);
     }
-
-    .product_demo::after {
-        content: "";
-        position: absolute;
-        width: 500px;
-        height: 500px;
-        border-radius: 50%;
-        background: radial-gradient(rgba(255, 255, 255, 0.05), transparent 70%);
-        bottom: -220px;
-        right: -140px;
-        animation: floatGlow 12s ease-in-out infinite;
-    }
-
-    .product_demo .container {
+    #ent .hero-card {
         position: relative;
-        z-index: 2;
+        width: 100%;
+        max-width: 1130px;
+        padding: 20px;
+        text-align: center;
     }
-
-    .demo-badge {
-        display: inline-block;
-        background: #fff;
-        border: 1px solid #000000;
-        color: #000000;
-        padding: 10px 22px;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-bottom: 30px;
-        backdrop-filter: blur(8px);
-        animation: fadeUp 0.8s ease;
+    #ent .hero-box {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto 36px;
+        padding: 34px 44px 32px;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, .6);
+        border: 1px solid rgba(255, 255, 255, .15);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
     }
-
-    .industries-text {
-        display: inline-block;
-        padding: 10px 30px;
-        font-size: 14px;
-        line-height: 1.4em;
-        text-transform: capitalize;
+    body:not(#_) #ent .hero .hero-eyebrow {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        letter-spacing: .16em !important;
+        text-transform: uppercase !important;
         color: #fff !important;
-        background-color: #343434;
-        border: 1px solid #343434;
-        border-radius: 0.375rem;
-        margin: 0;
-        position: relative;
-        z-index: 15;
-        font-weight: 500;
+        margin: 0 0 22px !important;
     }
-
-    .product_demo h2 {
-        color: #000000;
-        font-weight: 800;
-        font-size: 28px;
-        line-height: 1.15;
-        margin-bottom: 24px;
-        position: relative;
-        animation: fadeUp 1s ease;
-        letter-spacing: -1px;
+    body:not(#_) #ent .hero h1 {
+        color: #fff !important;
+        margin: 0 0 26px !important;
     }
-
-    .product_demo p {
-        color: #000000;
-        font-size: 15px;
-        line-height: 1.9;
+    body:not(#_) #ent .hero h1 span { color: var(--light) !important; }
+    body:not(#_) #ent .hero .hero-text {
         max-width: 760px;
-        margin: 0 auto 45px;
-        animation: fadeUp 1.2s ease;
+        margin: 0 auto !important;
+        font-size: 17px !important;
+        line-height: 1.7 !important;
+        color: rgba(255, 255, 255, .85) !important;
     }
-
-    .demo-actions {
-        animation: fadeUp 1.4s ease;
+    #ent .hero-btns {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
     }
-
-    .product_demo .enterprise-btn {
+    body:not(#_) #ent .hero .hero-btn {
+        display: block;
+        height: 52px;
+        line-height: 48px !important;
+        padding: 0 40px;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: .06em !important;
+        text-transform: uppercase !important;
+        text-decoration: none;
+        color: #fff;
+        border: 2px solid #fff;
+        transition: all .2s ease;
+    }
+    body:not(#_) #ent .hero .hero-btn-dark {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+    body:not(#_) #ent .hero .hero-btn:hover {
         background: #fff;
-        color: #7a0d7d !important;
-        font-weight: 700;
-        font-size: 16px;
-        padding: 18px 42px;
+        border-color: #fff;
+        color: var(--accent);
+    }
+    #ent .hero-in { animation: entRise .8s ease both; }
+    @keyframes entRise {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    /* ===== SECTIONS ===== */
+    #ent .sec {
+        padding: var(--space) 0;
+        background: #fff;
+        scroll-margin-top: 90px;
+    }
+    #ent .sec.grey { background: #f5f5f5; }
+    #ent .sec-head { text-align: center; margin-bottom: 40px; }
+
+    /* overview cards */
+    #ent .cards,
+    #ent .tiles {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+    #ent .card-ts {
+        padding: 32px 24px;
+        text-align: center;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    #ent .card-ts:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 34px rgba(122, 13, 125, 0.15);
+    }
+
+    /* dark capability band */
+    #ent .dark { background: #111; }
+    body:not(#_) #ent .dark :is(h2, h3, .subhead) { color: #fff !important; }
+    body:not(#_) #ent .dark h2 span,
+    body:not(#_) #ent .dark .num { color: var(--light) !important; }
+    body:not(#_) #ent .dark p { color: #c4c4c4 !important; }
+    #ent .tiles {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .18);
+    }
+    #ent .tile {
+        background: #111;
+        padding: 28px 24px 30px;
+        transition: background .3s ease;
+    }
+    #ent .tile:hover { background: var(--accent); }
+    #ent .num {
+        display: block;
+        margin-bottom: 14px;
+    }
+    body:not(#_) #ent .tile:hover :is(p, .num) { color: #fff !important; }
+
+    /* image + text rows */
+    #ent .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+    #ent .industry-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 10px 40px rgba(122, 13, 125, 0.15);
+        cursor: zoom-in;
+        transition: transform .3s ease;
+    }
+    #ent .industry-img:hover { transform: scale(1.02); }
+    #ent .sub-list { padding-left: 22px; margin: 0 0 22px; }
+    #ent .sub-list li { list-style: disc; }
+    #ent .app-chips { margin: 0 0 24px; }
+    #ent .app-chips span {
+        display: inline-block;
+        border: 1px solid var(--accent);
+        border-radius: 2px;
+        color: var(--accent);
+        background: #fff;
+        padding: 6px 14px;
+        margin: 0 8px 8px 0;
+    }
+
+    /* moving industries bar */
+    #ent .marquee {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    #ent .marquee-track { display: flex; width: max-content; animation: entMove 30s linear infinite; }
+    #ent .marquee:hover .marquee-track { animation-play-state: paused; }
+    #ent .marquee-item { width: 220px; margin: 0 14px; text-align: center; }
+    #ent .marquee-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+    #ent .marquee-item h3 { margin: 14px 0 0 !important; }
+    @keyframes entMove { to { transform: translateX(-50%); } }
+
+    #ent .cta { text-align: center; }
+    #ent .cta p { max-width: 760px; margin: 0 auto 32px; }
+
+    /* bottom demo button: white, purple fill slides in on hover */
+    body:not(#_) #ent .enterprise-btn {
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         gap: 14px;
+        padding: 18px 42px;
+        background: #fff;
+        color: var(--accent) !important;
+        font-size: var(--small) !important;
+        font-weight: 700 !important;
         text-decoration: none;
-        transition: all 0.35s ease;
-        position: relative;
-        overflow: hidden;
-        z-index: 1;
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        transition: all .35s ease;
     }
-
-    .product_demo .enterprise-btn::before {
+    #ent .enterprise-btn::before {
         content: "";
         position: absolute;
-        width: 0%;
-        height: 100%;
-        left: 0;
         top: 0;
-        background: #7a0d7d;
-        transition: width 0.4s ease;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: var(--accent);
         z-index: -1;
+        transition: width .4s ease;
     }
-
-    .product_demo .enterprise-btn:hover::before {
-        width: 100%;
-    }
-
-    .product_demo .enterprise-btn:hover {
+    #ent .enterprise-btn:hover::before { width: 100%; }
+    body:not(#_) #ent .enterprise-btn:hover {
         color: #fff !important;
         transform: translateY(-6px) scale(1.03);
         box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
     }
+    #ent .enterprise-btn i { transition: .35s ease; }
+    #ent .enterprise-btn:hover i { transform: translateX(7px); }
 
-    .product_demo .enterprise-btn i {
-        transition: 0.35s ease;
+    /* image popup */
+    .img-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: rgba(10, 10, 10, .88);
     }
+    .img-modal.open { display: flex; }
+    .img-modal img { max-width: 92vw; max-height: 85vh; border-radius: 8px; background: #fff; }
+    .img-modal button {
+        position: absolute;
+        top: 18px;
+        right: 22px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #000;
+        font-size: 30px;
+        line-height: 44px;
+        cursor: pointer;
+    }
+    body.img-modal-open { overflow: hidden; }
 
-    .product_demo .enterprise-btn:hover i {
-        transform: translateX(7px);
+    @media (max-width: 991px) {
+        #ent { --space: 70px; --h1: 36px; }
+        #ent .split { grid-template-columns: 1fr; gap: 30px; }
+        #ent .cards, #ent .tiles { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+        #ent { --space: 50px; --h1: 28px; --h2: 24px; --h3: 17px; }
+        #ent .cards, #ent .tiles { grid-template-columns: 1fr; }
+        #ent .hero { min-height: 600px; }
+        #ent .hero-card { padding: 10px 0; }
+        #ent .hero-box { padding: 22px 18px 20px; margin-bottom: 24px; }
+        #ent .hero-btns { flex-direction: column; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #ent .marquee-track, #ent .hero-in { animation: none; }
     }
 </style>
 
-<div class="rev_slider_wrapper">
-    <div id="slider1" class="rev_slider" data-version="5.0">
-        <ul>
-            <!-- SLIDE 1 -->
-            <li data-index="rs-3" data-transition="parallaxtoright" data-delay="6500">
+<div id="ent">
 
-                <!-- MAIN IMAGE -->
-                <img src="{{asset('dist/images/slide1.png')}}"
-                    class="rev-slidebg"
-                    data-bgposition="center center"
-                    data-bgfit="cover"
-                    data-bgrepeat="no-repeat">
+    {{-- HERO --}}
+    <section class="hero">
+        <div class="hero-bg" style="background-image:url('{{ asset('dist/images/slide1.png') }}');"></div>
+        <div class="hero-veil"></div>
+        <div class="hero-card">
+            <div class="hero-box hero-in" style="animation-delay:.2s">
+                <p class="hero-eyebrow">Full Control. Every Stakeholder. Zero Counterfeits.</p>
+                <h1>Secure Enterprise <span>Traceability</span></h1>
+                <p class="hero-text">A fully customized, large-scale serialization and authentication platform for governments, large brands and enterprises — hosted, on-premise or dedicated portal.</p>
+            </div>
+            <div class="hero-btns hero-in" style="animation-delay:.6s">
+                <a class="hero-btn hero-btn-dark" href="#overview">Explore Our Solution &rarr;</a>
+                <a class="hero-btn" href="{{ route('demo-schedule-create') }}">Schedule Enterprise Demo</a>
+            </div>
+        </div>
+    </section>
 
-                <!-- LAYER 1 -->
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="120"
-                    data-start="1200" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300" ;>
-                    <span style='transition: none; line-height: 28px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 0px; font-weight: 200; font-size: 17px; font-family: "Lora", serif;'>
-                        Full Control. Every Stakeholder. Zero Counterfeits.
-                    </span>
+    {{-- OVERVIEW --}}
+    <section id="overview" class="sec">
+        <div class="container">
+            <div class="sec-head wow zoomIn">
+                <h2>Enterprise Solution — <span>Tracesci</span></h2>
+                <p class="subhead">Fully Customized, Large-Scale Track &amp; Trace Infrastructure</p>
+                <p>Tracesci Enterprise Solution provides a fully customizable Track & Trace platform with secure integrations, role-based access, and blockchain-backed traceability. Designed for governments, brands, and manufacturers, it delivers real-time visibility across the entire supply chain.</p>
+            </div>
+            <div class="cards">
+                <div class="card-ts wow fadeInUp">
+                    <span class="num">01. Tailored</span>
+                    <h3>Customized Platform</h3>
+                    <p>Every deployment is tailored to your business needs with flexible workflows and customized solutions.</p>
                 </div>
-
-                <!-- LAYER 2 -->
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="190"
-                    data-start="1800" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300" ;>
-                    <div class="text-center heading-rp-small" style="transition: none; line-height: 58px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 1px; font-weight: 800; font-size: 50px;">
-                        Secure Enterprise Traceability
-                    </div>
+                <div class="card-ts wow fadeInUp">
+                    <span class="num">02. Integrated</span>
+                    <h3>Multi-Stakeholder</h3>
+                    <p>Integrated enterprise modules with centralized monitoring and secure role-based access.</p>
                 </div>
-
-                <!-- LAYER 3 -->
-                <div class="tp-caption tp-resizeme"
-                    data-x="center" data-y="top" data-voffset="300"
-                    data-start="2400" data-transform_in="y:[100%];opacity:0;s:800;"
-                    data-transform_out="opacity:0;s:300" ;>
-                    <div class="text-center" style='transition: none; line-height: 28px; border-width: 0px; margin: 0px; padding: 0px; letter-spacing: 0px; font-weight: 200; font-size: 17px; font-family: "Lora", serif;'>
-                        A fully customized, large-scale serialization and authentication platform<br>
-                        for governments, large brands and enterprises — hosted, on-premise or dedicated portal.
-                    </div>
+                <div class="card-ts wow fadeInUp">
+                    <span class="num">03. On Your Terms</span>
+                    <h3>Deployment Flexibility</h3>
+                    <p>Flexible deployment options with complete control over your data, infrastructure, and operations.</p>
                 </div>
-
-            </li>
-
-        </ul>
-    </div>
-</div>
-
-
-<!-- Overview -->
-<div class="welcome-area" style="background-color:#fff">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Enterprise Solution</h2>
-                    </div>
-                    <h2><span style="color:#7a0d7d">Enterprise Solution</span> — Tracesci</h2>
-                    <h3>Fully Customized, Large-Scale Track &amp; Trace Infrastructure</h3>
+                <div class="card-ts wow fadeInUp">
+                    <span class="num">04. Adaptive</span>
+                    <h3>Scalable at Volume</h3>
+                    <p>Built for large-scale traceability with support for unlimited brands, SKUs, and product volumes.</p>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="welcome-content">
+    </section>
+
+    <section id="analytics" class="sec grey">
         <div class="container">
-            <div class="row">
-
-                <!-- ITEM 1 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInLeft text-center">
-                        <h3>Customized Platform</h3>
-                        <h2><span>01.</span> Tailored</h2>
-                        <p>
-                            Every deployment is tailored to your business needs with flexible workflows and customized solutions.
-
-                        </p>
-                    </div>
+            <div class="split">
+            <div class="wow fadeInLeft">
+                <h2>Centralized <span>Analytics Dashboard</span></h2>
+                <p class="subhead">Real-Time Visibility</p>
+                <p>Get a real-time, bird's-eye view of your entire enterprise product ecosystem from one centralized command center. Monitor live serialization status, track active shipments, generate enforcement reports, visualise geo-location heat maps and receive instant fraud alerts — accessible by manufacturers, brand owners, inspectors and government authorities from any device.</p>
+                <div class="app-chips">
+                    <span>Live Serialization Status</span><span>Shipment Tracking</span><span>Enforcement Reports</span><span>Geo-Location Heat Maps</span><span>Fraud Alerts</span>
                 </div>
-
-                <!-- ITEM 2 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInDown text-center">
-                        <h3>Multi-Stakeholder</h3>
-                        <h2><span>02.</span> Integrated</h2>
-                        <p>
-                            Integrated enterprise modules with centralized monitoring and secure role-based access.
-
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ITEM 3 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInUp text-center">
-                        <h3>Deployment Flexibility</h3>
-                        <h2><span>03.</span> On Your Terms</h2>
-                        <p>
-                            Flexible deployment options with complete control over your data, infrastructure, and operations.
-
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ITEM 4 -->
-                <div class="col-sm-3 col-md-3">
-                    <div class="welcome-single-content wow fadeInRight text-center">
-                        <h3>Scalable at Volume</h3>
-                        <h2><span>04.</span> Adaptive</h2>
-                        <p>
-                            Built for large-scale traceability with support for unlimited brands, SKUs, and product volumes.
-                        </p>
-                    </div>
-                </div>
-
+            </div>
+            <div class="wow fadeInRight">
+                <img src="{{ asset('dist/images/analytics2.png') }}" alt="Tracesci Enterprise Dashboard" class="industry-img">
+            </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Platform Overview Section -->
-    <div id="application" class="refresh-phone padding-content">
+    {{-- CAPABILITIES --}}
+    <section id="capabilities" class="sec dark">
         <div class="container">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <div class="title-block">
-                        <div class="riven-heading text-center" data-sr="enter top wait 0.3s">
-                            <h2>
-                                One Platform. Every Stakeholder. Powered by <span style="color:#7a0d7d">Blockchain</span>.
-                            </h2>
+            <div class="sec-head wow zoomIn">
+                <h2>Core <span>Capabilities</span></h2>
+                <p class="subhead">Everything You Need to Secure Your Supply Chain at Scale</p>
+            </div>
+            <div class="tiles">
+                <div class="tile">
+                    <span class="num">01</span>
+                    <h3>Full Track &amp; Trace System</h3>
+                    <p>End-to-end product traceability from raw material intake through manufacturing, packaging, distribution and last-mile delivery. Every checkpoint is immutably recorded and accessible to all authorised stakeholders in real time.</p>
+                </div>
+                <div class="tile">
+                    <span class="num">02</span>
+                    <h3>Product Authentication at All Levels</h3>
+                    <p>Every product unit is assigned a cryptographically unique QR or barcode label. Authentication is available to consumers, inspectors, government authorities and brand teams — across the entire supply chain hierarchy.</p>
+                </div>
+                <div class="tile">
+                    <span class="num">03</span>
+                    <h3>Multi-Stakeholder Integration</h3>
+                    <p>Dedicated modules for manufacturers, brand owners, government authorities and printers — each with role-based access, custom workflows and a unified view of the entire product ecosystem.</p>
+                </div>
+                <div class="tile">
+                    <span class="num">04</span>
+                    <h3>Custom Mobile Applications</h3>
+                    <p>Bespoke Android and iOS apps built specifically for your enterprise workflows — supporting inspectors, auditors and consumers. Works online and offline. Consumers can report counterfeit products directly through the app.</p>
+                </div>
+                <div class="tile">
+                    <span class="num">05</span>
+                    <h3>Real-Time Alerts &amp; Fraud Detection</h3>
+                    <p>Behavior-based alert engine flags abnormal scan patterns, geo-location anomalies and suspected diversion the moment they occur — enabling instant enforcement action by inspectors and brand teams.</p>
+                </div>
+                <div class="tile">
+                    <span class="num">06</span>
+                    <h3>High-Level Security &amp; Data Control</h3>
+                    <p>Secure, role-based access for every stakeholder. Hosted, on-premise or dedicated portal deployment options. Scalable for large product volumes — with full data sovereignty and compliance-ready audit trails.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="serialization" class="sec">
+        <div class="container">
+            <div class="split">
+            <div class="wow fadeInLeft">
+                <img src="{{ asset('dist/images/enterprise.webp') }}" alt="Enterprise Serialization" class="industry-img">
+            </div>
+            <div class="wow fadeInRight">
+                <h2>Serialization <span>at Enterprise Scale</span></h2>
+                <p class="subhead">Unit-Level Identity</p>
+                <p>Assign a tamper-evident digital identity to every unit you produce — from a single carton to millions of SKUs across multiple brands and markets. The serialization module integrates directly with your label supplier and printing hardware, generates codes on demand and activates them in real time as products roll off the line. Unlimited capacity, zero production disruption.</p>
+                <div class="app-chips">
+                    <span>Tamper-Evident Identity</span><span>On-Demand Codes</span><span>Real-Time Activation</span><span>Unlimited Capacity</span>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="sec grey">
+        <div class="container">
+            <div class="split">
+            <div class="wow fadeInLeft">
+                <h2>Enterprise <span>Pricing</span></h2>
+                <p class="subhead">Scoped to Your Scale</p>
+                <p>Enterprise pricing is tailored to your organisation's scale, infrastructure requirements and deployment model. There is no one-size-fits-all — every quote is scoped specifically around your volume, customisation needs and support tier, ensuring you only pay for exactly what you need.</p>
+                <ul class="sub-list">
+                    <li>Custom pricing based on your production volume &amp; SKU count</li>
+                    <li>Flexible deployment options — cloud, on-premise or hybrid</li>
+                    <li>Dedicated support plans with guaranteed SLA response times</li>
+                    <li>No hidden fees — transparent, contract-based billing</li>
+                </ul>
+                <p>Reach out to our team directly for pricing details, volume discounts and deployment options.</p>
+                <a href="mailto:wecare@tracesci.in" class="btn-ts"><i class="fa fa-envelope"></i> wecare@tracesci.in</a>
+            </div>
+            <div class="wow fadeInRight">
+                <img src="{{ asset('dist/images/enterprise_pricing.jpg') }}" alt="Tracesci Enterprise Pricing" class="industry-img">
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="infrastructure" class="sec">
+        <div class="container">
+            <div class="split">
+            <div class="wow fadeInLeft">
+                <img src="{{ asset('dist/images/enterprise_infra.webp') }}" alt="Tracesci Enterprise Infrastructure" class="industry-img">
+            </div>
+            <div class="wow fadeInRight">
+                <h2>Your Infrastructure. <span>Your Control.</span></h2>
+                <p class="subhead">Dedicated Deployment</p>
+                <p>Tracesci Enterprise is deployed exclusively on your own servers and database — fully isolated from shared infrastructure. Your data never leaves your environment. Every module is configured, branded and optimised specifically for your organisation's workflows, compliance requirements and scale — with zero compromise on performance or security.</p>
+                <ul class="sub-list">
+                    <li>Dedicated server &amp; database — your environment, your rules</li>
+                    <li>Full source-level customisation for your business logic</li>
+                    <li>Custom branding, domain and white-label configuration</li>
+                    <li>Seamless integration with your existing ERP, WMS or CRM</li>
+                    <li>Dedicated post-deployment support &amp; SLA-backed maintenance</li>
+                    <li>On-site or remote onboarding training for your team</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- INDUSTRIES (moving bar: the list is repeated so it loops without a gap) --}}
+    <section class="sec grey">
+        <div class="container">
+            <div class="sec-head">
+                <h2>Industries <span>We Serve</span></h2>
+            </div>
+        </div>
+        <div class="marquee">
+            <div class="marquee-track">
+                @foreach (range(1, 4) as $copy)
+                    @foreach (['Apparel', 'Food', 'Automobile', 'Tobacco', 'Pharma', 'Beverages'] as $i => $name)
+                        <div class="marquee-item">
+                            <img src="{{ asset('web/images/Picture'.($i + 1).'.jpg') }}" alt="{{ $name }}">
+                            <h3>{{ $name }}</h3>
                         </div>
-                    </div>
-                    <div class="refresh-phone-content">
-                        <div class="text-desc">
-                            <p class="text-center">
-                                Tracesci Enterprise Solution provides a fully customizable track & trace platform with secure integrations, role-based access, and blockchain-backed traceability. Designed for governments, brands, and manufacturers, it delivers real-time visibility across the entire supply chain.
-                            </p>
-                        </div>
-                        <p class="industries-text">Industries We Serve</p>
-                    </div>
-                    <div class="spacer-100"></div>
-                </div>
+                    @endforeach
+                @endforeach
             </div>
         </div>
+    </section>
+
+    {{-- CTA --}}
+    <section class="sec cta">
         <div class="container">
-            <div class="row">
-                <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.3s">
-                    <div class="thumbnail-game text-center">
-                        <img height="150" src="{{asset('web/images/Picture1.jpg')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Apparel" />
-                    </div>
-                    <div class="desc text-center">
-                        <h3>Apparel</h3>
-                    </div>
-                </div>
-                <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.6s">
-                    <div class="thumbnail-game text-center">
-                        <img height="150" src="{{asset('web/images/Picture2.jpg')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Food" />
-                    </div>
-                    <div class="desc text-center">
-                        <h3>Food</h3>
-                    </div>
-                </div>
-                <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.9s">
-                    <div class="thumbnail-game text-center">
-                        <img height="150" src="{{asset('web/images/Picture3.jpg')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Automobile" />
-                    </div>
-                    <div class="desc text-center">
-                        <h3>Automobile</h3>
-                    </div>
-                </div>
-                <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 1.2s">
-                    <div class="thumbnail-game text-center">
-                        <img height="150" src="{{asset('web/images/Picture4.jpg')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Tobacco" />
-                    </div>
-                    <div class="desc text-center">
-                        <h3>Tobacco</h3>
-                    </div>
-                </div>
-                <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 0.9s">
-                    <div class="thumbnail-game text-center">
-                        <img height="150" src="{{asset('web/images/Picture5.jpg')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Pharma" />
-                    </div>
-                    <div class="desc text-center">
-                        <h3>Pharma</h3>
-                    </div>
-                </div>
-                <div class="col-md-2 col-sm-2 col-xs-6 mb-4" data-sr="enter left and move 20px wait 1.2s">
-                    <div class="thumbnail-game text-center">
-                        <img height="150" src="{{asset('web/images/Picture6.jpg')}}" class="attachment-post-thumbnail size-post-thumbnail w-100 wp-post-image" alt="Beverages" />
-                    </div>
-                    <div class="desc text-center">
-                        <h3>Beverages</h3>
-                    </div>
-                </div>
-            </div>
+            <h2>Blockchain-Powered Product <span>Traceability &amp; Authentication</span></h2>
+            <p>Tracesci Enterprise Solution enables secure product serialization, anti-counterfeit verification, mobile authentication, and end-to-end supply chain traceability through a scalable blockchain-powered platform built for modern manufacturers, regulators, and global distribution networks.</p>
+            <a href="{{ route('demo-schedule-create') }}" class="enterprise-btn">Schedule Enterprise Demo <i class="fa fa-long-arrow-right"></i></a>
         </div>
-        <div class="spacer-100"></div>
-    </div>
+    </section>
 </div>
 
-
-<!-- Dashboard Screenshot Section -->
-<div class="software-screen-section" style="padding: 60px 0; background: #fff;">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-md-6">
-                <div class="main-title wow fadeInLeft">
-                    <h2>Centralized <span style="color:#7a0d7d;">Analytics Dashboard</span></h2>
-                    <p style="color:#555; font-size:16px; margin-top:15px;">
-                        Get a real-time, bird's-eye view of your entire enterprise product ecosystem from one centralized command center.
-                        Monitor live serialization status, track active shipments, generate enforcement reports,
-                        visualise geo-location heat maps and receive instant fraud alerts — accessible by
-                        manufacturers, brand owners, inspectors and government authorities from any device.
-                    </p>
-                </div>
-            </div>
-            <div class="col-md-6 wow fadeInRight">
-                <img src="{{ asset('dist/images/analytics2.png')}}" alt="Tracesci Enterprise Dashboard" style="width:100%; height:80%; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- Core Capabilities & Features Section -->
-<div class="solution-area" style="background: #f5f5f5;">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Core <span>Capabilities</span></h2>
-                    </div>
-                    <h2>Core <span style="color:#7a0d7d">Capabilities</span></h2>
-                    <h3>Everything You Need to Secure Your Supply Chain at Scale</h3>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="solution-content">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-6 col-md-4">
-                    <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
-                        <h2>Full Track &amp; Trace System</h2>
-                        <p>End-to-end product traceability from raw material intake through manufacturing, packaging, distribution and last-mile delivery. Every checkpoint is immutably recorded and accessible to all authorised stakeholders in real time.</p>
-                        <a href="#"></a>
-                        <span><i class="icon icon-Chart"></i></span>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-4">
-                    <div class="solution-single-content wow fadeInUp">
-                        <h2>Product Authentication at All Levels</h2>
-                        <p>Every product unit is assigned a cryptographically unique QR or barcode label. Authentication is available to consumers, inspectors, government authorities and brand teams — across the entire supply chain hierarchy.</p>
-                        <a href="#"></a>
-                        <span><i class="icon icon-Shield"></i></span>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-4">
-                    <div class="solution-single-content wow fadeInRight">
-                        <h2>Multi-Stakeholder Integration</h2>
-                        <p>Dedicated modules for manufacturers, brand owners, government authorities and printers — each with role-based access, custom workflows and a unified view of the entire product ecosystem.</p>
-                        <a href="#"></a>
-                        <span><i class="icon icon-Puzzle"></i></span>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-4">
-                    <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
-                        <h2>Custom Mobile Applications</h2>
-                        <p>Bespoke Android and iOS apps built specifically for your enterprise workflows — supporting inspectors, auditors and consumers. Works online and offline. Consumers can report counterfeit products directly through the app.</p>
-                        <a href="#"></a>
-                        <span><i class="icon icon-MessageLeft"></i></span>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-4">
-                    <div class="solution-single-content wow fadeInUp">
-                        <h2>Real-Time Alerts &amp; Fraud Detection</h2>
-                        <p>Behavior-based alert engine flags abnormal scan patterns, geo-location anomalies and suspected diversion the moment they occur — enabling instant enforcement action by inspectors and brand teams.</p>
-                        <a href="#"></a>
-                        <span><i class="icon icon-Antenna2"></i></span>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-4">
-                    <div class="solution-single-content wow fadeInRight">
-                        <h2>High-Level Security &amp; Data Control</h2>
-                        <p>Secure, role-based access for every stakeholder. Hosted, on-premise or dedicated portal deployment options. Scalable for large product volumes — with full data sovereignty and compliance-ready audit trails.</p>
-                        <a href="#"></a>
-                        <span><i class="icon icon-Tools"></i></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Serialization Feature Highlight -->
-
-        </div>
-    </div>
-    <div class="solution-area" style="background:#fff;">
-        <div class="software-screen-section" style="padding: 150px 0 0 0;">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-6 wow fadeInLeft">
-                        <img src="{{ asset('dist/images/enterprise.webp') }}" alt="Enterprise Serialization"
-                            style="width:100%; height:auto; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
-                    </div>
-                    <div class="col-md-6 wow fadeInRight" style="padding-left:40px; display:flex; align-items:center;">
-                        <div class="main-title text-left">
-                            <h2>Serialization <span style="color:#7a0d7d;">at Enterprise Scale</span></h2>
-                            <p style="color:#555; font-size:16px; margin-top: 5px">
-                                Assign a tamper-evident digital identity to every unit you produce — from a single carton
-                                to millions of SKUs across multiple brands and markets. The serialization module integrates
-                                directly with your label supplier and printing hardware, generates codes on demand and
-                                activates them in real time as products roll off the line. Unlimited capacity, zero production disruption.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Enterprise Pricing Section -->
-    <div class="software-screen-section" style="padding: 20px 0; background: #f5f5f5;">
-        <div class="container">
-            <div class="row align-items-stretch">
-                <div class="col-md-6 wow fadeInRight" style="padding-left:15px;">
-                    <div class="main-title text-left" style="padding-top:10px;">
-                        <h2 style="color:#111;">Enterprise <span style="color:#7a0d7d;">Pricing</span></h2>
-                        <p style="color:#555; font-size:16px; margin-top:15px; font-family:'Raleway', sans-serif;">
-                            Enterprise pricing is tailored to your organisation's scale, infrastructure requirements and deployment model.
-                            There is no one-size-fits-all — every quote is scoped specifically around your volume, customisation needs
-                            and support tier, ensuring you only pay for exactly what you need.
-                        </p>
-                        <ul style="color:#555; font-size:15px; margin-top:20px; padding-left:25px; line-height:2; font-family:'Raleway', sans-serif;">
-                            <li style="list-style:disc;">Custom pricing based on your production volume &amp; SKU count</li>
-                            <li style="list-style:disc;">Flexible deployment options — cloud, on-premise or hybrid</li>
-                            <li style="list-style:disc;">Dedicated support plans with guaranteed SLA response times</li>
-                            <li style="list-style:disc;">No hidden fees — transparent, contract-based billing</li>
-                        </ul>
-
-                        <p style="color:#555; font-size:14px; margin:0 0 18px; line-height:1.7;">
-                            Reach out to our team directly for pricing details, volume discounts and deployment options.
-                        </p>
-                        <a href="mailto:wecare@tracesci.in" style="display:inline-flex; align-items:center; gap:10px; background:#7a0d7d; color:#fff !important; font-size:14px; font-weight:600; padding:12px 24px; border-radius:4px; text-decoration:none; margin-right:12px; margin-bottom:10px; transition:background 0.3s ease;">
-                            <i class="fa fa-envelope"></i> wecare@tracesci.in
-                        </a>
-
-                    </div>
-                </div>
-                <div class="col-md-6 wow fadeInLeft image" style="padding-top:95px;">
-                    <img src="{{ asset('dist/images/enterprise_pricing.jpg') }}"
-                        alt="Tracesci Enterprise Pricing"
-                        style="width:100%; height:auto !important;border-radius:8px; box-shadow:0 10px 40px rgba(122,13,125,0.15); display:flex;">
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <!-- Enterprise Dedicated Infrastructure Section -->
-    <div class="software-screen-section" style="padding: 40px 0; background: #fff;">
-        <div class="container">
-            <div class="row align-items-center">
-
-                <div class="col-md-6 wow fadeInRight" style="padding-top:85px;">
-                    <img src="{{ asset('dist/images/enterprise_infra.webp') }}" alt="Tracesci Enterprise Infrastructure" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
-                </div>
-                <div class="col-md-6">
-                    <div class="main-title wow fadeInLeft">
-                        <h2 style="color:#000000;">Your Infrastructure. <span style="color:#7a0d7d;">Your Control.</span></h2>
-                        <p style="color:rgb(0, 0, 0); font-size:16px; margin-top:15px;font-family: 'Raleway', sans-serif;">
-                            Tracesci Enterprise is deployed exclusively on your own servers and database — fully isolated from shared infrastructure.
-                            Your data never leaves your environment. Every module is configured, branded and optimised specifically for your
-                            organisation's workflows, compliance requirements and scale — with zero compromise on performance or security.
-                        </p>
-                        <ul style="color:rgb(0, 0, 0); font-size:15px; margin-top:20px; padding-left:25px; line-height:2;font-family: 'Raleway', sans-serif;">
-                            <li style="list-style:disc;">Dedicated server &amp; database — your environment, your rules</li>
-                            <li style="list-style:disc;">Full source-level customisation for your business logic</li>
-                            <li style="list-style:disc;">Custom branding, domain and white-label configuration</li>
-                            <li style="list-style:disc;">Seamless integration with your existing ERP, WMS or CRM</li>
-                            <li style="list-style:disc;">Dedicated post-deployment support &amp; SLA-backed maintenance</li>
-                            <li style="list-style:disc;">On-site or remote onboarding training for your team</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- How It Works Section -->
-</div>
-
-<div class="product_demo">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-
-                <!-- <div class="demo-badge">
-                    Elite4 High-Speed Inkjet System
-                </div> -->
-
-                <h2>
-                    Blockchain-Powered Product &amp; <span style="color: #7a0d7d;">Traceability & Authentication</span>
-                </h2>
-
-                <p>
-                    Tracesci Enterprise Solution enables secure product serialization, anti-counterfeit
-                    verification, mobile authentication, and end-to-end supply chain traceability
-                    through a scalable blockchain-powered platform built for modern manufacturers,
-                    regulators, and global distribution networks.
-                </p>
-
-                <div class="demo-actions">
-                    <a href="{{route('demo-schedule-create')}}" class="enterprise-btn">
-                        Schedule Enterprise Demo
-                        <i class="fa fa-long-arrow-right"></i>
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </div>
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" aria-label="Close image preview">&times;</button>
+    <img src="" alt="">
 </div>
 
 @endsection
 
 
 @section('script')
-<script type="text/javascript">
-    cash(function() {
-        async function contact() {
-            cash('.contact__input').removeClass('border-theme-6')
-            cash('.contact__input-error').html('')
-            cash('#contactError').addClass('hidden')
-
-            let name = cash('#name').val()
-            let email = cash('#email').val()
-            let mobile = cash('#mobile').val()
-            let message = cash('#message').val()
-
-            cash('#contactwait').removeClass('hidden')
-            axios.post('{{ url("send_inquiry") }}', {
-                name: name,
-                email: email,
-                mobile: mobile,
-                message: message
-            }).then(res => {
-                cash('#contactSuccess').removeClass('hidden')
-                cash('#contactError').addClass('hidden')
-                cash('#contactwait').addClass('hidden')
-                setTimeout(() => {
-                    window.location.reload()
-                }, 3000)
-            }).catch(err => {
-                cash('#contactError').removeClass('hidden')
-                cash('#contactSuccess').addClass('hidden')
-                cash('#contactwait').addClass('hidden')
-                cash('#btn-contact').html('Submit')
-                if (err.response.data.errors) {
-                    for (const [key, val] of Object.entries(err.response.data.errors)) {
-                        cash(`#${key}`).addClass('border-theme-6')
-                        cash(`#error-${key}`).html(val)
-                    }
-                }
-            })
-        }
-        cash('#contact_form').on('keyup', function(e) {
-            if (e.keyCode === 13) {
-                contact()
-            }
-        })
-        cash('#btn-contact').on('click', function() {
-            contact()
-        })
-    })
-</script>
 <script>
-    var revapi;
-    jQuery(document).ready(function() {
-        revapi = jQuery("#slider1").show().revolution({
-            sliderType: "standard",
-            sliderLayout: "fullscreen",
-            delay: 999999999,
-            stopLoop: "on",
-            stopAfterLoops: 0,
-            stopAtSlide: 1,
-            disableProgressBar: "on",
-            fullScreenOffsetContainer: ""
+    // Click an image to see it full size; click outside, the X or Esc to close
+    (function() {
+        var modal = document.getElementById('imgModal');
+        var big = modal.querySelector('img');
+
+        function close() {
+            modal.classList.remove('open');
+            document.body.classList.remove('img-modal-open');
+        }
+
+        document.querySelectorAll('#ent .industry-img').forEach(function(img) {
+            img.addEventListener('click', function() {
+                big.src = img.src;
+                big.alt = img.alt;
+                modal.classList.add('open');
+                document.body.classList.add('img-modal-open');
+            });
         });
-        revapi.revpause();
-    });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target !== big) close();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') close();
+        });
+    })();
 </script>
-@endsection 
+@endsection
