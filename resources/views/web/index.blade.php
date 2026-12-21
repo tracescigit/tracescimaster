@@ -270,7 +270,7 @@
 @section('content')
 @php
 // HERO VIDEO ADDRESS: file lives in public/web/videos/. Change only this line to swap the video.
-$heroVideo = 'web/videos/tracesci_storyboard.mp4';
+$heroVideo = 'web/videos/banner_video_3.mp4';
 @endphp
 {{-- ===== PREVIOUS CAROUSEL HERO (commented out; remove this wrapper to restore it) =====
 <!-- slider -->
