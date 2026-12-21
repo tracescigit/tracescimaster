@@ -186,7 +186,7 @@
 
           <li class="{{ request()->is('login') ? 'active' : '' }}">
             <a href="{{ url(Auth::check() ? myDashboard() : '/login') }}">
-              {{ Auth::check() ? 'Dashboard' : 'Login' }}
+              {{ Auth::check() ? 'Dashboard' : 'Cloud Login' }}
             </a>
           </li>
 

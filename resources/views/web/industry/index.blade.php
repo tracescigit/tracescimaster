@@ -1,20 +1,31 @@
 @extends('web.layouts.app')
 @section('content')
 <style>
+    /* SECTION SPACING: top and bottom space for every section on this page.
+       Change this one value to adjust all sections together. */
+    :root {
+        --section-space: 110px;
+    }
+
     .product_demo {
         background: #fff;
-        padding: 10px 0px 20px 0;
+        padding: var(--section-space) 0;
         text-align: center;
         position: relative;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        min-height: 60vh;
     }
 
     .product_demo .container {
         position: relative;
         z-index: 2;
+    }
+
+    .product_demo h2 {
+        margin-top: 0;
+    }
+
+    .product_demo .demo-actions {
+        margin: 0;
     }
 
     .product_demo h2 {
@@ -226,7 +237,7 @@
     }
 
     .industry-section {
-        padding: 70px 0;
+        padding: var(--section-space) 0;
         scroll-margin-top: 90px;
     }
 
@@ -345,7 +356,7 @@
     .id-section {
         background: #111;
         color: #fff;
-        padding: 90px 0;
+        padding: var(--section-space) 0;
         position: relative;
     }
 
@@ -446,7 +457,7 @@
 
     @media (max-width: 991px) {
         .id-section {
-            padding: 60px 0;
+            padding: var(--section-space) 0;
         }
 
         .id-section h2 {
@@ -634,10 +645,10 @@
             transition: none;
         }
     }
-    /* SOLUTIONS (industry cards): 70px above and below, like the other sections.
-       The theme's own spacing is reset first, so only these 70px values apply. */
+    /* SOLUTIONS (industry cards): same top/bottom space as the other sections (--section-space).
+       The theme's own spacing is reset first, so only --section-space applies. */
     #overview {
-        padding-top: 70px !important;
+        padding-top: var(--section-space) !important;
         padding-bottom: 0 !important;
         margin: 0 !important;
     }
@@ -657,7 +668,7 @@
     #overview .welcome-content {
         margin: 0 !important;
         padding-top: 0 !important;
-        padding-bottom: 70px !important;
+        padding-bottom: var(--section-space) !important;
     }
 
     #overview .welcome-content .row {
@@ -685,7 +696,7 @@
 
     /* ALL INDUSTRY SECTIONS (Wood, Pharma, Foam, Packaging, VDP):
        equal space above and below. Image and text are centred against each other,
-       so only the section's 70px padding (.industry-section) sets the top and bottom space. */
+       so only the section's padding (--section-space) sets the top and bottom space. */
     .industry-section .main-title {
         margin-top: 0 !important;
         padding-top: 0 !important;
@@ -1476,7 +1487,7 @@
 
 
 {{-- OTHER INDUSTRIES --}}
-<div id="other-industries" class="refresh-phone padding-content" style="background:#f4f4f4; padding:70px 0; scroll-margin-top:90px;">
+<div id="other-industries" class="refresh-phone padding-content" style="background:#f4f4f4; padding:var(--section-space) 0; scroll-margin-top:90px;">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
