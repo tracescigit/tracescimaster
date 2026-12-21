@@ -22,16 +22,30 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     background: #000;
   }
 
-  /* VIDEO OPACITY: 0 = invisible, 1 = full strength */
-  #bn26-banner .bn26-video {
+  /* VIDEO LAYER: holds the video and the dark film. clip-path keeps the fixed video
+     visible only inside the banner, so the next section slides over it while scrolling.
+     (Only this layer is clipped, so the sticky "At a glance" card is not affected.) */
+  #bn26-banner .bn26-media {
     position: absolute;
     inset: 0;
+    z-index: 0;
+    -webkit-clip-path: inset(0);
+    clip-path: inset(0);
+  }
+
+  /* STICKY VIDEO: stays still on screen while the page scrolls.
+     VIDEO OPACITY: 0 = invisible, 1 = full strength */
+  #bn26-banner .bn26-video {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
+    /* at least the screen height, and at least the banner height (same limits as the banner) */
+    height: max(100vh, clamp(700px, 56.25vw, 1000px));
     object-fit: cover;
     object-position: center;
     opacity: 1;
-    z-index: 0;
+    pointer-events: none;
   }
 
   /* DARK FILM over the video: flat 30% black.
@@ -568,6 +582,10 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
       min-height: 600px;
     }
 
+    #bn26-banner .bn26-video {
+      height: max(100lvh, 600px);
+    }
+
     #bn26-banner .bn26-card {
       padding: 10px 0;
     }
@@ -620,10 +638,12 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
 
 <section class="bn26-banner" id="bn26-banner">
   {{-- no poster image: the banner stays black until the video starts --}}
-  <video class="bn26-video" autoplay muted loop playsinline preload="auto">
-    <source src="{{ asset($bannerVideo) }}" type="video/mp4">
-  </video>
-  <div class="bn26-veil"></div>
+  <div class="bn26-media">
+    <video class="bn26-video" autoplay muted loop playsinline preload="auto">
+      <source src="{{ asset($bannerVideo) }}" type="video/mp4">
+    </video>
+    <div class="bn26-veil"></div>
+  </div>
 
   {{-- Product info card: right corner, sticky on scroll (static Elite 4 content for now) --}}
   <div class="bn26-contact">

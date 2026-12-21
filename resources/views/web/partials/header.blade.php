@@ -70,6 +70,36 @@
   }
 
   /* once scrolled, .at-top is removed and the theme's own nav style applies */
+
+  /* ---- "Schedule Demo" button: keep it visible after scrolling ----
+     The theme hides/whitens it on the scrolled header; these rules keep it shown. */
+  .header-area.navbar-fixed-top .header-contact,
+  .header-area.navbar-fixed-top .header-contact ul,
+  .header-area.navbar-fixed-top .header-contact li {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .header-area.navbar-fixed-top .header-contact li {
+    display: inline-block !important;
+  }
+
+  /* scrolled state: solid purple button with white text, so it stands out on the white header */
+  .header-area.navbar-fixed-top:not(.at-top) .header-contact .consult-search a {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #7a0d7d !important;
+    border-color: #7a0d7d !important;
+    color: #fff !important;
+  }
+
+  .header-area.navbar-fixed-top:not(.at-top) .header-contact .consult-search a:hover {
+    background: #5a0a5c !important;
+    border-color: #5a0a5c !important;
+    color: #fff !important;
+  }
 </style>
 
 <header class="header-area navbar-fixed-top at-top">
