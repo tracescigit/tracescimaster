@@ -217,7 +217,7 @@
       <div class="sw-eachcard">
         <div class="sw-subtitle">
           <div><svg aria-hidden="true" focusable="false" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm7 10c0 4.52-2.98 8.69-7 9.93-4.02-1.24-7-5.41-7-9.93V6.3l7-3.11 7 3.11zm-11.59.59L6 13l4 4 8-8-1.41-1.42L10 14.17z"></path></svg></div>
-          <div>Product authentication</div>
+          <div>Product Authentication</div>
         </div>
         <div class="sw-subdescription">
           Support verification journeys and suspicious-scan investigation with product identity and status information.
@@ -228,7 +228,7 @@
       <div class="sw-eachcard">
         <div class="sw-subtitle">
           <div><svg aria-hidden="true" focusable="false" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M15 21h-2v-2h2zm-2-7h-2v5h2zm8-2h-2v4h2zm-2-2h-2v2h2zM7 12H5v2h2zm-2-2H3v2h2zm7-5h2V3h-2zm-7.5-.5v3h3v-3zM9 9H3V3h6zm-4.5 7.5v3h3v-3zM9 21H3v-6h6zm7.5-16.5v3h3v-3zM21 9h-6V3h6zm-2 10v-3h-4v2h2v3h4v-2zm-2-7h-4v2h4zm-4-2H7v2h2v2h2v-2h2zm1-1V7h-2V5h-2v4zM6.75 5.25h-1.5v1.5h1.5zm0 12h-1.5v1.5h1.5zm12-12h-1.5v1.5h1.5z"></path></svg></div>
-          <div>Industrial variable data</div>
+          <div>Industrial Variable Data</div>
         </div>
         <div class="sw-subdescription">
           Print unique codes, barcodes, QR codes and other variable content within configured workflows.
@@ -239,7 +239,7 @@
       <div class="sw-eachcard">
         <div class="sw-subtitle">
           <div><svg aria-hidden="true" focusable="false" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5zm-.5 1.5 1.96 2.5H17V9.5zM6 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m2.22-3c-.55-.61-1.33-1-2.22-1s-1.67.39-2.22 1H3V6h12v9zM18 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1"></path></svg></div>
-          <div>Supply-chain visibility</div>
+          <div>Supply-Chain Visibility</div>
         </div>
         <div class="sw-subdescription">
           Connect production and distribution events to support traceability and reporting.
@@ -259,7 +259,7 @@
       <div class="sw-eachcard">
         <div class="sw-subtitle">
           <div><svg aria-hidden="true" focusable="false" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2zM15 20H6c-.55 0-1-.45-1-1v-1h10zm4-1c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11z"></path><path d="M9 7h6v2H9zM16 7h2v2h-2zM9 10h6v2H9zM16 10h2v2h-2z"></path></svg></div>
-          <div>Tax stamp management</div>
+          <div>Tax Stamp Management</div>
         </div>
         <div class="sw-subdescription">
           Support regulated code issuance, production monitoring and compliance reporting workflows.
@@ -270,7 +270,7 @@
       <div class="sw-eachcard">
         <div class="sw-subtitle">
           <div><svg aria-hidden="true" focusable="false" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3M8 5h8v3H8zm8 12v2H8v-4h8zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4z"></path><circle cx="18" cy="11.5" r="1"></circle></svg></div>
-          <div>CMYK inkjet printing</div>
+          <div>CMYK Inkjet Printing</div>
         </div>
         <div class="sw-subdescription">
           Explore multicolour production printing and compatible application configurations.
@@ -281,7 +281,7 @@
       <div class="sw-eachcard">
         <div class="sw-subtitle">
           <div><svg aria-hidden="true" focusable="false" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><g fill-rule="evenodd"><path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H4V5h16z"></path><path d="M19.41 10.42 17.99 9l-3.17 3.17-1.41-1.42L12 12.16 14.82 15zM5 7h5v2H5zM5 11h5v2H5zM5 15h5v2H5z"></path></g></svg></div>
-          <div>Inspection and finishing</div>
+          <div>Inspection and Finishing</div>
         </div>
         <div class="sw-subdescription">
           Explore vision inspection, slitting and related production-line options.
@@ -291,3 +291,36 @@
     </div>
   </div>
 </div>
+
+{{-- Typography: matches the system in index.blade.php --}}
+<style>
+  body:not(#_):not(#__):not(#___) #software-development .sw-subtitle > div:last-child {
+    font-size:var(--ts-card,20px) !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    color:var(--ts-heading,#14130f) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #software-development .sw-subdescription {
+    font-size:var(--ts-text,15px) !important;
+    font-weight:500 !important;
+    line-height:1.8 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #software-development .sw-link {
+    font-size:12px !important;
+    font-weight:800 !important;
+    letter-spacing:.06em !important;
+    text-transform:uppercase !important;
+    color:var(--ts-accent,#7a0d7d) !important;
+  }
+</style>

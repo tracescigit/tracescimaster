@@ -1,7 +1,7 @@
 {{-- resources/views/welcome-section.blade.php --}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 @verbatim
 <style>
@@ -115,13 +115,6 @@
     background: var(--tsci-accent-soft);
   }
 
-  .tsci-stat p {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: #1f2f33;
-  }
-
   .tsci-stat span {
     display: block;
     margin-top: 14px;
@@ -161,7 +154,14 @@
   <div class="tsci-wrap">
 
     <div class="tsci-eyebrow">Hello, We Are Tracesci</div>
-    <h2 class="tsci-heading">One-stop solution for printing, inspection and traceability</h2>
+
+    <div class="main-title wow zoomIn">
+      <div class="main-shadow-heading">
+        <h2>Complete <span>Solutions</span></h2>
+      </div>
+      <h2 class="tsci-heading">One-Stop Solution for Printing, Inspection and <span>Traceability</span></h2>
+    </div>
+
     <p class="tsci-lead">
       From variable data printing, inspection solutions and marking &amp; coding to security software and
       end-to-end traceability, Tracesci brings every part of product identification under one roof.
@@ -177,15 +177,16 @@
             <path d="M448 192V77.25c0-8.49-3.37-16.62-9.37-22.63L393.37 9.37c-6-6-14.14-9.37-22.63-9.37H96C78.33 0 64 14.33 64 32v160c-35.35 0-64 28.65-64 64v112c0 8.84 7.16 16 16 16h48v96c0 17.67 14.33 32 32 32h320c17.67 0 32-14.33 32-32v-96h48c8.84 0 16-7.16 16-16V256c0-35.35-28.65-64-64-64zm-64 256H128v-96h256v96zm0-224H128V64h192v48c0 8.84 7.16 16 16 16h48v96zm48 72c-13.25 0-24-10.75-24-24 0-13.26 10.75-24 24-24s24 10.74 24 24c0 13.25-10.75 24-24 24z" />
           </svg>
         </div>
-        <h3 class="tsci-card-title">Industrial printers built for your production line</h3>
-        <p class="tsci-card-text">
-          High-speed variable data and multicolour inkjet systems print unique serial numbers, QR codes,
-          barcodes and product information directly onto labels, cartons and packaging. They run at full line
-          speed with consistent, scannable quality, and connect to your line controls so every code printed is
-          the code that was assigned.
-        </p>
+        <h3 class="tsci-card-title">Industrial Printers Built for Your Production Line</h3>
+        <ul class="tsci-list tsci-points">
+          <li>Prints unique serial numbers, QR codes, barcodes and product information</li>
+          <li>High-speed variable data and multicolour inkjet systems</li>
+          <li>Prints directly onto labels, cartons and packaging</li>
+          <li>Runs at full line speed with consistent, scannable quality</li>
+          <li>Connects to line controls, so every printed code is the assigned one</li>
+        </ul>
         <div class="tsci-stat">
-          <p>Variable data and multicolour inkjet printing, integrated with your packaging line</p>
+          <p>Integrated Variable Data & Multicolour Inkjet Printing</p>
         </div>
       </div>
 
@@ -197,13 +198,15 @@
             <path fill-rule="evenodd" d="M48 48h160v160H48zM72 72v112h112V72zM96 96h64v64H96zM304 48h160v160H304zM328 72v112h112V72zM352 96h64v64h-64zM48 304h160v160H48zM72 328v112h112V328zM96 352h64v64H96zM304 304h64v64h-64zM400 304h64v64h-64zM352 352h64v64h-64zM304 400h64v64h-64zM400 400h64v64h-64zM16 240h480v32H16z" />
           </svg>
         </div>
-        <h3 class="tsci-card-title">Precision inspection for every QR code</h3>
-        <p class="tsci-card-text">
-          Every code is checked as it is printed. Automated vision inspection, code verification and digital
-          slitting catch defects and code errors early, so only accurate, scannable output reaches your
-          customers. Consistent quality on every batch protects your brand, builds lasting customer trust and
-          keeps your manufacturing operations running with confidence.
-        </p>
+        <h3 class="tsci-card-title">Precision Inspection for Every QR Code</h3>
+        <ul class="tsci-list tsci-points">
+          <li>Checks every code as it is printed</li>
+          <li>Automated vision inspection, code verification and digital slitting</li>
+          <li>Catches defects and code errors early</li>
+          <li>Only accurate, scannable output reaches your customers</li>
+          <li>Protects your brand and builds lasting customer trust</li>
+          <li>Keeps manufacturing operations running with confidence</li>
+        </ul>
         <div class="tsci-stat">
           <p>Accurate codes, consistent quality, on every batch</p>
         </div>
@@ -216,15 +219,18 @@
             <path d="M0 96C0 60.7 28.7 32 64 32H512c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 160c-8.8 0-16 7.2-16 16s7.2 16 16 16H448c8.8 0 16-7.2 16-16s-7.2-16-16-16H128zm-16 80c0 8.8 7.2 16 16 16H320c8.8 0 16-7.2 16-16s-7.2-16-16-16H128c-8.8 0-16 7.2-16 16zm16 64c-8.8 0-16 7.2-16 16s7.2 16 16 16H400c8.8 0 16-7.2 16-16s-7.2-16-16-16H128z" />
           </svg>
         </div>
-        <h3 class="tsci-card-title">Traceability solution that gives every unit an identity</h3>
-        <p class="tsci-card-text">
-          Generate unique codes, manage the unit, case and pallet hierarchy, and verify authenticity every time
-          a code is scanned. Suspicious scans are flagged for investigation, while production, packaging,
-          warehouse and distribution events flow into one searchable record of where each product has been.
-        </p>
-        <div class="tsci-stat">
-          <p>Serialization, aggregation, authentication and scan analytics on a single platform</p>
-        </div>
+        <h3 class="tsci-card-title">Traceability Solution That Gives Every Unit an Identity</h3>
+        <ul class="tsci-list tsci-points">
+          <li>Generates unique codes</li>
+          <li>Manages the unit, case and pallet hierarchy</li>
+          <li>Verifies authenticity every time a code is scanned</li>
+          <li>Flags suspicious scans for investigation</li>
+          <li>Records production, packaging, warehouse and distribution events</li>
+          <li>Keeps one searchable record of where each product has been</li>
+        </ul>
+          <div class="tsci-stat">
+            <p>Unified Platform for Serialization, Aggregation, Authentication & Analytics</p>
+          </div>
       </div>
 
 
@@ -232,3 +238,161 @@
     </div>
   </div>
 </div>
+
+{{-- Typography: matches the system in index.blade.php --}}
+<style>
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-eyebrow {
+    font-size:13px !important;
+    font-weight:700 !important;
+    letter-spacing:.16em !important;
+    text-transform:uppercase !important;
+    font-style:normal !important;
+    color:var(--ts-accent,#7a0d7d) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-heading {
+    font-size:var(--ts-h2,40px) !important;
+    font-weight:800 !important;
+    line-height:1.25 !important;
+    color:var(--ts-heading,#14130f) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-lead {
+    font-size:var(--ts-sub,17px) !important;
+    font-weight:500 !important;
+    line-height:1.7 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-card-title {
+    font-size:var(--ts-card,20px) !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    color:var(--ts-heading,#14130f) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-list li,
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-stat p {
+    font-size:var(--ts-text,15px) !important;
+    font-weight:500 !important;
+    line-height:1.8 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-stat span {
+    font-size:13px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+</style>
+
+{{-- Centre alignment and bullet lists --}}
+<style>
+  .tsci-problem .tsci-eyebrow,
+  .tsci-problem .main-title,
+  .tsci-problem .tsci-lead,
+  .tsci-problem .tsci-card-title {
+    text-align: center;
+  }
+
+  .tsci-problem .tsci-heading,
+  .tsci-problem .tsci-lead {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tsci-problem .tsci-lead {
+    margin-top: 16px;
+  }
+
+  .tsci-problem .tsci-icon {
+    margin: 0 auto;
+  }
+
+  .tsci-problem .tsci-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .tsci-problem .tsci-points {
+    margin: 14px 0 24px;
+  }
+
+  .tsci-problem .tsci-list li {
+    position: relative;
+    margin: 0 0 6px;
+    padding-left: 18px;
+  }
+
+  .tsci-problem .tsci-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .7em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7a0d7d;
+  }
+</style>
+
+{{-- No gap between the eyebrow and the title; shadow text sits behind the title --}}
+<style>
+  .tsci-problem .tsci-eyebrow {
+    margin: 0 0 4px;
+  }
+
+  .tsci-problem .main-title {
+    position: relative;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .tsci-problem .main-shadow-heading {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .tsci-problem .main-shadow-heading h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+  }
+
+  .tsci-problem .tsci-heading {
+    position: relative;
+    z-index: 1;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+</style>

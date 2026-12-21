@@ -11,35 +11,35 @@ $industryTabs = [
   [
     'id'          => 'ind-pharma',
     'label'       => 'Pharma',
-    'title'       => 'PHARMA SERIALIZATION & TRACEABILITY',
+    'title'       => 'Pharma Serialization & Traceability',
     'image'       => 'dist/images/med2.webp',
     'description' => 'Give every pack, shipper and pallet a unique identity at line speed. Print and inspect serialized codes, build packaging hierarchies through aggregation, and record each event from production to dispatch. Patients and distributors can verify authenticity by scan, while brand owners get scan intelligence and suspicious-activity alerts to support regulatory reporting and fight counterfeit medicines.',
   ],
   [
     'id'          => 'ind-food',
     'label'       => 'Food & Beverages',
-    'title'       => 'FOOD & BEVERAGE TRACEABILITY',
+    'title'       => 'Food & Beverage Traceability',
     'image'       => 'dist/images/food22.webp',
     'description' => 'Print batch, date and unique codes on labels and packs with high-speed variable data printers, then link every lot to its production and distribution events. Trace products back to the batch in seconds, support recalls, and let consumers scan to check authenticity and connect with your brand.',
   ],
   [
     'id'          => 'ind-tobacco',
     'label'       => 'Tobacco & Tax Stamps',
-    'title'       => 'TOBACCO & TAX STAMP MANAGEMENT',
+    'title'       => 'Tobacco & Tax Stamp Management',
     'image'       => 'dist/images/cig2.webp',
     'description' => 'Support government tax stamp programmes with regulated code issuance, production monitoring and compliance reporting. Every stamp carries a unique, verifiable identity, helping authorities and enforcement teams check products in the field and reduce illicit trade.',
   ],
   [
     'id'          => 'ind-auto',
     'label'       => 'Automobile',
-    'title'       => 'AUTOMOTIVE SPARE PARTS AUTHENTICATION',
+    'title'       => 'Automotive Spare Parts Authentication',
     'image'       => 'dist/images/auto2.webp',
     'description' => 'Stop counterfeit spare parts reaching workshops and customers. Serialize each part and its packaging, let mechanics and buyers verify genuine parts by scan, and run loyalty and engagement programmes that reward genuine purchases across your dealer network.',
   ],
   [
     'id'          => 'ind-apparel',
     'label'       => 'Apparel',
-    'title'       => 'APPAREL BRAND PROTECTION',
+    'title'       => 'Apparel Brand Protection',
     'image'       => 'dist/images/apparel2.webp',
     'description' => 'Add unique, scannable identities to tags and labels so customers can confirm a product is genuine. Track goods from factory to store, detect grey-market diversion, and turn every scan into consumer insight and a direct connection with your brand.',
   ],
@@ -378,3 +378,63 @@ $industryTabs = [
     window.addEventListener('hashchange', openFromHash);
   })();
 </script>
+
+{{-- Typography: matches the system in index.blade.php --}}
+<style>
+  body:not(#_):not(#__):not(#___) #it26-industries .it26-tab {
+    font-size:12px !important;
+    font-weight:800 !important;
+    letter-spacing:.06em !important;
+    text-transform:uppercase !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #it26-industries .it26-hint-label {
+    font-size:14px !important;
+    font-weight:700 !important;
+    color:var(--ts-heading,#14130f) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #it26-industries .it26-hint-action {
+    font-size:13px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+    color:var(--ts-accent,#7a0d7d) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #it26-industries .it26-label {
+    font-size:var(--ts-card,20px) !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    color:#fff !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #it26-industries .it26-description {
+    font-size:var(--ts-text,15px) !important;
+    font-weight:500 !important;
+    line-height:1.8 !important;
+    color:#fff !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  @media (max-width: 767px) {
+  body:not(#_):not(#__):not(#___) #it26-industries .it26-hint-label {
+    font-size:11px !important;
+  }
+
+  }
+</style>

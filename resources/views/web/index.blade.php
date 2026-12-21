@@ -266,6 +266,137 @@
     }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{{-- =====================================================================
+     TYPOGRAPHY SYSTEM: Raleway everywhere, one style per text role
+     Change the values in :root to restyle the page.
+     Header, navbar and footer are left alone (except the font family).
+     ===================================================================== --}}
+<style>
+  :root {
+    --ts-font: 'Raleway', sans-serif;
+    --ts-heading: #14130f;
+    --ts-accent: #7a0d7d;
+    --ts-body: #5c5a52;
+    --ts-h1: 44px;
+    --ts-h2: 40px;
+    --ts-sub: 17px;
+    --ts-card: 20px;
+    --ts-text: 15px;
+  }
+
+  /* 1. Font family everywhere (icons skipped) */
+  body,
+  body :is(h1, h2, h3, h4, h5, h6, p, li, a, div, label, small, strong, em, b,
+    blockquote, button, input, select, textarea, td, th,
+    span):not([class*="icon"], .fa, [class*="fa-"]) {
+    font-family: var(--ts-font) !important;
+  }
+
+  /* 2. Same letter spacing and normal casing for all content */
+  body:not(#_):not(#__) :is(h1, h2, h3, h4, h5, h6, p, li, a, span, label, small, strong, em, b, blockquote):not(:where(header, nav, footer, [class*="footer"], [class*="navbar"]) *) {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-style: normal !important;
+  }
+
+  /* 3. Paragraphs and list text */
+  body:not(#_):not(#__) :is(p, li, blockquote):not(:where(header, nav, footer, [class*="footer"], [class*="navbar"]) *) {
+    font-size: var(--ts-text) !important;
+    line-height: 1.8 !important;
+    font-weight: 500 !important;
+    color: var(--ts-body) !important;
+  }
+
+  body:not(#_):not(#__) small:not(:where(header, nav, footer, [class*="footer"], [class*="navbar"]) *) {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    font-weight: 500 !important;
+    color: var(--ts-body) !important;
+  }
+
+  /* 4. Card / sub headings */
+  body:not(#_):not(#__) :is(h3, h4, h5, h6, .solution-single-content h2, .solution-slider-text > p, .evp-title, .h26-txt strong):not(:where(header, nav, footer, [class*="footer"], [class*="navbar"]) *) {
+    font-size: var(--ts-card) !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    color: var(--ts-heading) !important;
+  }
+
+  /* 5. Hero title and section titles */
+  body:not(#_):not(#__) :is(h1, h2):not(:where(header, nav, footer, [class*="footer"], [class*="navbar"], .solution-single-content, .main-shadow-heading) *) {
+    font-size: var(--ts-h2) !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+    color: var(--ts-heading) !important;
+  }
+
+  body:not(#_):not(#__) h1:not(:where(header, nav, footer) *) {
+    font-size: var(--ts-h1) !important;
+  }
+
+  body:not(#_):not(#__) :is(h1, h2) span:not([class*="icon"], .fa, :where(.main-shadow-heading) *) {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: var(--ts-accent) !important;
+  }
+
+  /* 6. Section subtitles */
+  body:not(#_):not(#__) :is(.main-title > h3, .main-title > p, .riven-heading > p, .section-title p) {
+    font-size: var(--ts-sub) !important;
+    line-height: 1.7 !important;
+    font-weight: 500 !important;
+    color: var(--ts-body) !important;
+  }
+
+  /* 7. Eyebrow labels */
+  body:not(#_):not(#__) :is(.ts-eyebrow, .h26-eyebrow) {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .16em !important;
+    text-transform: uppercase !important;
+    color: var(--ts-accent) !important;
+  }
+
+  /* 8. Buttons and "learn more" links */
+  body:not(#_):not(#__) :is(.bn26-btn, .bn26-contact-btn, .h26-main, .evp-foot a, .solution-slider-text > a, .rev-slider-btn a) {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+  }
+
+  body:not(#_):not(#__) .solution-slider-text>a {
+    color: var(--ts-accent) !important;
+  }
+
+  /* 9. Responsive sizes */
+  @media (max-width: 991px) {
+    :root {
+      --ts-h1: 36px;
+      --ts-h2: 34px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --ts-h1: 30px;
+      --ts-h2: 28px;
+      --ts-sub: 16px;
+      --ts-card: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    :root {
+      --ts-h1: 26px;
+      --ts-h2: 24px;
+      --ts-text: 14px;
+    }
+  }
+</style>
 @endsection
 @section('content')
 @php
@@ -1084,7 +1215,7 @@ padding: 0 24px;
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInUp">
-            <h2>CMYK inkjet printing</h2>
+            <h2>CMYK Inkjet Printing</h2>
             <p>Deliver high-quality multicolour printing for labels and packaging, supporting vibrant colour reproduction, consistent output and flexible configurations across different substrates and production requirements.
             </p>
             <a href="#"></a>
@@ -1102,7 +1233,7 @@ padding: 0 24px;
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content solution-single-content-no-border wow fadeInLeft">
-            <h2>Product authentication</h2>
+            <h2>Product Authentication</h2>
             <p>Enable reliable product verification through unique digital identities and product status information. Investigate suspicious scans, identify potential counterfeit activity and strengthen consumer trust through transparent authentication journeys.
             </p>
             <a href="#"></a>
@@ -1111,7 +1242,7 @@ padding: 0 24px;
         </div>
         <div class="col-sm-6 col-md-4">
           <div class="solution-single-content wow fadeInUp">
-            <h2>Supply-chain visibility</h2>
+            <h2>Supply-Chain Visibility</h2>
             <p>Connect production and distribution activities through integrated traceability. Manage product serialization, aggregation and movement while maintaining accurate records, improving supply chain visibility and simplifying operational reporting.
             </p>
             <a href="#"></a>
@@ -1145,7 +1276,7 @@ padding: 0 24px;
           <div class="main-shadow-heading">
             <h2>From Production Line to Verification</h2>
           </div>
-          <h2><span>From </span>Production Line to <span style="color:#7a0d7d;">Verification</span></h2>
+          <h2>From Production Line to <span style="color:#7a0d7d;">Verification</span></h2>
           <h3> A product code is most useful when it is printed, inspected, activated and linked to the business events that matter.</h3>
         </div>
       </div>
@@ -1314,8 +1445,11 @@ padding: 0 24px;
     <div class="row">
       <div class="col-md-12 text-center">
         <div class="main-title wow zoomIn">
+          <div class="main-shadow-heading">
+            <h2>Our <span>Blogs</span></h2>
+          </div>
           <h2>Our <span style="color: #7a0d7d;">Blogs</span></h2>
-          <h3>Some blogs about analytics, marketing ,Industry & more.</h3>
+          <h3>Some blogs about analytics, marketing, industry &amp; more.</h3>
         </div>
       </div>
     </div>
@@ -1609,7 +1743,7 @@ padding: 0 24px;
 
     <div class="h26-left">
       <span class="h26-eyebrow">Curious? Let's talk</span>
-      <h2>Want to know more about <span class="h26-word" id="h26Word">Hyperloop</span>?</h2>
+      <h2 style="font-size: 28px;font-weight:bold;">Want to know more about <span class="h26-word" id="h26Word">Hyperloop</span>?</h2>
       <p>Contact us and learn everything in detail from our experts. From printing systems to serialization, authentication and traceability, we will walk you through it.</p>
       <!-- <a class="h26-main" href="{{ url('/contact') }}">Contact Us <span class="arr">&rarr;</span></a> -->
     </div>

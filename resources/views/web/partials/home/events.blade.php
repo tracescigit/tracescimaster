@@ -233,7 +233,7 @@
             <h2>Events <span>Calendar</span></h2>
           </div> -->
           <h2>Events<span style="color:#7a0d7d"> Calendar</span></h2>
-          <p class="text">Save the dates. We would love to see you..</p>
+          <p class="text">Save the dates. We would love to see you.</p>
         </div>
       </div>
     </div>
@@ -508,3 +508,64 @@
 
 @endif
 <div class="spacer-100"></div>
+
+{{-- Typography: matches the system in index.blade.php --}}
+<style>
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-title {
+    font-size:var(--ts-card,20px) !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    color:var(--ts-heading,#14130f) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-desc {
+    font-size:var(--ts-text,15px) !important;
+    font-weight:500 !important;
+    line-height:1.8 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-info,
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-info span {
+    font-size:13px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-items button strong {
+    font-size:14px !important;
+    font-weight:700 !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-items button small {
+    font-size:11px !important;
+    font-weight:700 !important;
+    color:var(--ts-accent,#7a0d7d) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-items button em {
+    font-size:12px !important;
+    font-weight:500 !important;
+    font-style:normal !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #event_calendar .evp-foot a {
+    font-size:12px !important;
+    font-weight:800 !important;
+    letter-spacing:.06em !important;
+    text-transform:uppercase !important;
+  }
+</style>

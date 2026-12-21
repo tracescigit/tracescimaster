@@ -8,7 +8,7 @@
         [
             'logo'   => '<svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M448 192V77.25c0-8.49-3.37-16.62-9.37-22.63L393.37 9.37c-6-6-14.14-9.37-22.63-9.37H96C78.33 0 64 14.33 64 32v160c-35.35 0-64 28.65-64 64v112c0 8.84 7.16 16 16 16h48v96c0 17.67 14.33 32 32 32h320c17.67 0 32-14.33 32-32v-96h48c8.84 0 16-7.16 16-16V256c0-35.35-28.65-64-64-64zm-64 256H128v-96h256v96zm0-224H128V64h192v48c0 8.84 7.16 16 16 16h48v96zm48 72c-13.25 0-24-10.75-24-24 0-13.26 10.75-24 24-24s24 10.74 24 24c0 13.25-10.75 24-24 24z"></path></svg>',
             'title'  => 'Variable Data Printing',
-            'text'   => 'Print unique serial numbers, QR codes, barcodes and variable product information directly onto labels and packaging through integrated production workflows..',
+            'text'   => 'Print unique serial numbers, QR codes, barcodes and variable product information directly onto labels and packaging through integrated production workflows.',
             'points' => ['High-Speed Variable Data Printing', 'QR Code and Barcode Printing', 'Unique Serial Number Printing', 'Packaging Line Integration'],
         ],
         [
@@ -350,3 +350,40 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 @endverbatim
+
+{{-- Typography: matches the system in index.blade.php --}}
+<style>
+  body:not(#_):not(#__):not(#___) #custom-software-integration .integ-cardTitle,
+  body:not(#_):not(#__):not(#___) #custom-software-integration .integ-cardTitle span:not(.integ-cardLogo) {
+    font-size:var(--ts-card,20px) !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    color:var(--ts-heading,#14130f) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #custom-software-integration .integ-cardText {
+    font-size:var(--ts-text,15px) !important;
+    font-weight:500 !important;
+    line-height:1.8 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #custom-software-integration .integ-pointer {
+    font-size:13px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+    color:var(--ts-heading,#14130f) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+</style>

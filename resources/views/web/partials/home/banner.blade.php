@@ -771,3 +771,94 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     place();
   })();
 </script>
+
+{{-- Typography: matches the system in index.blade.php --}}
+<style>
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-eyebrow {
+    font-size:13px !important;
+    font-weight:700 !important;
+    letter-spacing:.16em !important;
+    text-transform:uppercase !important;
+    font-style:normal !important;
+    color:#fff !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-title {
+    font-size:var(--ts-h1,44px) !important;
+    font-weight:800 !important;
+    line-height:1.25 !important;
+    color:#fff !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-title span {
+    color:#e08ee3 !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-text {
+    font-size:var(--ts-sub,17px) !important;
+    font-weight:500 !important;
+    line-height:1.7 !important;
+    color:rgba(255,255,255,.85) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-step strong {
+    font-size:16px !important;
+    font-weight:700 !important;
+    color:var(--ts-heading,#14130f) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-step small {
+    font-size:13px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+    color:var(--ts-body,#5c5a52) !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-contact p {
+    font-size:13px !important;
+    font-weight:500 !important;
+    line-height:1.5 !important;
+    color:#fff !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-contact-tag {
+    font-size:13px !important;
+    font-weight:700 !important;
+    letter-spacing:.16em !important;
+    text-transform:uppercase !important;
+    font-style:normal !important;
+    color:#fff !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-promo-present small {
+    font-size:9px !important;
+    font-weight:700 !important;
+    color:#fff !important;
+    text-transform:uppercase !important;
+    letter-spacing:.06em !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-btn,
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-contact-btn {
+    font-size:12px !important;
+    font-weight:800 !important;
+    letter-spacing:.06em !important;
+    text-transform:uppercase !important;
+  }
+</style>
