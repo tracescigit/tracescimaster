@@ -997,6 +997,131 @@
     }
 </style>
 
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    /* ===== PAGE FONT SYSTEM ===== */
+    :root {
+        --ts-head: #14130f;
+        --ts-body: #5c5a52;
+        --ts-accent: #7a0d7d;
+        --ts-light: #e08ee3;
+        --ts-h1: 44px;
+        --ts-h2: 40px;
+        --ts-sub: 17px;
+        --ts-card: 20px;
+        --ts-text: 15px;
+    }
+
+    body:not(#_) :is(#ind26-hero, #overview, .industry-section, #other-industries, .product_demo, #imgModal) *:not(i) {
+        font-family: 'Raleway', sans-serif !important;
+        font-style: normal !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+
+    body:not(#_) :is(#ind26-hero, #overview, .industry-section, #other-industries, .product_demo) :is(h1, h2):not(:where(.main-shadow-heading *)) {
+        font-size: var(--ts-h2) !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        color: var(--ts-head) !important;
+    }
+
+    body:not(#_) #ind26-hero h1.ind26-title {
+        font-size: var(--ts-h1) !important;
+    }
+
+    body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) h2:not(:where(.main-shadow-heading *)) span {
+        color: var(--ts-accent) !important;
+    }
+
+    body:not(#_) :is(#overview, .industry-section, #other-industries) :is(h3, .welcome-single-content h2) {
+        font-size: var(--ts-card) !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        color: var(--ts-head) !important;
+    }
+
+    body:not(#_) .industry-section .print-mode strong {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: var(--ts-head) !important;
+    }
+
+    body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) :is(p, li) {
+        font-size: var(--ts-text) !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: var(--ts-body) !important;
+    }
+
+    body:not(#_) .industry-section .print-mode small {
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        color: var(--ts-body) !important;
+    }
+
+    body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) :is(.main-title > h3, .main-title > p, .id-text, .text-desc p),
+    body:not(#_) .product_demo .container p,
+    body:not(#_) #ind26-hero .ind26-text {
+        font-size: var(--ts-sub) !important;
+        font-weight: 500 !important;
+        line-height: 1.7 !important;
+        color: var(--ts-body) !important;
+    }
+
+    body:not(#_) :is(#ind26-hero, #overview, .industry-section) :is(.ind26-eyebrow, .id-eyebrow, .app-label, .sol-dd-group, .welcome-single-content h3) {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        letter-spacing: .16em !important;
+        text-transform: uppercase !important;
+        color: var(--ts-accent) !important;
+    }
+
+    body:not(#_) :is(#ind26-hero, #overview, .industry-section, #other-industries) :is(.app-chips span, .ind26-pills a, .industries-text, .sol-dd-link) {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+
+    body:not(#_) #other-industries p.industries-text {
+        color: #fff !important;
+    }
+
+    body:not(#_) :is(#ind26-hero, #overview, .industry-section, .product_demo) :is(.industry-cta, .enterprise-btn, .ind26-btn, .industry-more) {
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: .06em !important;
+        text-transform: uppercase !important;
+    }
+
+    body:not(#_) #ind26-hero h1.ind26-title,
+    body:not(#_) #overview #application :is(h2, h3) {
+        color: #fff !important;
+    }
+
+    body:not(#_) #ind26-hero h1.ind26-title span,
+    body:not(#_) #overview #application h2 span,
+    body:not(#_) #overview #application .id-eyebrow {
+        color: var(--ts-light) !important;
+    }
+
+    body:not(#_) #ind26-hero p:is(.ind26-eyebrow, .ind26-text),
+    body:not(#_) #overview #application p {
+        color: rgba(255, 255, 255, .85) !important;
+    }
+
+    @media (max-width: 991px) {
+        :root { --ts-h1: 36px; --ts-h2: 34px; }
+    }
+
+    @media (max-width: 767px) {
+        :root { --ts-h1: 30px; --ts-h2: 28px; --ts-sub: 16px; --ts-card: 18px; }
+    }
+
+    @media (max-width: 480px) {
+        :root { --ts-h1: 26px; --ts-h2: 24px; --ts-text: 14px; }
+    }
+</style>
+
 {{-- HERO (styled like the home banner: frosted text panel, Lora / Raleway, light-purple highlights) --}}
 <section class="ind26-hero" id="ind26-hero">
     <div class="ind26-bg" style="background-image:url('{{ asset('dist/images/industry_banner.webp') }}');"></div>

@@ -315,10 +315,10 @@
                   </div>
                 </div>
 
-                <div class="evp-foot">
-                  <a href="{{ url('/contact') }}">Book a meeting</a>
-                  <span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($events->count(), 2, '0', STR_PAD_LEFT) }}</span>
-                </div>
+                <!-- <div class="evp-foot">
+                   <a href="{{ url('/contact') }}">Book a meeting</a> -->
+                  <!-- <span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ str_pad($events->count(), 2, '0', STR_PAD_LEFT) }}</span> 
+                </div> -->
               </div>
             </article>
           @endforeach

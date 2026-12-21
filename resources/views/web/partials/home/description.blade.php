@@ -157,7 +157,7 @@
 
     <div class="main-title wow zoomIn">
       <div class="main-shadow-heading">
-        <h2>Complete <span>Solutions</span></h2>
+        <h2>One-Stop Solution for Printing, Inspection and <span>Traceability</span></h2>
       </div>
       <h2 class="tsci-heading">One-Stop Solution for Printing, Inspection and <span>Traceability</span></h2>
     </div>
@@ -251,7 +251,7 @@
   }
 
   body:not(#_):not(#__):not(#___) .tsci-problem .tsci-heading {
-    font-size:var(--ts-h2,40px) !important;
+    font-size:28px !important;
     font-weight:800 !important;
     line-height:1.25 !important;
     color:var(--ts-heading,#14130f) !important;
@@ -318,7 +318,7 @@
 
   .tsci-problem .tsci-heading,
   .tsci-problem .tsci-lead {
-    max-width: 760px;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
