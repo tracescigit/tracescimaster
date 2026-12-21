@@ -6,7 +6,7 @@
      ===================================================================== --}}
 @php
 // BANNER VIDEO: file lives in public/web/videos/. Change only this line to swap the video.
-$bannerVideo  = 'web/images/banner_new2.mp4';
+$bannerVideo  = 'web/videos/banner_video_3.mp4';
 @endphp
 
 <style>
@@ -34,16 +34,13 @@ $bannerVideo  = 'web/images/banner_new2.mp4';
     z-index: 0;
   }
 
-  /* DARK VEIL over the video: lighter at the top, darkest in the centre, lighter at the bottom.
-     Edit the three values: top (.15), centre (.6), bottom (.15). Higher = darker. */
+  /* DARK FILM over the video: flat 30% black.
+     Change .3 to make it darker (e.g. .4) or lighter (e.g. .2). */
   #bn26-banner .bn26-veil {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(to bottom,
-        rgba(0, 0, 0, .05) 0%,
-        rgba(0, 0, 0, .05) 50%,
-        rgba(0, 0, 0, .05) 100%);
+    background: rgba(0, 0, 0, .3);
     pointer-events: none;
   }
 

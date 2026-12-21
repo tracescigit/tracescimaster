@@ -53,6 +53,75 @@
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
+    /* Image matches the text column height exactly: from the heading to the
+       "Discuss Your Application" button (Corrugation section). */
+    .industry-img.industry-img--short {
+        width: 100%;
+        object-fit: cover;
+        /* crops instead of squashing */
+        object-position: center;
+        border-radius: 8px;
+        display: block;
+        margin-top: 0 !important;
+    }
+
+    @media (min-width: 992px) {
+
+        /* Both columns become the same height (works with Bootstrap 3 or 4) */
+        .industry-row {
+            display: flex;
+            align-items: stretch !important;
+            position: relative;
+        }
+
+        /* Remove theme spacing above the heading */
+        .industry-row .main-title {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
+        .industry-row .main-title h2 {
+            margin-top: 0 !important;
+        }
+
+        .industry-row>[class*="col-"] {
+            float: none;
+        }
+
+        /* Remove extra space above the heading and below the button */
+        .industry-row .main-title {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .industry-row .main-title h2 {
+            margin-top: 0;
+        }
+
+        /* Image fills its column, so its height follows the text column */
+        .industry-row .industry-media {
+            position: relative;
+        }
+
+        .industry-row .industry-media .industry-img--short {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            width: calc(100% - 30px);
+            height: 100% !important;
+        }
+    }
+
+    /* On mobile the columns stack, so let the image size naturally */
+    @media (max-width: 991px) {
+        .industry-img.industry-img--short {
+            height: auto !important;
+            margin-top: 25px !important;
+        }
+    }
+
     .product_demo .enterprise-btn::before {
         content: "";
         position: absolute;
@@ -613,12 +682,12 @@
         line-height: 44px;
         text-align: center;
         cursor: pointer;
-        
+
     }
 
     .img-modal-close:hover {
         background: #f9f9f9;
-        
+
     }
 
     body.img-modal-open {
@@ -987,7 +1056,7 @@
 {{-- CORRUGATION & PACKAGING --}}
 <div id="corrugation" class="software-screen-section industry-section" style="background:#f5f5f5;">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="row align-items-center industry-row">
             <div class="col-md-6 wow fadeInLeft" style="padding-right:40px;">
                 <div class="main-title text-left">
                     <h2>Corrugation <span style="color:#7a0d7d;">&amp; Packaging</span></h2>
@@ -1022,9 +1091,11 @@
                     </a>
                 </div>
             </div>
-            <div class="col-md-6 wow fadeInRight">
+            <div class="col-md-6 wow fadeInRight industry-media">
                 {{-- Add this image to public/dist/images/ --}}
-                <img src="{{ asset('/dist/images/index_wallpaper6.png') }}" alt="QR code printed on a corrugated carton" class="industry-img zoomable" style="margin-top:70px;">
+                <img src="{{ asset('/dist/images/carton.webp') }}"
+                    alt="QR code printed on a corrugated carton"
+                    class="industry-img industry-img--short zoomable">
             </div>
         </div>
     </div>
@@ -1226,6 +1297,48 @@
 
 
 @section('script')
+<script>
+    // Corrugation section: image top = heading top, image bottom = button bottom
+    (function() {
+        function offTop(el, ancestor) {
+            var t = 0;
+            while (el && el !== ancestor) {
+                t += el.offsetTop;
+                el = el.offsetParent;
+            }
+            return t;
+        }
+
+        function alignIndustryMedia() {
+            document.querySelectorAll('.industry-row').forEach(function(row) {
+                var img = row.querySelector('.industry-media .industry-img--short');
+                var heading = row.querySelector('.main-title h2');
+                var cta = row.querySelector('.industry-cta');
+                if (!img || !heading || !cta) return;
+
+                if (window.innerWidth < 992) {
+                    img.style.removeProperty('top');
+                    img.style.removeProperty('bottom');
+                    img.style.removeProperty('height');
+                    return;
+                }
+
+                var colTop = offTop(img.parentElement, row);
+                var top = offTop(heading, row) - colTop;
+                var bottom = offTop(cta, row) + cta.offsetHeight - colTop;
+
+                img.style.setProperty('top', top + 'px', 'important');
+                img.style.setProperty('bottom', 'auto', 'important');
+                img.style.setProperty('height', (bottom - top) + 'px', 'important');
+            });
+        }
+
+        window.addEventListener('load', alignIndustryMedia);
+        window.addEventListener('resize', alignIndustryMedia);
+        document.addEventListener('DOMContentLoaded', alignIndustryMedia);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignIndustryMedia);
+    })();
+</script>
 <script>
     // Image lightbox: click an industry image to view it full size
     (function() {
