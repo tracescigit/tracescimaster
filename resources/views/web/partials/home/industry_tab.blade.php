@@ -276,9 +276,6 @@ $industryTabs = [
     <div class="row">
       <div class="col-md-12 text-center">
         <div class="main-title wow zoomIn">
-          <div class="main-shadow-heading">
-            <h2>Industry <span>Solutions</span></h2>
-          </div>
           <h2>Industry <span style="color:#7a0d7d;">Solutions</span></h2>
           <h3>Choose your industry to see how Tracesci fits your products</h3>
         </div>
@@ -381,6 +378,47 @@ $industryTabs = [
 
 {{-- Typography: matches the system in index.blade.php --}}
 <style>
+  /* Section heading: same look as the other sections, no shadow behind it */
+  body:not(#_):not(#__):not(#___) #it26-industries .main-title {
+    margin:0 !important;
+    padding:60px 0 30px !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #it26-industries .main-title > h2 {
+    position:relative !important;
+    top:auto !important;
+    margin:0 0 14px !important;
+    padding:0 !important;
+    font-size:28px !important; /* HEADING SIZE */
+    font-weight:700 !important;
+    line-height:1.25 !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    color:var(--ts-heading,#14130f) !important;
+    text-shadow:none !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
+  /* "Solutions" in the theme purple */
+  body:not(#_):not(#__):not(#___) #it26-industries .main-title > h2 span {
+    font:inherit !important;
+    color:#7a0d7d !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #it26-industries .main-title > h3 {
+    max-width:1152px;
+    margin:0 auto !important;
+    font-size:15px !important;
+    font-weight:500 !important;
+    line-height:1.8 !important;
+    color:#616161 !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    font-style:normal !important;
+    text-shadow:none !important;
+    font-family:var(--ts-font,'Raleway',sans-serif) !important;
+  }
+
   body:not(#_):not(#__):not(#___) #it26-industries .it26-tab {
     font-size:12px !important;
     font-weight:800 !important;
@@ -432,6 +470,10 @@ $industryTabs = [
   }
 
   @media (max-width: 767px) {
+  body:not(#_):not(#__):not(#___) #it26-industries .main-title {
+    padding:40px 0 20px !important;
+  }
+
   body:not(#_):not(#__):not(#___) #it26-industries .it26-hint-label {
     font-size:11px !important;
   }

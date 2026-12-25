@@ -133,6 +133,7 @@
         font-weight: 700;
         font-size: 16px;
         padding: 18px 42px;
+        border-radius: var(--radius);
         display: inline-flex;
         align-items: center;
         gap: 14px;
@@ -591,7 +592,7 @@
         pointer-events: none;
     }
 
-    /* DARK FILM over the image: flat 30% black (raise .3 to darken) */
+    /* BLACK FILM over the image: .1 = 10% (raise to darken) */
     #ind26-hero .ind26-veil {
         position: absolute;
         inset: 0;
@@ -608,7 +609,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 30px 15px;
+        padding: 110px 15px 30px; /* top space keeps the card clear of the menu */
     }
 
     #ind26-hero .ind26-card {
@@ -619,25 +620,24 @@
         text-align: center;
     }
 
-    /* frosted dark panel behind the text only */
+    /* soft white see-through card behind the text and buttons */
     #ind26-hero .ind26-textbox {
         width: fit-content;
         max-width: 100%;
         margin: 0 auto;
         padding: 34px 44px 36px;
-        border-radius: 16px;
-        background: rgba(0, 0, 0, .5);
-        border: 1px solid rgba(255, 255, 255, .15);
-        box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, .62); /* CARD COLOUR: lower .62 = more see-through, higher = whiter */
+        border: 0;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
     }
 
     #ind26-hero .ind26-eyebrow {
-        font-family: "Lora", serif;
-        font-style: italic;
+        font-family: "Raleway", sans-serif;
         font-size: 17px;
-        color: rgba(255, 255, 255, .85);
+        color: #343434;
         margin: 0 0 22px;
     }
 
@@ -648,21 +648,20 @@
         font-weight: 800;
         text-transform: none;
         letter-spacing: 0;
-        color: #fff;
+        color: #14130f;
         margin: 0 0 26px;
         padding: 0;
     }
 
     #ind26-hero .ind26-title span {
-        color: #e08ee3;
+        color: #7a0d7d;
     }
 
     #ind26-hero .ind26-text {
-        font-family: "Lora", serif;
-        font-style: italic;
+        font-family: "Raleway", sans-serif;
         font-size: 16px;
         line-height: 30px;
-        color: rgba(255, 255, 255, .85);
+        color: #343434;
         max-width: 900px;
         margin: 0 auto;
     }
@@ -677,14 +676,15 @@
     }
 
     #ind26-hero .ind26-pills a {
-        background: rgba(255, 255, 255, .1);
-        border: 1px solid rgba(255, 255, 255, .25);
-        border-radius: 20px;
+        background: rgba(255, 255, 255, .7);
+        border: 0;
+        border-radius: var(--radius);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .16);
         padding: 7px 20px;
         font-family: "Raleway", sans-serif;
         font-size: 13px;
         font-weight: 700;
-        color: #fff;
+        color: #7a0d7d;
         white-space: nowrap;
         text-decoration: none;
         -webkit-backdrop-filter: blur(4px);
@@ -693,9 +693,9 @@
     }
 
     #ind26-hero .ind26-pills a:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #7a0d7d;
+        background: #7a0d7d;
+        border-color: #7a0d7d;
+        color: #fff;
     }
 
     #ind26-hero .ind26-btns {
@@ -713,7 +713,8 @@
         font-weight: 800;
         text-transform: uppercase;
         text-decoration: none;
-        border: 2px solid #fff;
+        border: 2px solid #7a0d7d;
+        border-radius: var(--radius);
         transition: all .2s ease;
     }
 
@@ -725,13 +726,13 @@
 
     #ind26-hero .ind26-btn-light {
         background: transparent;
-        color: #fff;
+        color: #7a0d7d;
     }
 
     #ind26-hero .ind26-btn:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #7a0d7d;
+        background: #14130f;
+        border-color: #14130f;
+        color: #fff;
     }
 
     #ind26-hero .ind26-in {
@@ -854,12 +855,13 @@
         --subhead: #343434;
         --body: #5c5a52;
         --accent: #7a0d7d;
-        --light: #e08ee3;
         --h1: 44px;
-        --h2: 28px;
-        --h3: 18px;
+        --h2: 28px;            /* SECTION HEADING SIZE (same on tablets and phones) */
+        --h3: 20px;            /* card titles */
         --text: 15px;
         --small: 13px;
+        --section-space: 110px; /* SECTION SPACING: top and bottom space of every section */
+        --radius: 8px;          /* CORNERS: cards, images and buttons */
     }
     /* icons are left alone */
     body:not(#_) .cl *:not(i) {
@@ -871,12 +873,12 @@
     }
     body:not(#_) .cl :is(h1, h2) {
         font-size: var(--h2) !important;
-        font-weight: 800 !important;
+        font-weight: 700 !important;
         line-height: 1.25 !important;
         color: var(--head) !important;
         margin: 0 0 16px !important;
     }
-    body:not(#_) .cl h1 { font-size: var(--h1) !important; }
+    body:not(#_) .cl h1 { font-size: var(--h1) !important; font-weight: 800 !important; }
     body:not(#_) .cl :is(h1, h2) span {
         font: inherit !important;
         color: var(--accent) !important;
@@ -884,7 +886,7 @@
     body:not(#_) .cl :is(h3, .subhead) {
         font-size: var(--h3) !important;
         font-weight: 700 !important;
-        line-height: 1.4 !important;
+        line-height: 1.35 !important;
         color: var(--subhead) !important;
         margin: 0 0 14px !important;
     }
@@ -908,7 +910,7 @@
     }
     body:not(#_) .cl .pricing-head-content > span {
         font-size: var(--h2) !important;
-        font-weight: 800 !important;
+        font-weight: 700 !important;
         line-height: 1.3 !important;
     }
     body:not(#_) .cl .pricing-head-content > span span {
@@ -927,6 +929,7 @@
         display: inline-block;
         padding: 14px 28px;
         border: 2px solid var(--accent);
+        border-radius: var(--radius);
         background: var(--accent);
         color: #fff !important;
         text-decoration: none;
@@ -936,27 +939,24 @@
         color: var(--accent) !important;
     }
 
-    /* banner: white text on the dark panel */
+    /* banner: dark text and #7a0d7d on the soft white card */
     body:not(#_) .cl #ind26-hero .ind26-eyebrow {
         font-size: var(--small) !important;
         font-weight: 700 !important;
         letter-spacing: .16em !important;
         text-transform: uppercase !important;
-        color: #fff !important;
+        color: var(--subhead) !important;
     }
     body:not(#_) .cl #ind26-hero h1 {
-        color: #fff !important;
         margin-bottom: 26px !important;
     }
-    body:not(#_) .cl #ind26-hero h1 span { color: var(--light) !important; }
     body:not(#_) .cl #ind26-hero .ind26-text {
         font-size: 17px !important;
         line-height: 1.7 !important;
-        color: rgba(255, 255, 255, .85) !important;
+        color: var(--subhead) !important;
     }
 
     /* Verify / Trace / Observe / Unify cards */
-    .cl .welcome-content { padding: 30px 0 50px; }
     .cl .cl-cards { display: flex; flex-wrap: wrap; }
     .cl .cl-cards::before, .cl .cl-cards::after { display: none; }
     .cl .cl-cards > [class*="col-"] { display: flex; margin-bottom: 30px; }
@@ -967,8 +967,8 @@
         margin: 0;
         padding: 32px 22px 24px;
         background: #fff;
-        border: 1px solid #000;
-        border-radius: 8px;
+        border: 0;
+        border-radius: var(--radius);
         transition: transform .35s ease, box-shadow .35s ease;
     }
     /* purple line that grows across the top on hover */
@@ -999,8 +999,110 @@
         .cl { --h1: 36px; }
     }
     @media (max-width: 767px) {
-        .cl { --h1: 28px; --h2: 24px; --h3: 17px; }
+        .cl { --h1: 30px; --h3: 18px; }
+
+        /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
+        .cl #ind26-hero .ind26-inner { align-items: flex-end; padding: 84px 12px 14px; }
+        .cl #ind26-hero .ind26-textbox { padding: 20px 16px; }
+        body:not(#_) .cl #ind26-hero .ind26-eyebrow { margin-bottom: 12px !important; }
+        body:not(#_) .cl #ind26-hero h1 { margin-bottom: 14px !important; }
+        body:not(#_) .cl #ind26-hero .ind26-text { font-size: 16px !important; }
+        .cl #ind26-hero .ind26-btns { gap: 10px; }
     }
+    @media (max-width: 480px) {
+        .cl { --h1: 26px; --text: 14px; }
+    }
+
+    /* SUBHEADINGS: the line or text under each section heading */
+    body:not(#_):not(#__) .cl :is(.main-title > h3, .main-title > p, .text-desc p, .riven-container .wpb_text_column p,
+        .software-screen-section .col-md-12 > p, .product_demo .container p) {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: #616161 !important;
+    }
+
+    /* =====================================================================
+       SECTION SPACING: every section gets --section-space above and below.
+       The theme's own spacing is cleared first, so the gaps are all equal.
+       ===================================================================== */
+    body:not(#_) .cl :is(#application, .software-screen-section, .solution-area, .video-home, #pricing_table, .product_demo) {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: var(--section-space) !important;
+        padding-bottom: var(--section-space) !important;
+    }
+    body:not(#_) .cl #overview {
+        margin: 0 !important;
+        padding-top: var(--section-space) !important;
+        padding-bottom: 0 !important;
+    }
+    body:not(#_) .cl .welcome-content {
+        margin: 0 !important;
+        padding: 0 0 var(--section-space) !important;
+    }
+    body:not(#_) .cl .product_demo { min-height: 0; }
+
+    body:not(#_) .cl :is(.solution-content, .pricing-section, .video-container, .title-block, .riven-heading, .refresh-phone-content) {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    body:not(#_) .cl .main-title {
+        margin: 0 0 30px !important; /* GAP between a heading and the cards below it */
+        padding: 0 !important;
+    }
+    body:not(#_) .cl .align-items-center .main-title { margin-bottom: 0 !important; }
+    body:not(#_):not(#__) .cl :is(.main-title > h3, .main-title > p, .software-screen-section .col-md-12 > p) { margin-bottom: 0 !important; }
+    body:not(#_):not(#__) .cl .riven-container .wpb_text_column:last-child p { margin-bottom: 0 !important; }
+
+    /* last item of a section: no extra space below it */
+    .cl #application > .spacer-100:last-child { display: none; }
+    body:not(#_):not(#__) .cl :is(.rt-caption, #application .desc h3) { margin-bottom: 0 !important; }
+    body:not(#_):not(#__) .cl .rt-caption { margin-top: 14px !important; }
+    .cl .cl-cards { margin-bottom: -30px; }
+    .cl .rt-cards { margin-bottom: -20px; }
+    .cl .pricing-row { margin-bottom: -30px; }
+
+    /* image and text centred against each other */
+    body:not(#_) .cl .software-screen-section .align-items-center img { display: block; height: auto !important; }
+    @media (min-width: 992px) {
+        .cl .software-screen-section .align-items-center { display: flex; align-items: center; }
+        .cl .software-screen-section .align-items-center::before,
+        .cl .software-screen-section .align-items-center::after { display: none; }
+        .cl .software-screen-section .align-items-center > [class*="col-"] { float: none; }
+    }
+    @media (max-width: 991px) {
+        .cl .software-screen-section .align-items-center > [class*="col-"] { margin-bottom: 0; }
+        .cl .software-screen-section .align-items-center > [class*="col-"] + [class*="col-"] { margin-top: 25px; }
+    }
+
+    /* PRODUCT SERIALIZATION + ANTI-COUNTERFEIT INTELLIGENCE IMAGES:
+       always the same size as the Interactive Dashboard image */
+    .cl .same-size { position: relative; }
+    body:not(#_):not(#__) .cl .same-size .same-size-guide {
+        width: 100% !important;
+        height: auto !important;
+        visibility: hidden;
+    }
+    body:not(#_):not(#__) .cl .same-size .same-size-photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+        object-position: center; /* PART SHOWN: center, top or bottom */
+    }
+
+    /* CORNERS */
+    body:not(#_) .cl :is(.software-screen-section img, .rt-img, #application .wp-post-image, .pricing-table-content) {
+        border-radius: var(--radius) !important;
+    }
+    body:not(#_) .cl .pricing-table-head,
+    body:not(#_) .cl .pricing-head-top { border-radius: var(--radius) var(--radius) 0 0 !important; }
+    body:not(#_) .cl .pricing-table-inner-content { border-radius: 0 0 var(--radius) var(--radius) !important; }
 </style>
 
 <div class="cl">
@@ -1013,7 +1115,7 @@
     <div class="ind26-inner">
         <div class="ind26-card">
 
-            {{-- Card: text and buttons sit inside the frosted panel --}}
+            {{-- Card: text and buttons sit inside the soft white card --}}
             <div class="ind26-textbox ind26-in" style="animation-delay:.2s">
                 <p class="ind26-eyebrow ind26-in" style="animation-delay:.2s">One Platform. Every Stakeholder. Zero Counterfeits.</p>
 
@@ -1271,7 +1373,11 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft">
-                <img src="{{ asset('dist/images/serialization.webp') }}" alt="Product Serialization Screenshot" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
+                {{-- same size as the Interactive Analytics Dashboard image: the hidden copy of that image sets the size --}}
+                <div class="same-size">
+                    <img class="same-size-guide" src="{{ asset('dist/images/analytics.webp') }}" alt="" aria-hidden="true">
+                    <img class="same-size-photo" src="{{ asset('dist/images/serial2.webp') }}" alt="Product Serialization Screenshot" style="border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
+                </div>
             </div>
             <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
                 <div class="main-title text-left">
@@ -1339,11 +1445,11 @@
                 <p class="subhead rt-caption">Point to Point Tracking</p>
             </div>
             <div class="col-md-4 wow fadeInUp">
-                <img src="{{ asset('dist/images/scan_timeline2.webp') }}" alt="Scan History Timeline" class="rt-img">
+                <img src="{{ asset('dist/images/scan_history2.webp') }}" alt="Scan History Timeline" class="rt-img">
                 <p class="subhead rt-caption">Full Scan History Timeline</p>
             </div>
             <div class="col-md-4 wow fadeInRight">
-                <img src="{{ asset('dist/images/blogchain.webp') }}" alt="Blockchain Verification Ledger" class="rt-img">
+                <img src="{{ asset('dist/images/bbchain2.webp') }}" alt="Blockchain Verification Ledger" class="rt-img">
                 <p class="subhead rt-caption">Immutable Blockchain Ledger</p>
             </div>
         </div>
@@ -1428,7 +1534,11 @@
                 </div>
             </div>
             <div class="col-md-6 wow fadeInRight">
-                <img src="{{ asset('dist/images/conterfied.webp') }}" alt="Tracesci Analytics Dashboard" style="width:100%; height:auto; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
+                {{-- same size as the Interactive Analytics Dashboard image --}}
+                <div class="same-size">
+                    <img class="same-size-guide" src="{{ asset('dist/images/analytics.webp') }}" alt="" aria-hidden="true">
+                    <img class="same-size-photo" src="{{ asset('dist/images/analytics_2.webp') }}" alt="Tracesci Analytics Dashboard" style="border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
+                </div>
             </div>
         </div>
     </div>

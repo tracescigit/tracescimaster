@@ -4673,12 +4673,12 @@ input:focus {
 .aboout-2-head-area { 
     background:
         linear-gradient(to bottom, transparent, rgba(255, 248, 200, 0.1)),
-        url(../images/elite4_banner.webp);
+        url(../images/elite4_banner2.webp);
     background-size: cover;
     background-position: center; 
 }
 .aboout-1-head-area {
-    background: url(../images/about-us-bg.png);
+    background: url(../images/contactus2.webp);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -4694,7 +4694,7 @@ input:focus {
 .aboout-3-head-area {
     background-image:
         linear-gradient(to bottom, transparent, rgba(255, 248, 200, 0.2)),
-        url(../images/hyperloop_banner2.webp);
+        url(../images/hyperloop_banner2.png);
     background-size: 100%, auto; /* gradient fills, image stays original size */
     background-position: center top;
     background-repeat: no-repeat;
@@ -4703,7 +4703,7 @@ input:focus {
 .aboout-4-head-area {
     background:
         linear-gradient(to bottom, transparent, rgba(255, 248, 200, 0.2)),
-        url(../images/razor6_banner2.webp);
+        url(../images/razor6_banner6.webp);
 
     background-size: cover;
     background-position: center;
@@ -7432,7 +7432,7 @@ ul.page-breadcrumbs li + li:before {
 ******************************************/
 
 .blog-standard-area {
-    background: url(../images/blog-bg.png) no-repeat;
+    background: url(../images/blog.webp) no-repeat;
     background-attachment: fixed;
     background-size: cover;
 }
@@ -7978,8 +7978,8 @@ ul.page-breadcrumbs li + li:before {
        SHOP PAGES   
 ******************************************/
 .shop-area {
-    background: url(../images/shop-bg.png) no-repeat;
-    background: url(../images/about-us-bg.png);
+    background: url(../images/cancel.png) no-repeat;
+    background: url(../images/cancel.webp);
     background-attachment: fixed;
     background-size: cover;
 }

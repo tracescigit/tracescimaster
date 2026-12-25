@@ -1,39 +1,269 @@
 @extends('web.layouts.app')
 @section('content')
 
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+    /* =====================================================================
+       PAGE LAYOUT: same as the other pages. Change these values to restyle it.
+       ===================================================================== */
+    .ct {
+        --section-space: 110px; /* SECTION SPACING: space above and below the contact section */
+        --radius: 8px;          /* CORNERS: banner card, form boxes and button */
+        --h2: 28px;             /* SECTION HEADING SIZE */
+        --h3: 18px;             /* Head Office, Phone, Email... */
+    }
+    body:not(#_) .ct *:not(i) { font-family: 'Raleway', sans-serif !important; font-variant-numeric: lining-nums; }
+
+    /* banner picture on phones */
     @media (max-width: 767px) {
         .aboout-1-head-area {
             background-image: url('/dist/images/contact_us_mobile.png');
-            background-position: top center;
-            background-size: cover;
-            height: 100svh;
-            /* svh = small viewport height, best for mobile */
         }
+    }
+
+    /* =====================================================================
+       BANNER: same design as the other pages
+       ===================================================================== */
+    #ind26-hero {
+        position: relative;
+        width: 100%;
+        min-height: 95vh; /* BANNER HEIGHT: 95% of the screen */
+        display: flex;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #000;
+        /* clips the fixed image to this section, so the next one slides over it */
+        -webkit-clip-path: inset(0);
+        clip-path: inset(0);
+    }
+
+    /* FIXED IMAGE. The picture itself comes from the class aboout-1-head-area
+       (theme CSS on desktop, the mobile rule above on phones) */
+    #ind26-hero .ind26-bg {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100lvh !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 0;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-bg::before,
+    #ind26-hero .ind26-bg::after {
+        display: none !important;
+    }
+
+    /* BLACK FILM over the image: .1 = 10%, same as the Cloud page (raise to darken) */
+    #ind26-hero .ind26-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, .1);
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-inner {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    #ind26-hero .ind26-card {
+        position: relative;
+        width: 100%;
+        max-width: 1130px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* frosted whitish panel behind the text */
+    #ind26-hero .ind26-textbox {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 34px 44px 36px;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, .62); /* CARD COLOUR: lower .62 = more see-through, higher = whiter */
+        border: 0;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    body:not(#_) #ind26-hero * {
+        font-family: 'Raleway', sans-serif !important;
+        font-style: normal !important;
+        font-variant-numeric: lining-nums;
+    }
+
+    body:not(#_) #ind26-hero .ind26-title {
+        font-size: 44px !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #14130f !important;
+        margin: 0 0 16px !important;
+        padding: 0 !important;
+    }
+
+    body:not(#_) #ind26-hero .ind26-title span {
+        font: inherit !important;
+        color: #7a0d7d !important;
+    }
+
+    body:not(#_) #ind26-hero .ind26-text {
+        font-size: 17px !important;
+        font-weight: 500 !important;
+        line-height: 1.7 !important;
+        letter-spacing: 0 !important;
+        color: #343434 !important;
+        max-width: 900px;
+        margin: 0 auto !important;
+    }
+
+    #ind26-hero .ind26-in {
+        animation: ind26Rise .8s ease both;
+    }
+
+    @keyframes ind26Rise {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #ind26-hero .ind26-in { animation: none; }
+    }
+
+    @media (max-width: 991px) {
+        #ind26-hero .ind26-textbox { padding: 28px 30px 26px; }
+        body:not(#_) #ind26-hero .ind26-title { font-size: 36px !important; }
     }
 
     @media (max-width: 767px) {
-        .page-title-area.aboout-1-head-area {
-            display: flex;
-            align-items: flex-end;
-            /* pushes content to bottom */
-            justify-content: center;
-            padding-bottom: 50px;
-        }
-
-        .about-head-content {
-            padding: 15px 20px;
-        }
+        /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
+        #ind26-hero .ind26-inner { align-items: flex-end; }
+        #ind26-hero .ind26-card { padding: 10px 0; }
+        #ind26-hero .ind26-textbox { padding: 22px 18px; }
+        body:not(#_) #ind26-hero .ind26-title { font-size: 30px !important; margin-bottom: 14px !important; }
+        body:not(#_) #ind26-hero .ind26-text { font-size: 16px !important; }
+        #ind26-hero .ind26-text br { display: none; }
     }
+
+    @media (max-width: 480px) {
+        body:not(#_) #ind26-hero .ind26-title { font-size: 26px !important; }
+    }
+
+    /* =====================================================================
+       GET IN TOUCH
+       ===================================================================== */
+    body:not(#_) .ct .contact-box {
+        margin: 0 !important;
+        padding-top: var(--section-space) !important;
+        padding-bottom: var(--section-space) !important;
+    }
+    .ct .contact-box > .spacer-90 { display: none; }
+
+    /* heading and subheading */
+    body:not(#_) .ct .riven-heading { margin: 0 0 30px !important; padding: 0 !important; }
+    body:not(#_):not(#__) .ct .riven-heading h2 {
+        font-size: var(--h2) !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: var(--ts-heading, #14130f) !important;
+        margin: 0 0 14px !important;
+        padding: 0 !important;
+    }
+    body:not(#_):not(#__) .ct .riven-heading h2 span { font: inherit !important; color: #7a0d7d !important; }
+    body:not(#_):not(#__) .ct .riven-heading p {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #616161 !important;
+        margin: 0 !important;
+    }
+
+    /* address list */
+    body:not(#_) .ct .contact-info h5 {
+        font-size: var(--h3) !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #14130f !important;
+    }
+    body:not(#_) .ct .contact-info h5 i { color: #7a0d7d !important; }
+    body:not(#_) .ct .contact-info :is(b, .icon_list_item > a) {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: #616161 !important;
+    }
+    body:not(#_) .ct .contact-info .icon_list_item > a:hover { color: #7a0d7d !important; }
+
+    /* form */
+    body:not(#_) .ct .contact-form label {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #343434 !important;
+    }
+    body:not(#_) .ct .contact__input {
+        border-radius: var(--radius) !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+    }
+    body:not(#_) .ct .contact-submit { margin-bottom: 0 !important; }
+    body:not(#_) .ct #btn-contact {
+        height: 52px;
+        padding: 0 40px;
+        line-height: 48px !important;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: .06em !important;
+        text-transform: uppercase !important;
+        color: #fff !important;
+        background: #7a0d7d !important;
+        border: 2px solid #7a0d7d !important;
+        border-radius: var(--radius) !important;
+        transition: all .2s ease;
+    }
+    body:not(#_) .ct #btn-contact:hover { background: #14130f !important; border-color: #14130f !important; }
 </style>
-<section class="page-title-area aboout-1-head-area">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="about-head-content">
-                    <h2>Contact Us</h2>
-                    <p>Feel free to contact us any time, we wanna hear from you!</p>
-                </div>
+
+<div class="ct">
+
+{{-- BANNER (same design as the other pages) --}}
+<section id="ind26-hero">
+    <div class="ind26-bg page-title-area aboout-1-head-area"></div>
+    <div class="ind26-veil"></div>
+
+    <div class="ind26-inner">
+        <div class="ind26-card">
+            <div class="ind26-textbox ind26-in" style="animation-delay:.2s">
+                <h1 class="ind26-title ind26-in" style="animation-delay:.4s">Contact <span>Us</span></h1>
+                <p class="ind26-text ind26-in" style="animation-delay:.6s">Feel free to contact us any time, we wanna hear from you!</p>
             </div>
         </div>
     </div>
@@ -56,7 +286,7 @@
                                 <h5><i class="fa fa-map-marker" aria-hidden="true"></i> Head Office </h5>
                             </div>
                             <b>Tracesci Global Pvt Ltd.,<br>
-                                8B, "Chaitanya Exotica", 24 venkatnarayana Road,<br>
+                                8B, "Chaitanya Exotica", 24 Venkatnarayana Road,<br>
                                 T. Nagar, Chennai, Tamil Nadu, India</b>
                         </li>
                         <li class="icon_list_item">
@@ -191,6 +421,7 @@
         </div>
     </div>
 </div>
+</div>{{-- /.ct --}}
 @endsection
 @section('script')
 

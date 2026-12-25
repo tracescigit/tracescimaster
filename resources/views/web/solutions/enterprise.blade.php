@@ -4,15 +4,16 @@
 <style>
     /* Change these values to restyle the whole page */
     #ent {
-        --space: 100px;
+        --space: 110px;  /* SECTION SPACING: top and bottom space of every section */
+        --radius: 8px;   /* CORNERS: cards, images and buttons */
         --head: #14130f;
         --body: #5c5a52;
         --accent: #7a0d7d;
         --light: #e08ee3;
         --h1: 44px;
-        --h2: 28px;
+        --h2: 28px;      /* SECTION HEADING SIZE (same on tablets and phones) */
         --subhead: #343434;
-        --h3: 18px;
+        --h3: 20px;      /* card titles */
         --text: 15px;
         --small: 13px;
     }
@@ -31,17 +32,17 @@
     }
     body:not(#_) #ent :is(h1, h2) {
         font-size: var(--h2) !important;
-        font-weight: 800 !important;
+        font-weight: 700 !important;
         line-height: 1.25 !important;
         color: var(--head) !important;
         margin: 0 0 16px !important;
     }
-    body:not(#_) #ent h1 { font-size: var(--h1) !important; } /* banner title: same style, bigger */
+    body:not(#_) #ent h1 { font-size: var(--h1) !important; font-weight: 800 !important; } /* banner title: same style, bigger */
     body:not(#_) #ent :is(h1, h2) span { color: var(--accent) !important; }
     body:not(#_) #ent :is(h3, .subhead) {
         font-size: var(--h3) !important;
         font-weight: 700 !important;
-        line-height: 1.4 !important;
+        line-height: 1.35 !important;
         color: var(--subhead) !important;
         margin: 0 0 14px !important;
     }
@@ -51,6 +52,15 @@
         line-height: 1.8 !important;
         color: var(--body) !important;
     }
+    /* SUBHEADINGS: the lines and text under each section heading */
+    body:not(#_):not(#__) #ent :is(.subhead, .sec-head p, .split p, .cta p) {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: #616161 !important;
+    }
+    body:not(#_):not(#__) #ent .dark .subhead { color: rgba(255, 255, 255, .85) !important; } /* white on the black section */
+    body:not(#_):not(#__) #ent .subhead { margin: 0 0 8px !important; }
     body:not(#_) #ent :is(.num, .app-chips span, .btn-ts) {
         font-size: var(--small) !important;
         font-weight: 700 !important;
@@ -65,7 +75,7 @@
         gap: 10px;
         padding: 13px 28px;
         border: 2px solid var(--accent);
-        border-radius: 4px;
+        border-radius: var(--radius);
         background: var(--accent);
         color: #fff !important;
         text-decoration: none;
@@ -82,8 +92,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 700px;
-        padding: 30px 15px;
+        min-height: 95vh; /* BANNER HEIGHT: 95% of the screen; grows only if the content needs more room */
+        padding: 110px 15px 30px; /* top space keeps the card clear of the menu */
         overflow: hidden;
         background: #000;
         -webkit-clip-path: inset(0);
@@ -102,7 +112,7 @@
     #ent .hero-veil {
         position: absolute;
         inset: 0;
-        background: rgba(0, 0, 0, .3);
+        background: rgba(0, 0, 0, .1); /* BLACK FILM over the image: raise .1 to darken */
     }
     #ent .hero-card {
         position: relative;
@@ -114,12 +124,12 @@
     #ent .hero-box {
         width: fit-content;
         max-width: 100%;
-        margin: 0 auto 36px;
-        padding: 34px 44px 32px;
-        border-radius: 16px;
-        background: rgba(0, 0, 0, .6);
-        border: 1px solid rgba(255, 255, 255, .15);
-        box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+        margin: 0 auto;
+        padding: 34px 44px 36px;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, .62); /* CARD COLOUR: lower .62 = more see-through, higher = whiter */
+        border: 0;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
     }
@@ -128,25 +138,24 @@
         font-weight: 700 !important;
         letter-spacing: .16em !important;
         text-transform: uppercase !important;
-        color: #fff !important;
+        color: var(--subhead) !important;
         margin: 0 0 22px !important;
     }
     body:not(#_) #ent .hero h1 {
-        color: #fff !important;
         margin: 0 0 26px !important;
     }
-    body:not(#_) #ent .hero h1 span { color: var(--light) !important; }
     body:not(#_) #ent .hero .hero-text {
         max-width: 760px;
         margin: 0 auto !important;
         font-size: 17px !important;
         line-height: 1.7 !important;
-        color: rgba(255, 255, 255, .85) !important;
+        color: var(--subhead) !important;
     }
     #ent .hero-btns {
         display: flex;
         justify-content: center;
         gap: 16px;
+        margin-top: 28px;
     }
     body:not(#_) #ent .hero .hero-btn {
         display: block;
@@ -158,18 +167,19 @@
         letter-spacing: .06em !important;
         text-transform: uppercase !important;
         text-decoration: none;
-        color: #fff;
-        border: 2px solid #fff;
+        color: var(--accent);
+        border: 2px solid var(--accent);
+        border-radius: var(--radius);
         transition: all .2s ease;
     }
     body:not(#_) #ent .hero .hero-btn-dark {
         background: var(--accent);
-        border-color: var(--accent);
+        color: #fff;
     }
     body:not(#_) #ent .hero .hero-btn:hover {
-        background: #fff;
-        border-color: #fff;
-        color: var(--accent);
+        background: var(--head);
+        border-color: var(--head);
+        color: #fff;
     }
     #ent .hero-in { animation: entRise .8s ease both; }
     @keyframes entRise {
@@ -184,7 +194,9 @@
         scroll-margin-top: 90px;
     }
     #ent .sec.grey { background: #f5f5f5; }
-    #ent .sec-head { text-align: center; margin-bottom: 40px; }
+    #ent .sec-head { text-align: center; margin-bottom: 30px; }
+    /* last item of a block: no extra space below it */
+    body:not(#_):not(#__) #ent :is(.sec-head, .split > div, .card-ts, .tile) > :last-child { margin-bottom: 0 !important; }
 
     /* overview cards */
     #ent .cards,
@@ -197,7 +209,8 @@
         padding: 32px 24px;
         text-align: center;
         background: #fff;
-        border: 1px solid #e5e5e5;
+        border: 0;
+        border-radius: var(--radius);
         transition: transform .3s ease, box-shadow .3s ease;
     }
     #ent .card-ts:hover {
@@ -216,6 +229,8 @@
         gap: 1px;
         background: rgba(255, 255, 255, .18);
         border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: var(--radius);
+        overflow: hidden;
     }
     #ent .tile {
         background: #111;
@@ -240,7 +255,7 @@
         display: block;
         width: 100%;
         height: auto;
-        border-radius: 8px;
+        border-radius: var(--radius);
         box-shadow: 0 10px 40px rgba(122, 13, 125, 0.15);
         cursor: zoom-in;
         transition: transform .3s ease;
@@ -248,16 +263,18 @@
     #ent .industry-img:hover { transform: scale(1.02); }
     #ent .sub-list { padding-left: 22px; margin: 0 0 22px; }
     #ent .sub-list li { list-style: disc; }
-    #ent .app-chips { margin: 0 0 24px; }
+    #ent .app-chips { display: flex; flex-wrap: wrap; gap: 12px 10px; margin: 18px 0 0; }
     #ent .app-chips span {
         display: inline-block;
-        border: 1px solid var(--accent);
-        border-radius: 2px;
-        color: var(--accent);
+        border: 0;
+        border-radius: var(--radius);
+        color: #000;
         background: #fff;
-        padding: 6px 14px;
-        margin: 0 8px 8px 0;
+        padding: 8px 16px;
+        margin: 0;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .16);
     }
+    body:not(#_):not(#__) #ent .app-chips span { font-weight: 600 !important; }
 
     /* moving industries bar */
     #ent .marquee {
@@ -268,8 +285,8 @@
     #ent .marquee-track { display: flex; width: max-content; animation: entMove 30s linear infinite; }
     #ent .marquee:hover .marquee-track { animation-play-state: paused; }
     #ent .marquee-item { width: 220px; margin: 0 14px; text-align: center; }
-    #ent .marquee-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
-    #ent .marquee-item h3 { margin: 14px 0 0 !important; }
+    #ent .marquee-item img { width: 100%; height: 150px; object-fit: cover; border-radius: var(--radius); }
+    body:not(#_):not(#__) #ent .marquee-item h3 { margin: 14px 0 0 !important; }
     @keyframes entMove { to { transform: translateX(-50%); } }
 
     #ent .cta { text-align: center; }
@@ -286,8 +303,11 @@
         padding: 18px 42px;
         background: #fff;
         color: var(--accent) !important;
-        font-size: var(--small) !important;
-        font-weight: 700 !important;
+        border-radius: var(--radius);
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: .06em !important;
+        text-transform: uppercase !important;
         text-decoration: none;
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
         transition: all .35s ease;
@@ -342,17 +362,25 @@
     body.img-modal-open { overflow: hidden; }
 
     @media (max-width: 991px) {
-        #ent { --space: 70px; --h1: 36px; }
+        #ent { --h1: 36px; }
         #ent .split { grid-template-columns: 1fr; gap: 30px; }
         #ent .cards, #ent .tiles { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 767px) {
-        #ent { --space: 50px; --h1: 28px; --h2: 24px; --h3: 17px; }
+        #ent { --h1: 30px; --h3: 18px; }
         #ent .cards, #ent .tiles { grid-template-columns: 1fr; }
-        #ent .hero { min-height: 600px; }
+        /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
+        #ent .hero { align-items: flex-end; padding: 84px 12px 14px; }
         #ent .hero-card { padding: 10px 0; }
-        #ent .hero-box { padding: 22px 18px 20px; margin-bottom: 24px; }
-        #ent .hero-btns { flex-direction: column; gap: 12px; }
+        #ent .hero-box { padding: 20px 16px; }
+        body:not(#_) #ent .hero .hero-eyebrow { margin-bottom: 12px !important; }
+        body:not(#_) #ent .hero h1 { margin-bottom: 14px !important; }
+        body:not(#_) #ent .hero .hero-text { font-size: 16px !important; }
+        #ent .hero-btns { flex-direction: column; gap: 10px; margin-top: 20px; }
+        body:not(#_) #ent .hero .hero-btn { padding: 0 16px; }
+    }
+    @media (max-width: 480px) {
+        #ent { --h1: 26px; --text: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
         #ent .marquee-track, #ent .hero-in { animation: none; }
@@ -363,17 +391,17 @@
 
     {{-- HERO --}}
     <section class="hero">
-        <div class="hero-bg" style="background-image:url('{{ asset('dist/images/slide1.png') }}');"></div>
+        <div class="hero-bg" style="background-image:url('{{ asset('dist/images/banner_enterprise2.webp') }}');"></div>
         <div class="hero-veil"></div>
         <div class="hero-card">
             <div class="hero-box hero-in" style="animation-delay:.2s">
                 <p class="hero-eyebrow">Full Control. Every Stakeholder. Zero Counterfeits.</p>
                 <h1>Secure Enterprise <span>Traceability</span></h1>
                 <p class="hero-text">A fully customized, large-scale serialization and authentication platform for governments, large brands and enterprises — hosted, on-premise or dedicated portal.</p>
-            </div>
-            <div class="hero-btns hero-in" style="animation-delay:.6s">
-                <a class="hero-btn hero-btn-dark" href="#overview">Explore Our Solution &rarr;</a>
-                <a class="hero-btn" href="{{ route('demo-schedule-create') }}">Schedule Enterprise Demo</a>
+                <div class="hero-btns hero-in" style="animation-delay:.6s">
+                    <a class="hero-btn hero-btn-dark" href="#overview">Explore Our Solution &rarr;</a>
+                    <a class="hero-btn" href="{{ route('demo-schedule-create') }}">Schedule Enterprise Demo</a>
+                </div>
             </div>
         </div>
     </section>

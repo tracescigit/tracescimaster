@@ -281,7 +281,7 @@
     --ts-accent: #7a0d7d;
     --ts-body: #5c5a52;
     --ts-h1: 44px;
-    --ts-h2: 40px;
+    --ts-h2: 28px; /* SECTION HEADING SIZE */
     --ts-sub: 17px;
     --ts-card: 20px;
     --ts-text: 15px;
@@ -345,10 +345,55 @@
 
   /* 6. Section subtitles */
   body:not(#_):not(#__) :is(.main-title > h3, .main-title > p, .riven-heading > p, .section-title p) {
-    font-size: var(--ts-sub) !important;
-    line-height: 1.7 !important;
+    font-size: 15px !important; /* SUBHEADING SIZE */
+    line-height: 1.8 !important;
     font-weight: 500 !important;
-    color: var(--ts-body) !important;
+    color: #616161 !important;
+    max-width: 820px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* 6b. Section headings: same look as the product pages (also covers the included sections) */
+  body:not(#_):not(#__) .main-title {
+    margin: 0 !important;
+    padding: 60px 0 30px !important; /* SPACE ABOVE AND BELOW EACH HEADING */
+  }
+
+  body:not(#_):not(#__) .main-title > h2 {
+    position: relative !important;
+    top: auto !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* EVERY SECTION HEADING: 28px, 700, #14130f, line-height 1.25 */
+  body:not(#_):not(#__) h2:not(:where(header, nav, footer, [class*="footer"], [class*="navbar"], .solution-single-content) *) {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: var(--ts-heading, #14130f) !important;
+  }
+
+  /* contact card text: same as the section subheadings */
+  body:not(#_):not(#__) #help26 .h26-left p {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.8 !important;
+    color: #616161 !important;
+  }
+
+  /* no shadow or background on any heading */
+  body:not(#_):not(#__) :is(.main-title, .riven-heading, .section-title, #help26) :is(h2, h3, h2 span) {
+    text-shadow: none !important;
+    box-shadow: none !important;
+    background: none !important;
+  }
+
+  /* large faded copy behind the headings: removed here and in the included sections */
+  body:not(#_):not(#__) [class*="shadow-heading"] {
+    display: none !important;
   }
 
   /* 7. Eyebrow labels */
@@ -376,15 +421,19 @@
   @media (max-width: 991px) {
     :root {
       --ts-h1: 36px;
-      --ts-h2: 34px;
+      --ts-h2: 28px;
     }
   }
 
   @media (max-width: 767px) {
+    body:not(#_):not(#__) .main-title {
+      padding: 40px 0 20px !important;
+    }
+
     :root {
       --ts-h1: 30px;
       --ts-h2: 28px;
-      --ts-sub: 16px;
+      --ts-sub: 15px;
       --ts-card: 18px;
     }
   }
@@ -392,13 +441,68 @@
   @media (max-width: 480px) {
     :root {
       --ts-h1: 26px;
-      --ts-h2: 24px;
+      --ts-h2: 28px;
       --ts-text: 14px;
     }
   }
 </style>
 @endsection
 @section('content')
+{{-- SECTION HEADINGS + SUBHEADINGS (kept here, inside the content section, so the page always loads them) --}}
+<style>
+  body:not(#_):not(#__):not(#___) .main-title {
+    margin: 0 !important;
+    padding: 60px 0 30px !important; /* SPACE ABOVE AND BELOW EACH HEADING */
+    text-align: center;
+  }
+
+  /* HEADING */
+  body:not(#_):not(#__):not(#___) :is(.main-title > h2, #help26 h2) {
+    font-family: 'Raleway', sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: var(--ts-heading, #14130f) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+  }
+
+  body:not(#_):not(#__):not(#___) :is(.main-title > h2, #help26 h2) span {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: #7a0d7d !important;
+  }
+
+  /* SUBHEADING: same as the One-Stop Solution section */
+  body:not(#_):not(#__):not(#___) :is(.main-title > h3, .main-title > p, #help26 .h26-left p) {
+    font-family: 'Raleway', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.8 !important;
+    color: #616161 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-style: normal !important;
+    text-shadow: none !important;
+  }
+
+  body:not(#_):not(#__):not(#___) .main-title > :is(h3, p) {
+    max-width: 1152px;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  @media (max-width: 991px) {
+    :root { --ts-h1: 36px; } /* banner title on tablets */
+  }
+
+  @media (max-width: 767px) {
+    body:not(#_):not(#__):not(#___) .main-title { padding: 40px 0 20px !important; }
+  }
+</style>
 @php
 // HERO VIDEO ADDRESS: file lives in public/web/videos/. Change only this line to swap the video.
 $heroVideo = 'web/videos/banner_video_3.mp4';
@@ -1163,22 +1267,19 @@ padding: 0 24px;
     <div class="row">
       <div class="col-md-12 text-center">
         <div class="main-title wow zoomIn">
-          <div class="main-shadow-heading">
-            <h2>Integrated Printing, Software &amp; <span>Traceability Solutions</span></h2>
-          </div>
           <h2>Integrated Printing, Software &amp; <span style="color:#7a0d7d">Traceability Solutions</span></h2>
           <h3>Explore our machines, intelligent software and integrated solutions designed to connect every stage of the product journey</h3>
         </div>
-
+<!-- 
         <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
           <span style="display:block; width:56px; height:2px; background:#000000;"></span>
-          <p style="margin:0; font-size:14px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#7a0d7d;">Integrated Printing &amp; Software Solutions</p>
+          <p class="ts-eyebrow" style="margin:0;">Integrated Printing &amp; Software Solutions</p>
           <span style="display:block; width:56px; height:2px; background:#000000;"></span>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>
-  <div class="spacer-100"></div>
+  <div class="spacer-20"></div>
   @include('web.partials.home.work')
   <div class="spacer-100"></div>
 </div>
@@ -1190,9 +1291,6 @@ padding: 0 24px;
     <div class="row">
       <div class="col-md-12 text-center">
         <div class="main-title wow zoomIn">
-          <div class="main-shadow-heading">
-            <h2>Complete <span>Solutions</span></h2>
-          </div>
           <h2>Complete <span style="color:#7a0d7d" ;>Solutions</span></h2>
           <h3>Built around your operational needs, from the production line to the point of verification</h3>
         </div>
@@ -1273,9 +1371,6 @@ padding: 0 24px;
     <div class="row">
       <div class="col-md-12 text-center">
         <div class="main-title wow zoomIn">
-          <div class="main-shadow-heading">
-            <h2>From Production Line to Verification</h2>
-          </div>
           <h2>From Production Line to <span style="color:#7a0d7d;">Verification</span></h2>
           <h3> A product code is most useful when it is printed, inspected, activated and linked to the business events that matter.</h3>
         </div>
@@ -1440,14 +1535,11 @@ padding: 0 24px;
   }
 </style>
 
-<section class="solution-2-area grey-bg">
+<section class="solution-2-area grey-bg" id="home-blogs" style="margin-top:0 !important; padding-top:0 !important;">
   <div class="container">
     <div class="row">
       <div class="col-md-12 text-center">
         <div class="main-title wow zoomIn">
-          <div class="main-shadow-heading">
-            <h2>Our <span>Blogs</span></h2>
-          </div>
           <h2>Our <span style="color: #7a0d7d;">Blogs</span></h2>
           <h3>Some blogs about analytics, marketing, industry &amp; more.</h3>
         </div>
@@ -1547,7 +1639,6 @@ padding: 0 24px;
   #help26 h2 .h26-word {
     display: inline-block;
     color: #7a0d7d;
-    border-bottom: 3px solid #e7c6e9;
     transition: opacity .35s ease, transform .35s ease;
   }
 
@@ -1968,6 +2059,79 @@ padding: 0 24px;
     } else {
       initBlogCarousel();
     }
+  })();
+</script>
+<!-- Closes the empty space between "From Production Line to Verification" and "Our Blogs" -->
+<script>
+  (function() {
+    var KEEP = 30; // SPACE LEFT below the last content, in px (the "Our Blogs" heading adds its own space above)
+
+    var blogs = document.getElementById('home-blogs');
+    var start = document.getElementById('howitworks');
+    if (!blogs || !start) return;
+
+    // everything from "Production Line" up to "Our Blogs"
+    var blocks = [];
+    for (var n = start; n && n !== blogs; n = n.nextElementSibling) {
+      if (!/^(STYLE|SCRIPT|LINK|TEMPLATE)$/.test(n.tagName)) blocks.push(n);
+    }
+    if (!n) return;
+
+    var plain = /^(transparent|rgba\(0, 0, 0, 0\)|rgb\(255, 255, 255\)|rgb\(24[5-9], 24[5-9], 24[5-9]\))$/;
+
+    // lowest point of the real content (text, pictures, bordered or coloured boxes); null = nothing to see
+    function contentBottom(block) {
+      var low = null;
+      function add(r) {
+        if (r.width > 1 && r.height > 1 && (low === null || r.bottom > low)) low = r.bottom;
+      }
+      var walk = document.createTreeWalker(block, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        var el = walk.currentNode;
+        if (el.nodeType === 3) {
+          if (!el.nodeValue.trim() || /^(STYLE|SCRIPT|NOSCRIPT|TEMPLATE)$/.test(el.parentElement.tagName)) continue;
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          add(range.getBoundingClientRect());
+        } else if (/^(IMG|SVG|VIDEO|CANVAS|IFRAME|INPUT|BUTTON)$/i.test(el.tagName)) {
+          add(el.getBoundingClientRect());
+        } else {
+          var c = getComputedStyle(el);
+          if (parseFloat(c.borderBottomWidth) > 0 && c.borderBottomStyle !== 'none' || c.boxShadow !== 'none' ||
+            c.backgroundImage !== 'none' || !plain.test(c.backgroundColor)) add(el.getBoundingClientRect());
+        }
+      }
+      return low;
+    }
+
+    function close() {
+      blocks.forEach(function(b) {
+        b.style.removeProperty('display');
+        b.style.removeProperty('margin-bottom');
+        var low = contentBottom(b);
+        if (low === null) {
+          b.style.setProperty('display', 'none', 'important');   // empty section: no space at all
+          return;
+        }
+        var own = parseFloat(getComputedStyle(b).marginBottom) || 0;
+        var extra = b.getBoundingClientRect().bottom + Math.max(own, 0) - low - KEEP;
+        if (extra > 1) b.style.setProperty('margin-bottom', (own - extra) + 'px', 'important');
+      });
+    }
+
+    var timer;
+    function later() {
+      clearTimeout(timer);
+      timer = setTimeout(close, 120);
+    }
+
+    close();
+    window.addEventListener('load', later);
+    window.addEventListener('resize', later);
+    // pictures that load late change the height, so measure again
+    blocks.forEach(function(b) {
+      b.addEventListener('load', later, true);
+    });
   })();
 </script>
 @endsection

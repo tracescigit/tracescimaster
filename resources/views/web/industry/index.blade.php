@@ -5,6 +5,7 @@
        Change this one value to adjust all sections together. */
     :root {
         --section-space: 110px;
+        --btn-radius: 8px; /* BUTTON CORNERS: one value for every button on this page */
     }
 
     .product_demo {
@@ -52,6 +53,7 @@
         font-weight: 700;
         font-size: 16px;
         padding: 18px 42px;
+        border-radius: var(--btn-radius);
         display: inline-flex;
         align-items: center;
         gap: 14px;
@@ -140,21 +142,22 @@
         font-size: 14px;
     }
 
-    /* Key application chips */
+    /* Key application chips: white, black text, soft shadow, no border */
     .app-chips {
         margin: 18px 0 22px;
     }
 
     .app-chips span {
         display: inline-block;
-        border: 1px solid #7a0d7d;
-        color: #7a0d7d;
+        border: 0;
+        color: #000;
         background: #fff;
-        padding: 6px 14px;
+        padding: 8px 16px;
         font-size: 13px;
         font-weight: 600;
-        margin: 0 8px 8px 0;
-        border-radius: 2px;
+        margin: 0 10px 12px 0;
+        border-radius: var(--btn-radius);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .16); /* CHIP SHADOW: raise .16 for a darker shadow */
     }
 
     .app-label {
@@ -220,7 +223,7 @@
         font-size: 14px;
         font-weight: 600;
         padding: 12px 24px;
-        border-radius: 4px;
+        border-radius: var(--btn-radius);
         text-decoration: none;
         transition: background .3s ease;
     }
@@ -821,23 +824,22 @@
         text-align: center;
     }
 
-    /* frosted dark panel behind the text only */
+    /* frosted whitish panel behind the text only */
     #ind26-hero .ind26-textbox {
         width: fit-content;
         max-width: 100%;
         margin: 0 auto;
         padding: 34px 44px 36px;
-        border-radius: 16px;
-        background: rgba(0, 0, 0, .3);
-        border: 1px solid rgba(255, 255, 255, .15);
-        box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+        border-radius: var(--btn-radius);
+        background: rgba(255, 255, 255, .62); /* CARD COLOUR: lower .62 = more see-through, higher = whiter */
+        border: 0;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
     }
 
     #ind26-hero .ind26-eyebrow {
-        font-family: "Lora", serif;
-        font-style: italic;
+        font-family: "Raleway", sans-serif;
         font-size: 17px;
         color: rgba(255, 255, 255, .85);
         margin: 0 0 22px;
@@ -860,8 +862,7 @@
     }
 
     #ind26-hero .ind26-text {
-        font-family: "Lora", serif;
-        font-style: italic;
+        font-family: "Raleway", sans-serif;
         font-size: 16px;
         line-height: 30px;
         color: rgba(255, 255, 255, .85);
@@ -879,14 +880,15 @@
     }
 
     #ind26-hero .ind26-pills a {
-        background: rgba(255, 255, 255, .1);
-        border: 1px solid rgba(255, 255, 255, .25);
-        border-radius: 20px;
+        background: rgba(255, 255, 255, .7);
+        border: 0;
+        border-radius: var(--btn-radius);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .16);
         padding: 7px 20px;
         font-family: "Raleway", sans-serif;
         font-size: 13px;
         font-weight: 700;
-        color: #fff;
+        color: #7a0d7d;
         white-space: nowrap;
         text-decoration: none;
         -webkit-backdrop-filter: blur(4px);
@@ -895,9 +897,8 @@
     }
 
     #ind26-hero .ind26-pills a:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #7a0d7d;
+        background: #7a0d7d;
+        color: #fff;
     }
 
     #ind26-hero .ind26-btns {
@@ -915,7 +916,8 @@
         font-weight: 800;
         text-transform: uppercase;
         text-decoration: none;
-        border: 2px solid #fff;
+        border: 2px solid #7a0d7d;
+        border-radius: var(--btn-radius);
         transition: all .2s ease;
     }
 
@@ -927,13 +929,13 @@
 
     #ind26-hero .ind26-btn-light {
         background: transparent;
-        color: #fff;
+        color: #7a0d7d;
     }
 
     #ind26-hero .ind26-btn:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #7a0d7d;
+        background: #14130f;
+        border-color: #14130f;
+        color: #fff;
     }
 
     #ind26-hero .ind26-in {
@@ -1017,7 +1019,7 @@
         --ts-accent: #7a0d7d;
         --ts-light: #e08ee3;
         --ts-h1: 44px;
-        --ts-h2: 28px;
+        --ts-h2: 28px; /* SECTION HEADING SIZE (same on tablets and phones) */
         --ts-sub: 17px;
         --ts-card: 20px;
         --ts-text: 15px;
@@ -1032,13 +1034,14 @@
 
     body:not(#_) :is(#ind26-hero, #overview, .industry-section, #other-industries, .product_demo) :is(h1, h2):not(:where(.main-shadow-heading *)) {
         font-size: var(--ts-h2) !important;
-        font-weight: 800 !important;
+        font-weight: 700 !important;
         line-height: 1.25 !important;
         color: var(--ts-head) !important;
     }
 
     body:not(#_) #ind26-hero h1.ind26-title {
         font-size: var(--ts-h1) !important;
+        font-weight: 800 !important;
     }
 
     body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) h2:not(:where(.main-shadow-heading *)) span {
@@ -1071,8 +1074,15 @@
         color: var(--ts-body) !important;
     }
 
+    /* SUBHEADINGS: the line or text under each section heading */
     body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) :is(.main-title > h3, .main-title > p, .id-text, .text-desc p),
-    body:not(#_) .product_demo .container p,
+    body:not(#_):not(#__) .product_demo .container p {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: #616161 !important;
+    }
+
     body:not(#_) #ind26-hero .ind26-text {
         font-size: var(--ts-sub) !important;
         font-weight: 500 !important;
@@ -1104,36 +1114,42 @@
         text-transform: uppercase !important;
     }
 
-    body:not(#_) #ind26-hero h1.ind26-title,
     body:not(#_) #overview #application :is(h2, h3) {
         color: #fff !important;
     }
 
-    body:not(#_) #ind26-hero h1.ind26-title span,
     body:not(#_) #overview #application h2 span,
     body:not(#_) #overview #application .id-eyebrow {
         color: var(--ts-light) !important;
     }
 
-    body:not(#_) #ind26-hero p:is(.ind26-eyebrow, .ind26-text),
     body:not(#_) #overview #application p {
         color: rgba(255, 255, 255, .85) !important;
     }
 
+    /* banner: dark text and #7a0d7d on the whitish panel */
+    body:not(#_) #ind26-hero h1.ind26-title span {
+        color: var(--ts-accent) !important;
+    }
+
+    body:not(#_) #ind26-hero p:is(.ind26-eyebrow, .ind26-text) {
+        color: #343434 !important;
+    }
+
     @media (max-width: 991px) {
-        :root { --ts-h1: 36px; --ts-h2: 34px; }
+        :root { --ts-h1: 36px; }
     }
 
     @media (max-width: 767px) {
-        :root { --ts-h1: 30px; --ts-h2: 28px; --ts-sub: 16px; --ts-card: 18px; }
+        :root { --ts-h1: 30px; --ts-sub: 16px; --ts-card: 18px; }
     }
 
     @media (max-width: 480px) {
-        :root { --ts-h1: 26px; --ts-h2: 24px; --ts-text: 14px; }
+        :root { --ts-h1: 26px; --ts-text: 14px; }
     }
 </style>
 
-{{-- HERO (styled like the home banner: frosted text panel, Lora / Raleway, light-purple highlights) --}}
+{{-- HERO (styled like the home banner: soft white see-through panel, Raleway, #7a0d7d highlights) --}}
 <section class="ind26-hero" id="ind26-hero">
     <div class="ind26-bg" style="background-image:url('{{ asset('dist/images/industry_banner.webp') }}');"></div>
     <div class="ind26-veil"></div>
@@ -1141,7 +1157,7 @@
     <div class="ind26-inner">
         <div class="ind26-card">
 
-            {{-- Card: text, industry links and buttons all sit inside the dark panel --}}
+            {{-- Card: text, industry links and buttons all sit inside the panel --}}
             <div class="ind26-textbox ind26-in" style="animation-delay:.2s">
                 <p class="ind26-eyebrow ind26-in" style="animation-delay:.2s">Inkjet Printing. Traceability Software. One Partner.</p>
 
@@ -1230,7 +1246,7 @@
                         <div class="welcome-single-content wow fadeInRight text-center">
                             <h3>Other Industries</h3>
                             <h2><span>04.</span> Custom</h2>
-                            <p>Customized traceability solutions for your product and process.</p>
+                            <p>Customized traceability solutions for your product.</p>
                             <span class="industry-more">Learn more &rarr;</span>
                         </div>
                     </a>

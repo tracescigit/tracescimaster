@@ -1,5 +1,6 @@
 @extends('web.layouts.app')
 @section('content')
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
     .progressbar {
         overflow: hidden;
@@ -317,20 +318,268 @@
             grid-template-columns: 1fr;
         }
     }
+
+    /* =====================================================================
+       THEME: same style as the other pages. The page layout is unchanged.
+       ===================================================================== */
+    .ab {
+        --section-space: 110px; /* SECTION SPACING: top and bottom space of every section */
+        --radius: 8px;          /* CORNERS: cards and images */
+        --h2: 28px;             /* SECTION HEADING SIZE */
+        --h3: 20px;             /* card titles */
+        --card-text: 15px;
+    }
+    body:not(#_) .ab *:not(i) {
+        font-family: 'Raleway', sans-serif !important;
+        font-style: normal !important;
+        font-variant-numeric: lining-nums;
+    }
+
+    /* BANNER: same design as the other pages */
+    #ind26-hero {
+        position: relative;
+        width: 100%;
+        min-height: 95vh; /* BANNER HEIGHT: 95% of the screen */
+        display: flex;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #000;
+        /* clips the fixed image to this section, so the next one slides over it */
+        -webkit-clip-path: inset(0);
+        clip-path: inset(0);
+    }
+
+    /* FIXED IMAGE. The picture itself comes from the class aboout-5-head-area in the theme CSS */
+    #ind26-hero .ind26-bg {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100lvh !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 0;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-bg::before,
+    #ind26-hero .ind26-bg::after {
+        display: none !important;
+    }
+
+    /* BLACK FILM over the image: .1 = 10%, same as the Cloud page (raise to darken) */
+    #ind26-hero .ind26-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, .1);
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-inner {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    #ind26-hero .ind26-card {
+        position: relative;
+        width: 100%;
+        max-width: 1130px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* frosted whitish panel behind the text */
+    #ind26-hero .ind26-textbox {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 34px 44px 36px;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, .62); /* CARD COLOUR: lower .62 = more see-through, higher = whiter */
+        border: 0;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    body:not(#_) #ind26-hero * {
+        font-family: 'Raleway', sans-serif !important;
+        font-style: normal !important;
+        font-variant-numeric: lining-nums;
+    }
+
+    body:not(#_) #ind26-hero .ind26-title {
+        font-size: 44px !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #14130f !important;
+        margin: 0 0 20px !important;
+        padding: 0 !important;
+    }
+
+    body:not(#_) #ind26-hero .ind26-title span {
+        font: inherit !important;
+        color: #7a0d7d !important;
+    }
+
+    body:not(#_) #ind26-hero .ind26-text {
+        font-size: 17px !important;
+        font-weight: 500 !important;
+        line-height: 1.7 !important;
+        letter-spacing: 0 !important;
+        color: #343434 !important;
+        max-width: 900px;
+        margin: 0 auto !important;
+    }
+
+    #ind26-hero .ind26-in {
+        animation: ind26Rise .8s ease both;
+    }
+
+    @keyframes ind26Rise {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #ind26-hero .ind26-in { animation: none; }
+    }
+
+    @media (max-width: 991px) {
+        #ind26-hero .ind26-textbox { padding: 28px 30px 26px; }
+        body:not(#_) #ind26-hero .ind26-title { font-size: 36px !important; }
+    }
+
+    @media (max-width: 767px) {
+        /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
+        #ind26-hero .ind26-inner { align-items: flex-end; }
+        #ind26-hero .ind26-card { padding: 10px 0; }
+        #ind26-hero .ind26-textbox { padding: 22px 18px; }
+        body:not(#_) #ind26-hero .ind26-title { font-size: 30px !important; margin-bottom: 14px !important; }
+        body:not(#_) #ind26-hero .ind26-text { font-size: 16px !important; }
+        #ind26-hero .ind26-text br { display: none; }
+    }
+
+    @media (max-width: 480px) {
+        body:not(#_) #ind26-hero .ind26-title { font-size: 26px !important; }
+    }
+
+    /* section headings */
+    body:not(#_):not(#__) .ab :is(.main-title > h2, .our-story-2-head > h2) {
+        font-size: var(--h2) !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: var(--ts-heading, #14130f) !important;
+        margin: 0 0 14px !important;
+        padding: 0 !important;
+    }
+    body:not(#_):not(#__) .ab h2 span { font: inherit !important; }
+
+    /* SUBHEADINGS: the lines and text next to each section heading */
+    body:not(#_):not(#__) .ab :is(.main-title > h3, .our-story-2-head > h3, .welcome-2-left-content p, .abt26-sub, .our-story-2 .col-md-6 > p) {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #616161 !important;
+    }
+    body:not(#_):not(#__) .ab .main-title > h3 { margin: 0 !important; padding: 0 !important; }
+    body:not(#_):not(#__) .ab .our-story-2-head > h3 { margin: 0 0 6px !important; padding: 0 !important; }
+
+    /* card titles and card text (colours of the picture blocks and slider come from the theme) */
+    body:not(#_):not(#__) .ab :is(.abt26-card h3, .abt26-step h4, .our-philosophy-inner h2, .our-story-inner h2, .client-2-slider > h2) {
+        font-size: var(--h3) !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+    body:not(#_):not(#__) .ab :is(.abt26-card p, .abt26-step p, .our-philosophy-inner p, .our-story-inner p, .client-2-slider h3) {
+        font-size: var(--card-text) !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+    body:not(#_):not(#__) .ab :is(.abt26-card p, .abt26-step p, .our-story-inner p) { color: #5c5a52 !important; }
+    body:not(#_):not(#__) .ab .welcome-2-right-content-inner h2 { font-size: var(--h2) !important; font-weight: 700 !important; }
+    body:not(#_):not(#__) .ab .welcome-2-right-content-inner p { font-size: var(--card-text) !important; font-weight: 500 !important; }
+
+    /* equal space above and below every section */
+    body:not(#_) .ab :is(.welcome-2, #abt26-solutions, .our-story-2, .client-2-area) {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: var(--section-space) !important;
+        padding-bottom: var(--section-space) !important;
+    }
+    body:not(#_) .ab .welcome-2-content { margin: 0 !important; padding: 0 !important; }
+    body:not(#_) .ab .main-title { margin: 0 0 30px !important; padding: 0 !important; }
+    body:not(#_) .ab #abt26-solutions .main-title { margin-bottom: 8px !important; }
+    body:not(#_) .ab .our-story-2-head { margin-top: 0 !important; padding: 0 !important; }
+
+    /* product cards: no border, 8px corners, no light purple */
+    .ab #abt26-solutions .abt26-card {
+        border: 0;
+        border-radius: var(--radius);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .16);
+    }
+    .ab #abt26-solutions .abt26-card:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .2); }
+    .ab #abt26-solutions .abt26-tag { padding: 0; border-radius: 0; background: none; font-size: 13px; letter-spacing: 0; text-transform: none; }
+    .ab #abt26-solutions .abt26-num { background: #7a0d7d; font-weight: 700; box-shadow: 0 0 0 6px #fff; }
+    .ab #abt26-solutions .abt26-group::after { background: #d9d9d9; }
+
+    /* our story picture: starts level with the text and ends level with it */
+    .ab .story-img { border-radius: var(--radius); }
+    @media (min-width: 992px) {
+        .ab .story-img { margin-top: calc(var(--section-space) + 128px); height: calc(100% - 128px - var(--section-space) * 2); }
+    }
+
+    /* client slider */
+    .ab .client-2-slider-content { border-radius: var(--radius); }
+
+    @media (max-width: 767px) {
+        .ab { --h3: 18px; }
+    }
+    @media (max-width: 480px) {
+        .ab { --card-text: 14px; }
+    }
 </style>
-<section class="page-title-area aboout-5-head-area">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="about-head-content">
-                    <h2>Who We Are</h2>
-                    <p>From the production line to the consumer, we connect printing, serialization and traceability into one complete solution.</p>
-                </div>
+
+<div class="ab">
+{{-- BANNER (same design as the other pages) --}}
+<section id="ind26-hero">
+    <div class="ind26-bg page-title-area aboout-5-head-area"></div>
+    <div class="ind26-veil"></div>
+
+    <div class="ind26-inner">
+        <div class="ind26-card">
+            <div class="ind26-textbox ind26-in" style="animation-delay:.2s">
+                <h1 class="ind26-title ind26-in" style="animation-delay:.4s">Who <span>We Are</span></h1>
+                <p class="ind26-text ind26-in" style="animation-delay:.6s">From the production line to the consumer, we connect printing, serialization and traceability into one complete solution.</p>
             </div>
         </div>
     </div>
-</section>
-<!-- =========================
+</section><!-- =========================
 END PAGE TITLE SECTION
 ============================== -->
 <!-- =========================
@@ -342,9 +591,6 @@ START WELCOME 2 SECTION
         <div class="row">
             <div class="col-md-12 text-left">
                 <div class="main-title main-title-left wow fadeInLeft">
-                    <div class="main-shadow-heading">
-                        <h2>Welcome To TRACESCI</h2>
-                    </div>
                     <h2>Welcome To <span style="color: #7a0d7d;">TRACESCI</span></h2>
                     <h3>Get To Know About Us</h3>
                 </div>
@@ -403,9 +649,6 @@ START OUR SOLUTIONS SECTION
         <div class="row">
             <div class="col-md-12 text-center">
                 <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Our Solutions</h2>
-                    </div>
                     <h2>One Connected <span style="color: #7a0d7d;">Solution</span></h2>
                     <h3>From the production line to the consumer</h3>
                 </div>
@@ -584,9 +827,6 @@ START CLIENT 2 SECTION
         <div class="row">
             <div class="col-md-12 text-center">
                 <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Don't Just Take Our Word For It</h2>
-                    </div>
                     <h2>Don't Just Take <span style="color: #7a0d7d;">Our Word</span> For It</h2>
                     <h3>Trusted By Brands & Governments</h3>
                 </div>
@@ -660,5 +900,7 @@ START CLIENT 2 SECTION
 <!-- =========================
 END CLIENT 2 SECTION
 ============================== -->
+
+</div>{{-- /.ab --}}
 
 @endsection

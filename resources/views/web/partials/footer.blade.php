@@ -6,7 +6,7 @@
 <!--Footer-->
 <style>
   .newsletter-section {
-    background: #222222;
+    background: #e9e9e9; /* FOOTER BACKGROUND: newsletter part (keep the same as the links part below) */
     padding: 40px 0;
   }
 
@@ -21,14 +21,14 @@
   .newsletter-wrapper h2 {
     font-size: 28px;
     font-weight: bold;
-    color: #ffffff;
+    color: #14130f;
     margin-bottom: 10px;
     font-family: 'Raleway', sans-serif;
   }
 
   .newsletter-wrapper p {
     font-size: 15px;
-    color: rgba(255, 255, 255, 0.8);
+    color: #4a4a4a;
     margin-bottom: 0;
     font-family: 'Raleway', sans-serif;
   }
@@ -43,18 +43,18 @@
   .newsletter-input {
     width: 100%;
     height: 60px;
-    border: none;
+    border: 1px solid #c9c9c9;
     border-radius: 0;
     padding: 0 60px 0 25px;
     font-size: 15px;
-    color: #777;
-    background: #f3f3f3;
+    color: #343434;
+    background: #ffffff;
     outline: none;
     box-shadow: none;
   }
 
   .newsletter-input::placeholder {
-    color: #999;
+    color: #767676;
   }
 
   .newsletter-btn {
@@ -65,9 +65,9 @@
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    border: 2px solid #cfcfcf;
+    border: 2px solid #7a0d7d;
     background: transparent;
-    color: #999;
+    color: #7a0d7d;
     font-size: 15px;
     transition: all 0.3s ease;
   }
@@ -84,8 +84,8 @@
 
   /* ---------- Footer quick links: Home | About | Blogs | Get In Touch ---------- */
   .footer-links-section {
-    background: #222222;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: #e9e9e9; /* FOOTER BACKGROUND: links part */
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
     padding: 22px 0;
   }
 
@@ -113,7 +113,7 @@
     font-weight: 700;
     letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.85);
+    color: #14130f;
     text-decoration: none;
     transition: color 0.3s ease;
   }
@@ -131,7 +131,7 @@
   }
 
   .footer-links a:hover {
-    color: #fff;
+    color: #7a0d7d;
   }
 
   .footer-links a:hover:after {

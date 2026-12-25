@@ -1,6 +1,7 @@
 @extends('web.layouts.app')
 @section('content')
 
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
     *,
     *::before,
@@ -8,17 +9,6 @@
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-    }
-
-    .feature-2-right {
-        position: absolute;
-        left: 40%;
-        top: 0;
-        height: 100%;
-        width: 60%;
-        background: url('/dist/images/elite4_section.webp') no-repeat center center !important;
-        background-size: cover !important;
-        box-shadow: -8px 0px 8px rgba(0, 0, 0, 0.1);
     }
 
     :root {
@@ -1653,48 +1643,207 @@
     }
 
     @media (max-width: 767px) {
-
-        .feature-2-right {
-            position: relative !important;
-            display: block !important;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100% !important;
-            height: 300px !important;
-            margin: 40px 0 !important;
-
-            background-image: url('/dist/images/elite4_mobile.png') !important;
-            background-position: center center !important;
-            background-repeat: no-repeat !important;
-            background-size: contain !important;
-
-            z-index: 1;
-        }
-    }
-
-    @media (max-width: 767px) {
         .aboout-2-head-area {
             background-image: url('/dist/images/elite4_mobile_banner.webp');
             background-position: top center;
             background-size: cover;
-            height: 100svh;
-            /* svh = small viewport height, best for mobile */
         }
+    }
+
+    /* =====================================================================
+       BANNER: same design as the Hyperloop and Razor6 page banners
+       ===================================================================== */
+    #ind26-hero {
+        position: relative;
+        width: 100%;
+        min-height: 95vh; /* BANNER HEIGHT: 95% of the screen */
+        display: flex;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #000;
+        /* clips the fixed image to this section, so the next one slides over it */
+        -webkit-clip-path: inset(0);
+        clip-path: inset(0);
+    }
+
+    /* FIXED IMAGE. The picture itself comes from the class aboout-2-head-area
+       (theme CSS on desktop, the mobile rule above on phones) */
+    #ind26-hero .ind26-bg {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100lvh !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 0;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-bg::before,
+    #ind26-hero .ind26-bg::after {
+        display: none !important;
+    }
+
+    /* BLACK FILM over the image: .1 = 10% (raise to darken) */
+    #ind26-hero .ind26-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0, 0, 0, .1);
+        pointer-events: none;
+    }
+
+    #ind26-hero .ind26-inner {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    #ind26-hero .ind26-card {
+        position: relative;
+        width: 100%;
+        max-width: 1130px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* frosted whitish panel behind the text */
+    #ind26-hero .ind26-textbox {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 34px 44px 36px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .62); /* CARD COLOUR: lower .62 = more see-through, higher = whiter */
+        border: 1px solid rgba(255, 255, 255, .45);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    body:not(#_) #ind26-hero * {
+        font-family: 'Raleway', sans-serif !important;
+        font-style: normal !important;
+        font-variant-numeric: lining-nums;
+    }
+
+    body:not(#_) #ind26-hero .ind26-eyebrow {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        line-height: 1.8 !important;
+        letter-spacing: .16em !important;
+        text-transform: uppercase !important;
+        color: #343434 !important;
+        margin: 0 0 22px !important;
+    }
+
+    body:not(#_) #ind26-hero .ind26-title {
+        font-size: 44px !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #14130f !important;
+        margin: 0 0 26px !important;
+        padding: 0 !important;
+    }
+
+    body:not(#_) #ind26-hero .ind26-title span {
+        font: inherit !important;
+        color: #7a0d7d !important;
+    }
+
+    body:not(#_) #ind26-hero .ind26-text {
+        font-size: 17px !important;
+        font-weight: 500 !important;
+        line-height: 1.7 !important;
+        letter-spacing: 0 !important;
+        color: #343434 !important;
+        max-width: 900px;
+        margin: 0 auto !important;
+    }
+
+    #ind26-hero .ind26-btns {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        margin-top: 28px;
+    }
+
+    body:not(#_) #ind26-hero .ind26-btn {
+        display: block;
+        height: 52px;
+        line-height: 48px !important;
+        padding: 0 40px;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: .06em !important;
+        text-transform: uppercase !important;
+        text-decoration: none;
+        white-space: nowrap;
+        border: 2px solid #7a0d7d;
+        background: transparent;
+        color: #7a0d7d;
+        transition: all .2s ease;
+    }
+
+    body:not(#_) #ind26-hero .ind26-btn-dark {
+        background: #7a0d7d;
+        border-color: #7a0d7d;
+        color: #fff;
+    }
+
+    body:not(#_) #ind26-hero .ind26-btn:hover {
+        background: #14130f;
+        border-color: #14130f;
+        color: #fff;
+    }
+
+    #ind26-hero .ind26-in {
+        animation: ind26Rise .8s ease both;
+    }
+
+    @keyframes ind26Rise {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #ind26-hero .ind26-in { animation: none; }
+    }
+
+    @media (max-width: 991px) {
+        #ind26-hero .ind26-textbox { padding: 28px 30px 26px; }
+        body:not(#_) #ind26-hero .ind26-title { font-size: 36px !important; }
     }
 
     @media (max-width: 767px) {
-        .page-title-area.aboout-2-head-area {
-            display: flex;
-            align-items: flex-end;
-            /* pushes content to bottom */
-            justify-content: center;
-            padding-bottom: 50px;
-        }
-
-        .about-head-content {
-            padding: 15px 20px;
-        }
+        /* PHONE POSITION: flex-end = near the bottom, so more of the machine shows; center = same as desktop */
+        #ind26-hero .ind26-inner { align-items: flex-end; }
+        #ind26-hero .ind26-card { padding: 10px 0; }
+        #ind26-hero .ind26-textbox { padding: 22px 18px; }
+        body:not(#_) #ind26-hero .ind26-eyebrow { margin-bottom: 14px !important; }
+        body:not(#_) #ind26-hero .ind26-title { font-size: 28px !important; margin-bottom: 18px !important; }
+        body:not(#_) #ind26-hero .ind26-text { font-size: 15px !important; }
+        #ind26-hero .ind26-text br { display: none; }
+        #ind26-hero .ind26-btns { flex-direction: column; gap: 12px; margin-top: 22px; }
+        body:not(#_) #ind26-hero .ind26-btn { padding: 0 24px; }
     }
+
     /* ── GET IN TOUCH (unique class names so theme CSS can't interfere) ── */
     .rz-contact {
         background: #fff;
@@ -1820,7 +1969,291 @@
             padding: 50px 20px !important;
         }
     }
+
+    /* =====================================================================
+       SECTION HEADERS: one style for every section heading and subheading
+       ===================================================================== */
+    body:not(#_) .ts-head {
+        max-width: 820px;
+        margin: 0 auto 40px !important;
+        padding: 0;
+        text-align: center;
+    }
+
+    body:not(#_) .ts-head h2,
+    body:not(#_) .rz-contact-title,
+    body:not(#_) .product_demo h2 {
+        font-family: 'Raleway', sans-serif !important;
+        font-size: 30px !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #14130f !important;
+        font-variant-numeric: lining-nums;
+    }
+
+    body:not(#_) .ts-head h2 {
+        margin: 0 0 14px !important;
+        padding: 0 !important;
+    }
+
+    body:not(#_) .ts-head h2 span {
+        font: inherit !important;
+        color: #7a0d7d !important;
+    }
+
+    body:not(#_) .ts-head .ts-sub,
+    body:not(#_) .ts-head .ts-note {
+        font-family: 'Raleway', sans-serif !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        font-variant-numeric: lining-nums;
+        margin: 0 !important;
+        padding: 0;
+    }
+
+    body:not(#_) .ts-head .ts-sub {
+        font-size: 17px !important;
+        font-weight: 600 !important;
+        line-height: 1.6 !important;
+        color: #343434 !important;
+    }
+
+    body:not(#_) .ts-head .ts-note {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        color: #5c5a52 !important;
+    }
+
+    body:not(#_) .ts-head .ts-sub + .ts-note { margin-top: 8px !important; }
+
+    /* space above the headers that sit directly at the top of a section */
+    .solution-area > .container:first-of-type { padding-top: 80px; }
+    #different { padding-top: 80px; }
+    #ancillary { padding-top: 50px; }
+    #different .tech-grid, #different .env-grid { margin-top: 0; }
+
+    /* ── BUILT FOR SPEED / SUITED BEST FOR ── */
+    .sb-section {
+        padding: 80px 24px !important;
+        background: #f5f5f5;
+        overflow: hidden;
+    }
+
+    /* SIZE OF THE LIST + IMAGE: lower max-width and height to make both smaller */
+    .sb-panel {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 24px;
+        max-width: 960px;
+        height: 400px;
+        margin: 0 auto;
+    }
+
+    .sb-list,
+    .sb-photo {
+        min-width: 0;
+        min-height: 0;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .sb-list {
+        display: flex;
+        flex-direction: column;
+        padding: 22px 24px 14px;
+    }
+
+    body:not(#_) .sb-list h3 {
+        font-family: 'Raleway', sans-serif !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        line-height: 1.4 !important;
+        text-transform: none !important;
+        color: #7a0d7d !important;
+        margin: 0 0 8px !important;
+    }
+
+    .sb-list ul {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    body:not(#_) .sb-list li {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 40px;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid #eee;
+        font-family: 'Raleway', sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1.4 !important;
+        color: #343434 !important;
+    }
+
+    .sb-icon {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #f3e8f4;
+    }
+
+    body:not(#_) .sb-icon i {
+        font-size: 16px !important;
+        line-height: 1 !important;
+        color: #7a0d7d !important;
+    }
+
+    .sb-photo img {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    @media (max-width: 991px) {
+        .sb-panel { grid-template-columns: 290px 1fr; height: 380px; }
+        .sb-list { padding: 20px 18px 12px; }
+    }
+
+    @media (max-width: 767px) {
+        body:not(#_) .ts-head { margin-bottom: 30px !important; }
+        body:not(#_) .ts-head h2,
+        body:not(#_) .rz-contact-title,
+        body:not(#_) .product_demo h2 { font-size: 24px !important; }
+        body:not(#_) .ts-head .ts-sub { font-size: 15px !important; }
+        .solution-area > .container:first-of-type,
+        #different { padding-top: 50px; }
+        #ancillary { padding-top: 20px; }
+        .sb-section { padding: 50px 20px !important; }
+        .sb-panel { grid-template-columns: 1fr; height: auto; gap: 18px; }
+        .sb-photo { order: -1; height: 230px; }
+        .sb-photo picture { display: block; height: 100%; }
+        .sb-photo img { object-fit: contain; }
+    }
+
+    /* tablets: one table / card per row, so nothing runs off the screen */
+    @media (max-width: 960px) {
+        .tech-grid,
+        .env-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================================
+       PAGE LAYOUT: same as the Industries, Cloud and Enterprise pages.
+       Change these values to restyle the whole page.
+       ===================================================================== */
+    .hl {
+        --section-space: 110px; /* SECTION SPACING: top and bottom space of every section */
+        --radius: 8px;          /* CORNERS: cards, images, tables and buttons */
+        --h2: 28px;             /* SECTION HEADING SIZE */
+        --h3: 20px;             /* card titles */
+        --card-text: 15px;
+    }
+    body:not(#_) .hl *:not(i) { font-family: 'Raleway', sans-serif !important; font-variant-numeric: lining-nums; }
+
+    /* headings */
+    body:not(#_):not(#__) .hl :is(.ts-head h2, .rz-contact-title, .product_demo h2) {
+        font-size: var(--h2) !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        color: var(--ts-heading, #14130f) !important;
+    }
+    /* SUBHEADINGS: the lines and text under each section heading */
+    body:not(#_):not(#__) .hl :is(.ts-sub, .ts-note, .rz-contact-body, .product_demo p) {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        letter-spacing: 0 !important;
+        color: #616161 !important;
+    }
+    /* card titles and card text */
+    body:not(#_):not(#__) .hl :is(.solution-single-content h2, .env-title, .sb-list h3) {
+        font-size: var(--h3) !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+    body:not(#_):not(#__) .hl :is(.solution-single-content p, .env-body) {
+        font-size: var(--card-text) !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+    }
+    body:not(#_) .hl .env-value { font-weight: 700 !important; }
+
+    /* equal space above and below every section */
+    body:not(#_) .hl .solution-area { margin: 0 !important; padding: var(--section-space) 0 0 !important; }
+    body:not(#_) .hl .solution-area > .container:first-of-type { padding-top: 0 !important; }
+    body:not(#_) .hl .solution-content { margin: 0 !important; padding: 0 0 var(--section-space) !important; }
+    body:not(#_) .hl :is(#different, #ancillary, .sb-section, .rz-contact, .product_demo) {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: var(--section-space) !important;
+        padding-bottom: var(--section-space) !important;
+    }
+    body:not(#_) .hl .product_demo { min-height: 0; }
+    body:not(#_) .hl #ancillary > .reveal:first-child { padding: 0 !important; }
+    body:not(#_):not(#__) .hl .ts-head { margin-bottom: 30px !important; } /* GAP between a heading and the cards below it */
+    .hl .rz-contact-list li:last-child { margin-bottom: 0; }
+
+    /* keeps the six solution cards in even rows */
+    @media (min-width: 768px) {
+        .hl .solution-content .row:first-child { display: flex; flex-wrap: wrap; }
+        .hl .solution-content .row:first-child::before,
+        .hl .solution-content .row:first-child::after { display: none; }
+    }
+
+    /* no borders on the cards */
+    .hl :is(.env-card, .sb-list, .sb-photo, .ancillary-item, .specs-table) {
+        border: 0;
+        border-radius: var(--radius);
+    }
+    .hl .env-card { background: #fff; }
+    .hl .env-card:hover { background: #e9d6ea; }
+    .hl .specs-table { overflow: hidden; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+    .hl .rz-contact-photo { border-radius: var(--radius); }
+
+    /* banner card and buttons */
+    .hl #ind26-hero .ind26-textbox { border: 0; border-radius: var(--radius); }
+    body:not(#_) .hl #ind26-hero .ind26-btn { border-radius: var(--radius); }
+    body:not(#_) .hl .product_demo .enterprise-btn {
+        border-radius: var(--radius);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 767px) {
+        .hl { --h3: 18px; }
+        body:not(#_) .hl #ind26-hero .ind26-title { font-size: 30px !important; }
+        body:not(#_) .hl #ind26-hero .ind26-text { font-size: 16px !important; }
+    }
+    @media (max-width: 480px) {
+        .hl { --card-text: 14px; }
+        body:not(#_) .hl #ind26-hero .ind26-title { font-size: 26px !important; }
+    }
 </style>
+
+<div class="hl">
 
 <!-- <div class="rev_slider_wrapper">
     <div id="slider1" class="rev_slider" data-version="5.0">
@@ -2001,19 +2434,27 @@
     </div>
 </div> -->
 
-<section class="page-title-area2 aboout-2-head-area">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="about-head-content">
-                    <h2>Elite4</h2>
-                    <p>We help configure and deploy Elite4, tailored to your production needs</p>
-                    <div class="rev-slider-btn text-center" style="margin-top: 20px;">
-                        <a href="#">Watch in Action</a>
-                        <a href="{{ asset('Brochure/Brochure creation - Elite 4.pdf') }}" download>
-                            Download Brochure
-                        </a>
-                    </div>
+{{-- BANNER (same design as the Hyperloop page) --}}
+<section id="ind26-hero">
+    <div class="ind26-bg page-title-area2 aboout-2-head-area"></div>
+    <div class="ind26-veil"></div>
+
+    <div class="ind26-inner">
+        <div class="ind26-card">
+            <div class="ind26-textbox ind26-in" style="animation-delay:.2s">
+                <p class="ind26-eyebrow ind26-in" style="animation-delay:.2s">Print. Track. Trace. Authenticate.</p>
+
+                <h1 class="ind26-title ind26-in" style="animation-delay:.4s">
+                    Elite4 <span>Multicolor Inkjet System</span>
+                </h1>
+
+                <p class="ind26-text ind26-in" style="animation-delay:.6s">
+                    We help configure and deploy Elite4, tailored to your production needs.
+                </p>
+
+                <div class="ind26-btns ind26-in" style="animation-delay:.8s">
+                    <a class="ind26-btn ind26-btn-dark" href="#">Watch in Action</a>
+                    <a class="ind26-btn" href="{{ asset('Brochure/Brochure creation - Elite 4.pdf') }}" download>Download Brochure</a>
                 </div>
             </div>
         </div>
@@ -2025,12 +2466,9 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 text-center">
-                <div class="main-title wow zoomIn">
-                    <div class="main-shadow-heading">
-                        <h2>Core <span>Solution</span></h2>
-                    </div>
-                    <h2>Core<span style="color:#7a0d7d"> Solutions</span></h2>
-                    <h3>Four integrated capabilities built for demanding multicolor production environments — from variable data and code verification to high-speed CMYK inkjet output.</h3>
+                <div class="ts-head wow fadeInUp">
+                    <h2>Core <span>Solutions</span></h2>
+                    <p class="ts-sub">Four integrated capabilities built for demanding multicolor production environments — from variable data and code verification to high-speed CMYK inkjet output.</p>
                 </div>
             </div>
         </div>
@@ -2102,12 +2540,9 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12 text-center">
-                    <div class="main-title wow zoomIn">
-                        <div class="main-shadow-heading">
-                            <h2>Technical Specifications</h2>
-                        </div>
-                        <h2>Technical <span style="color:#7a0d7d">Specifications</span></h2>
-                        <h3>Industrial piezoelectric printheads with CMYK UV &amp; aqueous inks for high-speed multicolor output at up to 1200 DPI.</h3>
+                    <div class="ts-head wow fadeInUp">
+                        <h2>Technical <span>Specifications</span></h2>
+                        <p class="ts-sub">Industrial piezoelectric printheads with CMYK UV &amp; aqueous inks for high-speed multicolor output at up to 1200 DPI.</p>
                     </div>
                 </div>
             </div>
@@ -2249,73 +2684,44 @@
 </div>
 </section>
 
-<section class="feature-area feature-2-area" style="background-color: #f5f5f5;">
-    <div class="feature-heading-area  wow zoomIn">
-        <div class="container" style="background-color: #f5f5f5; margin-top:80px">
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="feature-heading-left ">
-                        <h2 style="color: #7a0d7d; font-weight: bold">Built for speed &amp; multicolor precision</h2>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="feature-heading-right">
-                        <p>The Elite4 is engineered to deliver exceptional multicolor throughput at up to 60 m/min without sacrificing print quality — even in high-demand continuous production environments running CMYK UV or aqueous inks.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- ── BUILT FOR SPEED / SUITED BEST FOR ── -->
+<section class="sb-section">
+    <div class="ts-head wow fadeInUp">
+        <h2>Built for Speed &amp; <span>Multicolor Precision</span></h2>
+        <p class="ts-note">The Elite4 is engineered to deliver exceptional multicolor throughput at up to 60 m/min without sacrificing print quality — even in high-demand continuous production environments running CMYK UV or aqueous inks.</p>
     </div>
-    <div class="feature-2-area">
-        <div class="feature-2-right wow fadeInRight"></div>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
 
-                    <!-- Nav tabs -->
-                    <ul class="feature-2-left wow fadeInDown">
-                        <li>
-                            <h2><span></span>Suited Best For :</h2>
-                        </li>
-                        <li>
-                            <h3><span><i class="icon icon-Shield"></i></span>Paper &amp; Coated</h3>
+    <div class="sb-panel">
+        <!-- LEFT: list -->
+        <div class="sb-list wow fadeInLeft">
+            <h3>Suited Best For</h3>
+            <ul>
+                <li><span class="sb-icon"><i class="icon icon-Shield"></i></span>Paper &amp; Coated</li>
+                <li><span class="sb-icon"><i class="icon icon-ClipboardChart"></i></span>Plastics &amp; PVC</li>
+                <li><span class="sb-icon"><i class="icon icon-FileBox"></i></span>Cartons</li>
+                <li><span class="sb-icon"><i class="icon icon-Layers"></i></span>Blister Packs</li>
+                <li><span class="sb-icon"><i class="icon icon-Heart"></i></span>Pharma &amp; Healthcare Packaging</li>
+                <li><span class="sb-icon"><i class="icon icon-Key"></i></span>Secure Substrates</li>
+                <li><span class="sb-icon"><i class="icon icon-Tag"></i></span>Labels &amp; Flexible Packaging</li>
+            </ul>
+        </div>
 
-                        </li>
-                        <li>
-                            <h3 href="#"><span><i class="icon icon-ClipboardChart"></i></span>Plastics &amp; PVC</h3>
-                        </li>
-                        <li>
-                            <h3 href="#"><span><i class="icon icon-FileBox"></i></span>Cartons</h3>
-                        </li>
-                        <li>
-                            <h3 href="#"><span><i class="icon icon-Layers"></i></span>Blister Packs</h3>
-                        </li>
-                        <li>
-                            <h3 href="#"><span><i class="icon icon-Heart"></i></span>Pharma &amp; Healthcare Packaging</h3>
-                        </li>
-                        <li>
-                            <h3 href="#"><span><i class="icon icon-Key"></i></span>Secure Substrates</h3>
-                        </li>
-                        <li>
-                            <h3 href="#"><span><i class="icon icon-Tag"></i></span>Labels &amp; Flexible Packaging</h3>
-                        </li>
-                    </ul>
-
-                </div>
-            </div>
+        <!-- RIGHT: image -->
+        <div class="sb-photo wow fadeInRight">
+            <picture>
+                <source media="(max-width: 767px)" srcset="{{ asset('dist/images/elite4_mobile.png') }}">
+                <img src="{{ asset('dist/images/elite4_new.webp') }}" alt="Elite4 multicolor inkjet printing system">
+            </picture>
         </div>
     </div>
 </section>
 
 <section id="ancillary">
     <div class="reveal" style="text-align:center; padding: 30px">
-        <div class="main-title wow zoomIn">
-            <div class="main-shadow-heading">
-                <h2>Ancillary <span>Equipment</span></h2>
-            </div>
-            <h2>Ancillary<span style="color:#7a0d7d"> Equipment</span></h2>
-            <h3 class="section-heading">Complete your <span class="highlight">production line</span></h3>
-            <p class="section-sub">Ancillary equipment available at additional cost — configure the exact system your production environment demands.</p>
+        <div class="ts-head wow fadeInUp">
+            <h2>Ancillary <span>Equipment</span></h2>
+            <p class="ts-sub">Complete your production line</p>
+            <p class="ts-note">Ancillary equipment available at additional cost — configure the exact system your production environment demands.</p>
         </div>
     </div>
 
@@ -2426,12 +2832,9 @@
 <section id="different" style="background-color: #f5f5f5;color:#222222;">
     <div class="different_section" style="align-items: center;">
         <div class="section-wave" style="align-items: center;">
-            <div class="main-title wow zoomIn">
-                <div class="main-shadow-heading">
-                    <h2>Working Environment</h2>
-                </div>
-                <h2>Working <span style="color:#7a0d7d">Environment</span></h2>
-                <h3>Optimised for <span class="highlight">consistent performance</span></h3>
+            <div class="ts-head wow fadeInUp">
+                <h2>Working <span>Environment</span></h2>
+                <p class="ts-sub">Optimised for consistent performance</p>
             </div>
         </div>
     </div>
@@ -2475,7 +2878,7 @@
 
         <!-- LEFT: image -->
         <div class="rz-contact-photo reveal">
-            <img src="{{ asset('dist/images/elite4_meeting.jpg') }}" alt="Man and woman working together" />
+            <img src="{{ asset('dist/images/elite2_sm.webp') }}" alt="Man and woman working together" />
         </div>
 
         <!-- RIGHT: text -->
@@ -2525,6 +2928,7 @@
         </div>
     </div>
 </div>
+</div>{{-- /.hl --}}
 
 @section('script')
 

@@ -1,6 +1,6 @@
 {{-- =====================================================================
      HOME BANNER  (resources/views/web/partials/home/banner.blade.php)
-     Full-width background video with a frosted card on top.
+     Full-width background video (100% of the screen) with a soft white card on top.
      Content taken from the earlier carousel hero (slide 1).
      All classes use the bn26- prefix and are scoped to #bn26-banner.
      ===================================================================== --}}
@@ -13,10 +13,10 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
   #bn26-banner {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    /* shows the full video frame; min-height keeps room for the card, max-height caps very wide screens */
-    min-height: 700px;
-    max-height: 1000px;
+    display: flex;
+    /* BANNER HEIGHT: 100vh = full screen. It only grows taller if the card would not fit. */
+    min-height: 100vh;
+    min-height: 100svh; /* phones: the visible screen, without the address bar */
     overflow: hidden;
     /* plain black behind the video, so no image shows through it */
     background: #000;
@@ -40,32 +40,32 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     top: 0;
     left: 0;
     width: 100%;
-    /* at least the screen height, and at least the banner height (same limits as the banner) */
-    height: max(100vh, clamp(700px, 56.25vw, 1000px));
+    height: 100vh;
+    height: 100lvh;
     object-fit: cover;
     object-position: center;
     opacity: 1;
     pointer-events: none;
   }
 
-  /* DARK FILM over the video: flat 30% black.
-     Change .3 to make it darker (e.g. .4) or lighter (e.g. .2). */
+  /* BLACK FILM over the video: .1 = 10% (raise to darken) */
   #bn26-banner .bn26-veil {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: rgba(0, 0, 0, .3);
+    background: rgba(0, 0, 0, .1);
     pointer-events: none;
   }
 
   #bn26-banner .bn26-inner {
     position: relative;
     z-index: 2;
-    height: 100%;
+    flex: 1;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 30px 15px;
+    padding: 110px 15px 30px; /* top space keeps the card clear of the menu */
   }
 
   /* CARD: invisible layout box (no background), so the video stays fully visible around the text */
@@ -77,26 +77,24 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     text-align: center;
   }
 
-  /* TEXT BOX: the dark frosted panel sits only behind the text and shrinks to fit it.
-     OPACITY: .6 = 60% black. Raise toward .75 for an even darker panel, lower toward .4 for lighter. */
+  /* TEXT BOX: soft white see-through card with the text and buttons */
   #bn26-banner .bn26-textbox {
     width: fit-content;
     max-width: 100%;
-    margin: 0 auto 36px; /* space above the buttons */
-    padding: 34px 44px 32px;
+    margin: 0 auto;
+    padding: 34px 44px 36px;
     border-radius: 16px;
-    background: rgba(0, 0, 0, .6);
-    border: 1px solid rgba(255, 255, 255, .15);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+    background: rgba(255, 255, 255, .62); /* CARD COLOUR: lower .62 = more see-through, higher = whiter */
+    border: 1px solid rgba(255, 255, 255, .45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
 
   #bn26-banner .bn26-eyebrow {
-    font-family: "Lora", serif;
-    font-style: italic;
-    font-size: 17px;
-    color: rgba(255, 255, 255, .85);
+    font-family: "Raleway", sans-serif;
+    font-size: 13px;
+    color: #343434;
     margin: 0 0 22px; /* space below the top line */
   }
 
@@ -106,22 +104,20 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     line-height: 52px;
     font-weight: 800;
     text-transform: none;
-    color: #fff;
+    color: #14130f;
     margin: 0 0 26px; /* space below the headline */
     padding: 0;
   }
 
-  /* lighter purple so the highlight words stay readable on the dark background */
   #bn26-banner .bn26-title span {
-    color: #e08ee3;
+    color: #7a0d7d;
   }
 
   #bn26-banner .bn26-text {
-    font-family: "Lora", serif;
-    font-style: italic;
+    font-family: "Raleway", sans-serif;
     font-size: 16px;
     line-height: 30px;
-    color: rgba(255, 255, 255, .85);
+    color: #343434;
     max-width: 900px;
     margin: 0 auto;
   }
@@ -230,6 +226,7 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     display: flex;
     gap: 16px; /* space between the two buttons */
     justify-content: center;
+    margin-top: 28px;
   }
 
   #bn26-banner .bn26-btn {
@@ -241,7 +238,8 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     font-weight: 800;
     text-transform: uppercase;
     text-decoration: none;
-    border: 2px solid #fff;
+    white-space: nowrap;
+    border: 2px solid #7a0d7d;
     transition: all .2s ease;
   }
 
@@ -253,13 +251,13 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
 
   #bn26-banner .bn26-btn-light {
     background: transparent;
-    color: #fff;
+    color: #7a0d7d;
   }
 
   #bn26-banner .bn26-btn:hover {
-    background: #fff;
-    border-color: #fff;
-    color: #7a0d7d;
+    background: #14130f;
+    border-color: #14130f;
+    color: #fff;
   }
 
   /* ---------- Pills ---------- */
@@ -356,9 +354,9 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     padding: 16px 18px 18px;
     border-radius: 14px;
     text-align: left;
-    background: rgba(0, 0, 0, .6);
-    border: 1px solid rgba(255, 255, 255, .15);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    background: rgba(255, 255, 255, .85); /* SMALL CARD COLOUR: whiter than the main card, because it also passes over page text */
+    border: 1px solid rgba(255, 255, 255, .6);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     animation: bn26Rise .8s ease both;
@@ -375,7 +373,7 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
 
   #bn26-banner .bn26-contact:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 38px rgba(0, 0, 0, .45);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .3);
   }
 
   #bn26-banner .bn26-contact-tag {
@@ -388,15 +386,15 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: #fff;
+    color: #14130f;
   }
 
   #bn26-banner .bn26-contact-tag i {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #5df2a0;
-    box-shadow: 0 0 0 0 rgba(93, 242, 160, .6);
+    background: #1fae62;
+    box-shadow: 0 0 0 0 rgba(31, 174, 98, .6);
     animation: bn26Pulse 2s ease-out infinite;
   }
 
@@ -406,16 +404,16 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     font-size: 13.5px;
     font-weight: 500;
     line-height: 21px;
-    color: #fff;
+    color: #343434;
   }
 
-  /* "Presenting Elite 4": white label, purple product name */
+  /* "Presenting Elite 4": purple label, purple product name */
   #bn26-banner .bn26-promo-present {
     margin: 0 0 8px;
     font-family: "Raleway", sans-serif;
   }
 
-  /* label pill: purple-tinted capsule with a barcode icon and a soft light sweep */
+  /* label pill: purple capsule with a barcode icon and a soft light sweep */
   #bn26-banner .bn26-promo-present small {
     position: relative;
     display: inline-flex;
@@ -424,9 +422,8 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     margin: 0 0 6px;
     padding: 3px 9px 3px 7px;
     border-radius: 20px;
-    border: 1px solid rgba(224, 142, 227, .4);
-    background: linear-gradient(135deg, rgba(143, 26, 146, .35), rgba(122, 13, 125, .15));
-    box-shadow: 0 2px 8px rgba(122, 13, 125, .25), inset 0 1px 0 rgba(255, 255, 255, .12);
+    border: 1px solid #7a0d7d;
+    background: #7a0d7d;
     overflow: hidden;
     font-size: 9px;
     font-weight: 700;
@@ -441,7 +438,7 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     width: 10px;
     height: 10px;
     fill: none;
-    stroke: #e08ee3;
+    stroke: #fff;
     stroke-width: 2.2;
     stroke-linecap: round;
   }
@@ -473,7 +470,7 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     font-size: 28px;
     font-weight: 800;
     line-height: 1.15;
-    color: #e08ee3;
+    color: #7a0d7d;
   }
 
   #bn26-banner .bn26-contact-btn {
@@ -495,14 +492,14 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
   }
 
   #bn26-banner .bn26-contact-btn:hover {
-    background: #fff;
-    border-color: #fff;
-    color: #7a0d7d;
+    background: #14130f;
+    border-color: #14130f;
+    color: #fff;
   }
 
   @keyframes bn26Pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(93, 242, 160, .6); }
-    100% { box-shadow: 0 0 0 9px rgba(93, 242, 160, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(31, 174, 98, .6); }
+    100% { box-shadow: 0 0 0 9px rgba(31, 174, 98, 0); }
   }
 
   @media (max-width: 767px) {
@@ -578,27 +575,27 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
 
   @media (max-width: 767px) {
     #bn26-banner {
-      aspect-ratio: auto;
-      min-height: 600px;
+      min-height: 100svh;
     }
 
-    #bn26-banner .bn26-video {
-      height: max(100lvh, 600px);
+    /* PHONE POSITION: the card sits near the bottom, below the "At a glance" card */
+    #bn26-banner .bn26-inner {
+      align-items: flex-end;
+      padding: 302px 12px 12px;
     }
 
     #bn26-banner .bn26-card {
-      padding: 10px 0;
+      padding: 0;
     }
 
     #bn26-banner .bn26-textbox {
-      padding: 22px 18px 20px;
-      margin-bottom: 24px;
+      padding: 18px 16px;
     }
 
     #bn26-banner .bn26-title {
       font-size: 22px;
       line-height: 32px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     #bn26-banner .bn26-title br,
@@ -612,8 +609,7 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     }
 
     #bn26-banner .bn26-eyebrow {
-      font-size: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     /* phones: hide the workflow cards and pills, as in the old banner */
@@ -624,14 +620,75 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
 
     #bn26-banner .bn26-btns {
       flex-direction: column;
-    }
-
-    #bn26-banner .bn26-btns {
-      gap: 12px;
+      gap: 10px;
+      margin-top: 18px;
     }
 
     #bn26-banner .bn26-btn {
-      padding: 0 24px;
+      height: 48px;
+      line-height: 44px;
+      padding: 0 16px;
+    }
+  }
+
+  /* ---------- Keeps the main card clear of the "At a glance" card on the right ---------- */
+  /* short phones: the small card drops its sentence, so both cards fit */
+  @media (max-width: 767px) and (max-height: 760px) {
+    #bn26-banner .bn26-contact p {
+      display: none;
+    }
+
+    #bn26-banner .bn26-inner {
+      padding-top: 236px;
+    }
+  }
+
+  /* laptops: a narrower card, still centred */
+  @media (min-width: 1200px) and (max-width: 1679px) {
+    #bn26-banner .bn26-card {
+      max-width: calc(100vw - 600px);
+      padding: 0;
+    }
+
+    #bn26-banner .bn26-textbox {
+      padding: 30px 32px 32px;
+    }
+
+    #bn26-banner .bn26-title br,
+    #bn26-banner .bn26-text br {
+      display: none;
+    }
+
+    #bn26-banner .bn26-title {
+      text-wrap: balance;
+    }
+
+    #bn26-banner .bn26-btn {
+      padding: 0 28px;
+    }
+  }
+
+  /* small laptops and landscape tablets: centred in the space left of it */
+  @media (min-width: 992px) and (max-width: 1199px) {
+    #bn26-banner .bn26-inner {
+      padding-right: 290px;
+    }
+
+    #bn26-banner .bn26-title br,
+    #bn26-banner .bn26-text br {
+      display: none;
+    }
+
+    #bn26-banner .bn26-btn {
+      padding: 0 20px;
+    }
+  }
+
+  /* tablets: below it */
+  @media (min-width: 768px) and (max-width: 991px) {
+    #bn26-banner .bn26-inner {
+      align-items: flex-end;
+      padding-top: 360px;
     }
   }
 </style>
@@ -665,12 +722,12 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
       <!-- <div class="bn26-badge bn26-badge-tr">Print &bull; Verify &bull; Track</div>
       <div class="bn26-badge bn26-badge-bl">Physical + Digital Security</div> -->
 
-      {{-- Text part: only this area gets the dark panel --}}
+      {{-- Soft white card: text and buttons --}}
       <div class="bn26-textbox bn26-in" style="animation-delay:.2s">
       <p class="bn26-eyebrow bn26-in" style="animation-delay:.2s">Secure identification. Connected supply chains.</p>
 
       <h1 class="bn26-title bn26-in" style="animation-delay:.4s">
-        Intelligent <span>Product Security</span>, Industrial Printing<br>&amp; End-to-End <span>Traceability</span>
+        Intelligent <span>Product Security</span>, Industrial Printing <br>&amp; End-to-End <span>Traceability</span>
       </h1>
 
       <p class="bn26-text bn26-in" style="animation-delay:.6s">
@@ -678,6 +735,12 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
         and supply-chain intelligence, TRACESCI helps organisations strengthen<br>
         product identity and gain greater visibility across operations.
       </p>
+
+      {{-- Buttons --}}
+      <div class="bn26-btns bn26-in" style="animation-delay:1s">
+        <a class="bn26-btn bn26-btn-dark" href="#printing-systems">Explore Our Solutions &rarr;</a>
+        <a class="bn26-btn bn26-btn-light" href="{{ url('/demo-scheduling') }}">Book a Technical Demo</a>
+      </div>
       </div>
 
       {{-- Workflow cards (hidden on phones) --}}
@@ -708,12 +771,6 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
           <span><strong><em>03</em>Trace</strong><small>Follow authorised events</small></span>
         </div>
       </div> -->
-
-      {{-- Buttons --}}
-      <div class="bn26-btns bn26-in" style="animation-delay:1s">
-        <a class="bn26-btn bn26-btn-dark" href="#printing-systems">Explore Our Solutions &rarr;</a>
-        <a class="bn26-btn bn26-btn-light" href="{{ url('/demo-scheduling') }}">Book a Technical Demo</a>
-      </div>
 
       {{-- Pills (hidden on phones) --}}
       <!-- <div class="bn26-pills bn26-in" style="animation-delay:1.2s">
@@ -757,7 +814,6 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     if (!card) return;
 
     var ticking = false;
-    var help = document.getElementById('help26');
 
     // once the entrance animation ends, release it so the fade-out (opacity) can work
     card.addEventListener('animationend', function(e) {
@@ -771,6 +827,8 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
       var top = Math.max(banner.getBoundingClientRect().top + offset, stick);
       card.style.top = top + 'px';
 
+      // looked up here because the section comes later in the page than this script
+      var help = document.getElementById('help26');
       // hide the card once the #help26 section reaches it (and keep it hidden below that)
       if (help) {
         var away = help.getBoundingClientRect().top < top + card.offsetHeight;
@@ -800,14 +858,14 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     letter-spacing:.16em !important;
     text-transform:uppercase !important;
     font-style:normal !important;
-    color:#fff !important;
+    color:#343434 !important;
   }
 
   body:not(#_):not(#__):not(#___) #bn26-banner .bn26-title {
     font-size:var(--ts-h1,44px) !important;
     font-weight:800 !important;
     line-height:1.25 !important;
-    color:#fff !important;
+    color:var(--ts-heading,#14130f) !important;
     letter-spacing:0 !important;
     text-transform:none !important;
     font-style:normal !important;
@@ -815,14 +873,14 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
   }
 
   body:not(#_):not(#__):not(#___) #bn26-banner .bn26-title span {
-    color:#e08ee3 !important;
+    color:var(--ts-accent,#7a0d7d) !important;
   }
 
   body:not(#_):not(#__):not(#___) #bn26-banner .bn26-text {
     font-size:var(--ts-sub,17px) !important;
     font-weight:500 !important;
     line-height:1.7 !important;
-    color:rgba(255,255,255,.85) !important;
+    color:#343434 !important;
     letter-spacing:0 !important;
     text-transform:none !important;
     font-style:normal !important;
@@ -850,7 +908,7 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     font-size:13px !important;
     font-weight:500 !important;
     line-height:1.5 !important;
-    color:#fff !important;
+    color:#343434 !important;
     letter-spacing:0 !important;
     text-transform:none !important;
     font-style:normal !important;
@@ -863,7 +921,7 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     letter-spacing:.16em !important;
     text-transform:uppercase !important;
     font-style:normal !important;
-    color:#fff !important;
+    color:var(--ts-heading,#14130f) !important;
   }
 
   body:not(#_):not(#__):not(#___) #bn26-banner .bn26-promo-present small {
@@ -880,5 +938,33 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     font-weight:800 !important;
     letter-spacing:.06em !important;
     text-transform:uppercase !important;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1679px) {
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-title {
+    font-size:38px !important;
+  }
+  }
+
+  @media (min-width: 992px) and (max-width: 1199px) {
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-title {
+    font-size:34px !important;
+  }
+  }
+
+  @media (max-width: 767px) {
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-eyebrow {
+    font-size:11px !important;
+    letter-spacing:.1em !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-title {
+    font-size:24px !important;
+  }
+
+  body:not(#_):not(#__):not(#___) #bn26-banner .bn26-text {
+    font-size:14px !important;
+    line-height:1.6 !important;
+  }
   }
 </style>

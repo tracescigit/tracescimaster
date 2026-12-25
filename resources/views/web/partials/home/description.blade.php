@@ -153,12 +153,7 @@
 <div class="tsci-problem">
   <div class="tsci-wrap">
 
-    <div class="tsci-eyebrow">Hello, We Are Tracesci</div>
-
     <div class="main-title wow zoomIn">
-      <div class="main-shadow-heading">
-        <h2>One-Stop Solution for Printing, Inspection and <span>Traceability</span></h2>
-      </div>
       <h2 class="tsci-heading">One-Stop Solution for Printing, Inspection and <span>Traceability</span></h2>
     </div>
 
@@ -251,8 +246,8 @@
   }
 
   body:not(#_):not(#__):not(#___) .tsci-problem .tsci-heading {
-    font-size:28px !important;
-    font-weight:800 !important;
+    font-size:28px !important; /* HEADING SIZE */
+    font-weight:700 !important;
     line-height:1.25 !important;
     color:var(--ts-heading,#14130f) !important;
     letter-spacing:0 !important;
@@ -261,11 +256,17 @@
     font-family:var(--ts-font,'Raleway',sans-serif) !important;
   }
 
+  /* "Traceability" in the theme purple */
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-heading span {
+    font:inherit !important;
+    color:#7a0d7d !important;
+  }
+
   body:not(#_):not(#__):not(#___) .tsci-problem .tsci-lead {
-    font-size:var(--ts-sub,17px) !important;
+    font-size:15px !important;
     font-weight:500 !important;
-    line-height:1.7 !important;
-    color:var(--ts-body,#5c5a52) !important;
+    line-height:1.8 !important;
+    color:#616161 !important;
     letter-spacing:0 !important;
     text-transform:none !important;
     font-style:normal !important;
@@ -360,39 +361,22 @@
   }
 </style>
 
-{{-- No gap between the eyebrow and the title; shadow text sits behind the title --}}
+{{-- Heading: no shadow, and only a small gap between the eyebrow and the title --}}
 <style>
   .tsci-problem .tsci-eyebrow {
-    margin: 0 0 4px;
+    margin: 0 0 8px;
   }
 
-  .tsci-problem .main-title {
-    position: relative;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-  }
-
-  .tsci-problem .main-shadow-heading {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
+  body:not(#_):not(#__):not(#___) .tsci-problem .main-title {
     margin: 0 !important;
     padding: 0 !important;
-    z-index: 0;
-    pointer-events: none;
   }
 
-  .tsci-problem .main-shadow-heading h2 {
-    margin: 0 !important;
-    padding: 0 !important;
-    line-height: 1 !important;
-  }
-
-  .tsci-problem .tsci-heading {
+  body:not(#_):not(#__):not(#___) .tsci-problem .tsci-heading {
     position: relative;
-    z-index: 1;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
+    top: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-shadow: none !important;
   }
 </style>
