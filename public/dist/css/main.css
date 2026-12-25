@@ -7983,6 +7983,18 @@ ul.page-breadcrumbs li + li:before {
     background-attachment: fixed;
     background-size: cover;
 }
+.shop-area2 {
+    background: url(../images/cancel.png) no-repeat;
+    background: url(../images/terms.webp);
+    background-attachment: fixed;
+    background-size: cover;
+}
+.shop-area3 {
+    background: url(../images/cancel.png) no-repeat;
+    background: url(../images/privacy.webp);
+    background-attachment: fixed;
+    background-size: cover;
+}
 .add-to-cart-content {
     background-color: #2c2b2b;
     position: absolute;

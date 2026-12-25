@@ -234,7 +234,7 @@
         font-size: 15px !important;
         font-weight: 500 !important;
     }
-    body:not(#_) .ct .contact-submit { margin-bottom: 0 !important; }
+    body:not(#_) .ct .contact-submit { margin-top: 24px !important; margin-bottom: 0 !important; } /* GAP between the captcha and the Submit button */
     body:not(#_) .ct #btn-contact {
         height: 52px;
         padding: 0 40px;

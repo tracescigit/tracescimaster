@@ -391,7 +391,7 @@
 
     {{-- HERO --}}
     <section class="hero">
-        <div class="hero-bg" style="background-image:url('{{ asset('dist/images/banner_enterprise2.webp') }}');"></div>
+        <div class="hero-bg" style="background-image:url('{{ asset('dist/images/enterprise_banner5.webp') }}');"></div>
         <div class="hero-veil"></div>
         <div class="hero-card">
             <div class="hero-box hero-in" style="animation-delay:.2s">
@@ -503,7 +503,7 @@
         <div class="container">
             <div class="split">
             <div class="wow fadeInLeft">
-                <img src="{{ asset('dist/images/enterprise.webp') }}" alt="Enterprise Serialization" class="industry-img">
+                <img src="{{ asset('dist/images/serial3.webp') }}" alt="Enterprise Serialization" class="industry-img">
             </div>
             <div class="wow fadeInRight">
                 <h2>Serialization <span>at Enterprise Scale</span></h2>
@@ -544,7 +544,7 @@
         <div class="container">
             <div class="split">
             <div class="wow fadeInLeft">
-                <img src="{{ asset('dist/images/enterprise_infra.webp') }}" alt="Tracesci Enterprise Infrastructure" class="industry-img">
+                <img src="{{ asset('dist/images/infra.webp') }}" alt="Tracesci Enterprise Infrastructure" class="industry-img">
             </div>
             <div class="wow fadeInRight">
                 <h2>Your Infrastructure. <span>Your Control.</span></h2>

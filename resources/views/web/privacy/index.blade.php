@@ -199,7 +199,7 @@
 
 {{-- BANNER (same design as the other pages) --}}
 <section id="ind26-hero">
-  <div class="ind26-bg page-title-area shop-area"></div>
+  <div class="ind26-bg page-title-area shop-area3"></div>
   <div class="ind26-veil"></div>
 
   <div class="ind26-inner">
