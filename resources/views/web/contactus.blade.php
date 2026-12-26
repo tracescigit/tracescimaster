@@ -175,7 +175,7 @@
        ===================================================================== */
     .ct .pw {
         padding: var(--section-space) 0;
-        background: #c9c9c9; /* SECTION BACKGROUND */
+        background: #e6e6e6; /* SECTION BACKGROUND: a little darker than Get In Touch */
     }
     body:not(#_):not(#__) .ct .pw .riven-heading p { color: #343434 !important; } /* darker text on the grey */
     .ct .pw-cards {
@@ -188,7 +188,8 @@
         text-align: center;
         background: #fff; /* CARD BACKGROUND */
         border-radius: var(--radius);
-        transition: background .3s ease;
+        box-shadow: 0 10px 28px rgba(122, 13, 125, .20); /* CARD SHADOW: brand purple; raise .20 for a stronger shadow */
+        transition: transform .3s ease;
     }
     .ct .pw-card i {
         display: block;
@@ -196,7 +197,6 @@
         font-size: 34px;
         line-height: 1;
         color: #7a0d7d;
-        transition: color .3s ease;
     }
     body:not(#_):not(#__) .ct .pw-card h3 {
         font-size: 20px !important;
@@ -217,8 +217,7 @@
         color: #5c5a52 !important;
         margin: 0 !important;
     }
-    .ct .pw-card:hover { background: #7a0d7d; }
-    body:not(#_):not(#__) .ct .pw .pw-card:hover :is(h3, p, i) { color: #fff !important; }
+    .ct .pw-card:hover { transform: translateY(-6px); } /* HOVER: the card moves up a little */
     .ct .pw-end { margin-top: 36px; text-align: center; }
     body:not(#_):not(#__) .ct .pw .pw-end p { color: #343434 !important; margin: 0 0 22px !important; }
     body:not(#_):not(#__) .ct .pw-btn {
