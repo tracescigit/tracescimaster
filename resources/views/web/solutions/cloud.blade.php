@@ -1096,6 +1096,107 @@
         object-position: center; /* PART SHOWN: center, top or bottom */
     }
 
+    /* IMAGE ZOOM: click a picture to open it full size (same as the Industries page) */
+    .cl .zoomable {
+        cursor: zoom-in;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .cl .zoomable:hover {
+        transform: scale(1.02);
+        box-shadow: 0 16px 48px rgba(122, 13, 125, 0.28) !important;
+    }
+
+    .img-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: rgba(10, 10, 10, 0.88);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .img-modal.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .img-modal-figure {
+        margin: 0;
+        max-width: 100%;
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: scale(.94);
+        transition: transform .3s ease;
+    }
+
+    .img-modal.open .img-modal-figure {
+        transform: scale(1);
+    }
+
+    .img-modal-figure img {
+        display: block;
+        max-width: 92vw;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .img-modal-caption {
+        font-family: 'Raleway', sans-serif;
+        margin-top: 14px;
+        color: #e8e8e8;
+        font-size: 14px;
+        text-align: center;
+        max-width: 760px;
+    }
+
+    .img-modal-close {
+        position: absolute;
+        top: 18px;
+        right: 22px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #000000;
+        font-size: 35px;
+        line-height: 44px;
+        text-align: center;
+        cursor: pointer;
+
+    }
+
+    .img-modal-close:hover {
+        background: #f9f9f9;
+
+    }
+
+    body.img-modal-open {
+        overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .img-modal,
+        .img-modal-figure,
+        .cl .zoomable {
+            transition: none;
+        }
+    }
+
     /* CORNERS */
     body:not(#_) .cl :is(.software-screen-section img, .rt-img, #application .wp-post-image, .pricing-table-content) {
         border-radius: var(--radius) !important;
@@ -1294,7 +1395,7 @@
                 </div>
             </div>
             <div class="col-md-6 wow fadeInRight">
-                <img src="{{ asset('dist/images/analytics.webp') }}" alt="Tracesci Dashboard Screenshot" style="width:100%; height:80%; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
+                <img src="{{ asset('dist/images/analytics.webp') }}" alt="Tracesci Dashboard Screenshot" class="zoomable" style="width:100%; height:80%; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
             </div>
         </div>
     </div>
@@ -1376,7 +1477,7 @@
                 {{-- same size as the Interactive Analytics Dashboard image: the hidden copy of that image sets the size --}}
                 <div class="same-size">
                     <img class="same-size-guide" src="{{ asset('dist/images/analytics.webp') }}" alt="" aria-hidden="true">
-                    <img class="same-size-photo" src="{{ asset('dist/images/serial2.webp') }}" alt="Product Serialization Screenshot" style="border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
+                    <img class="same-size-photo zoomable" src="{{ asset('dist/images/serial2.webp') }}" alt="Product Serialization Screenshot" style="border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
                 </div>
             </div>
             <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
@@ -1441,15 +1542,15 @@
         </div>
         <div class="row rt-cards">
             <div class="col-md-4 wow fadeInLeft">
-                <img src="{{ asset('dist/images/location_tracking.jpg') }}" alt="Live GPS Tracking" class="rt-img">
+                <img src="{{ asset('dist/images/location-tracking.webp') }}" alt="Live GPS Tracking" class="rt-img zoomable">
                 <p class="subhead rt-caption">Point to Point Tracking</p>
             </div>
             <div class="col-md-4 wow fadeInUp">
-                <img src="{{ asset('dist/images/scan_history2.webp') }}" alt="Scan History Timeline" class="rt-img">
+                <img src="{{ asset('dist/images/scan_history4.webp') }}" alt="Scan History Timeline" class="rt-img zoomable">
                 <p class="subhead rt-caption">Full Scan History Timeline</p>
             </div>
             <div class="col-md-4 wow fadeInRight">
-                <img src="{{ asset('dist/images/bbchain2.webp') }}" alt="Blockchain Verification Ledger" class="rt-img">
+                <img src="{{ asset('dist/images/bbchain3.webp') }}" alt="Blockchain Verification Ledger" class="rt-img zoomable">
                 <p class="subhead rt-caption">Immutable Blockchain Ledger</p>
             </div>
         </div>
@@ -1537,7 +1638,7 @@
                 {{-- same size as the Interactive Analytics Dashboard image --}}
                 <div class="same-size">
                     <img class="same-size-guide" src="{{ asset('dist/images/analytics.webp') }}" alt="" aria-hidden="true">
-                    <img class="same-size-photo" src="{{ asset('dist/images/analytics_2.webp') }}" alt="Tracesci Analytics Dashboard" style="border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
+                    <img class="same-size-photo zoomable" src="{{ asset('dist/images/analytics_2.webp') }}" alt="Tracesci Analytics Dashboard" style="border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
                 </div>
             </div>
         </div>
@@ -1573,6 +1674,15 @@ Elite4 High-Speed Inkjet System
 </div>
 
 </div><!-- /.cl -->
+
+{{-- IMAGE LIGHTBOX MODAL --}}
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+    <button type="button" class="img-modal-close" id="imgModalClose" aria-label="Close image preview">&times;</button>
+    <figure class="img-modal-figure">
+        <img src="" alt="" id="imgModalImg">
+        <figcaption class="img-modal-caption" id="imgModalCaption"></figcaption>
+    </figure>
+</div>
 @endsection
 
 @section('script')
@@ -1631,6 +1741,59 @@ Elite4 High-Speed Inkjet System
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             target.scrollIntoView({ behavior: 'smooth' });
+        });
+    })();
+</script>
+<script>
+    // Image lightbox: click a picture to view it full size
+    (function() {
+        var modal = document.getElementById('imgModal');
+        var modalImg = document.getElementById('imgModalImg');
+        var caption = document.getElementById('imgModalCaption');
+        var closeBtn = document.getElementById('imgModalClose');
+        var lastFocus = null;
+
+        function openModal(img) {
+            lastFocus = document.activeElement;
+            modalImg.src = img.currentSrc || img.src;
+            modalImg.alt = img.alt || '';
+            caption.textContent = img.alt || '';
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('img-modal-open');
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('img-modal-open');
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        document.querySelectorAll('.cl .zoomable').forEach(function(img) {
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
+            img.addEventListener('click', function() {
+                openModal(img);
+            });
+            img.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(img);
+                }
+            });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+
+        // Click on the dark backdrop (not the image) closes it
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
         });
     })();
 </script>

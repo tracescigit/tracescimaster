@@ -5,273 +5,236 @@
 @endif
 <!--Footer-->
 <style>
-  .newsletter-section {
-    background: #e9e9e9; /* FOOTER BACKGROUND: newsletter part (keep the same as the links part below) */
-    padding: 40px 0;
+  /* ===== FOOTER (all classes start with ft26-) ===== */
+  body:not(#_) .footer-area.ft26 {
+    margin: 0;
+    padding: 56px 0 0;
+    background: #e9e9e9; /* FOOTER BACKGROUND */
+    border: 0;
   }
 
-  .newsletter-wrapper {
+  body:not(#_) .ft26 *:not(i) {
+    font-family: 'Raleway', sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* ---------- newsletter card ---------- */
+  .ft26 .ft26-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 50px;
+    padding: 36px 40px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .12);
+  }
+
+  body:not(#_) .ft26 .ft26-card h2 {
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #14130f;
+  }
+
+  body:not(#_) .ft26 .ft26-card h2 span { color: #7a0d7d; }
+
+  body:not(#_) .ft26 .ft26-card p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #616161;
+  }
+
+  .ft26 .ft26-formwrap { flex: 0 1 540px; min-width: 0; }
+
+  .ft26 .newsletter-form {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+  }
+
+  body:not(#_) .ft26 .newsletter-input {
+    flex: 1;
+    min-width: 0;
     width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #f0f0f0;
+    box-shadow: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: #14130f;
+    outline: 2px solid transparent;
+    transition: outline-color .2s ease;
   }
 
-  .newsletter-content {
+  body:not(#_) .ft26 .newsletter-input:focus { outline-color: #7a0d7d; }
+  .ft26 .newsletter-input::placeholder { color: #6b6b6b; opacity: 1; }
+
+  body:not(#_) .ft26 .newsletter-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    margin: 0;
+    padding: 0 30px;
+    border: 0;
+    border-radius: 8px;
+    background: #7a0d7d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+
+  body:not(#_) .ft26 .newsletter-btn:hover,
+  body:not(#_) .ft26 .newsletter-btn:focus { background: #14130f; color: #fff; }
+  .ft26 .newsletter-btn i { font-size: 16px; }
+
+  /* message shown after subscribing */
+  body:not(#_) .ft26 #subsmessage {
+    margin: 8px 0 0 !important;
+    background: transparent !important;
+    font-size: 14px;
+    font-weight: 600;
+    color: #14130f !important;
     text-align: left;
   }
 
-  .newsletter-wrapper h2 {
-    font-size: 28px;
-    font-weight: bold;
-    color: #14130f;
-    margin-bottom: 10px;
-    font-family: 'Raleway', sans-serif;
-  }
-
-  .newsletter-wrapper p {
-    font-size: 15px;
-    color: #4a4a4a;
-    margin-bottom: 0;
-    font-family: 'Raleway', sans-serif;
-  }
-
-  .newsletter-form {
-    position: relative;
-    max-width: 450px;
-    margin-left: auto;
-    margin-right: 0;
-  }
-
-  .newsletter-input {
-    width: 100%;
-    height: 60px;
-    border: 1px solid #c9c9c9;
-    border-radius: 0;
-    padding: 0 60px 0 25px;
-    font-size: 15px;
-    color: #343434;
-    background: #ffffff;
-    outline: none;
-    box-shadow: none;
-  }
-
-  .newsletter-input::placeholder {
-    color: #767676;
-  }
-
-  .newsletter-btn {
-    position: absolute;
-    top: 50%;
-    right: 15px;
-    transform: translateY(-50%);
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    border: 2px solid #7a0d7d;
-    background: transparent;
-    color: #7a0d7d;
-    font-size: 15px;
-    transition: all 0.3s ease;
-  }
-
-  .newsletter-btn:hover {
-    background: #7a0d7d;
-    border-color: #7a0d7d;
-    color: #fff;
-  }
-
-  #subsmessage {
-    text-align: right;
-  }
-
-  /* ---------- Footer quick links: Home | About | Blogs | Get In Touch ---------- */
-  .footer-links-section {
-    background: #e9e9e9; /* FOOTER BACKGROUND: links part */
-    border-top: 1px solid rgba(0, 0, 0, 0.12);
-    padding: 22px 0;
-  }
-
-  .footer-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  /* ---------- links row ---------- */
+  .ft26 .ft26-links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 34px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 40px;
+    padding: 34px 0 28px;
   }
 
-  .footer-links li {
+  body:not(#_) .ft26 .ft26-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
     margin: 0;
     padding: 0;
+    list-style: none;
   }
 
-  .footer-links a {
-    position: relative;
-    display: inline-block;
-    padding: 4px 0;
-    font-family: 'Raleway', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: #14130f;
+  body:not(#_) .ft26 .ft26-links li { margin: 0; padding: 0; border: 0; list-style: none; }
+
+  body:not(#_) .ft26 .ft26-links a {
+    border: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #4a4a4a;
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color .2s ease;
   }
 
-  /* purple underline that grows on hover */
-  .footer-links a:after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background: #7a0d7d;
-    transition: width 0.3s ease;
+  body:not(#_) .ft26 .ft26-links .ft26-main a { font-size: 15px; font-weight: 700; color: #14130f; }
+
+  body:not(#_) .ft26 .ft26-links a:hover,
+  body:not(#_) .ft26 .ft26-copy a:hover { color: #7a0d7d; }
+
+  /* ---------- copyright ---------- */
+  body:not(#_) .ft26 .ft26-copy {
+    margin: 0;
+    padding: 18px 0 20px;
+    border-top: 1px solid rgba(0, 0, 0, .12);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #4a4a4a;
+    text-align: center;
   }
 
-  .footer-links a:hover {
-    color: #7a0d7d;
+  body:not(#_) .ft26 .ft26-copy a { font-weight: 700; color: #14130f; text-decoration: none; }
+
+  /* tablets */
+  @media (max-width: 991px) {
+    .ft26 .ft26-card { flex-direction: column; align-items: stretch; padding: 32px 30px; text-align: center; }
+    .ft26 .ft26-formwrap { flex: none; width: 100%; max-width: 560px; margin: 0 auto; }
+    body:not(#_) .ft26 #subsmessage { text-align: center; }
+    .ft26 .ft26-links { flex-direction: column; justify-content: center; }
+    body:not(#_) .ft26 .ft26-links ul { justify-content: center; }
   }
 
-  .footer-links a:hover:after {
-    width: 100%;
-  }
-
-  /* Mobile */
-  @media (max-width: 767px) {
-
-    .newsletter-section {
-      padding: 50px 20px;
-    }
-
-    .newsletter-content {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .newsletter-wrapper h2 {
-      font-size: 32px;
-    }
-
-    .newsletter-wrapper p {
-      font-size: 16px;
-      margin-bottom: 0;
-    }
-
-    .newsletter-form {
-      max-width: 100%;
-      margin: 0 auto;
-    }
-
-    .newsletter-input {
-      height: 60px;
-      font-size: 16px;
-      padding: 0 60px 0 20px;
-    }
-
-    .newsletter-btn {
-      width: 40px;
-      height: 40px;
-      right: 10px;
-      font-size: 18px;
-    }
-
-    #subsmessage {
-      text-align: center;
-    }
-
-    .footer-links-section {
-      padding: 18px 20px;
-    }
-
-    .footer-links {
-      gap: 8px 24px;
-    }
+  /* phones */
+  @media (max-width: 575px) {
+    body:not(#_) .footer-area.ft26 { padding-top: 40px; }
+    .ft26 .ft26-card { padding: 28px 20px; }
+    .ft26 .newsletter-form { flex-direction: column; }
+    body:not(#_) .ft26 .newsletter-input { flex: none; font-size: 16px; }
+    body:not(#_) .ft26 .newsletter-btn { width: 100%; }
+    body:not(#_) .ft26 .ft26-links ul { gap: 6px 22px; }
   }
 </style>
 
-<div class="footer-area">
+<div class="footer-area ft26">
+  <div class="container">
 
-  <section class="newsletter-section">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12">
-          <div class="newsletter-wrapper">
-            <div class="row align-items-center">
+    {{-- Newsletter (hidden on the public product page) --}}
+    @if (request()->route()->uri!='p/{code}')
+    <div class="ft26-card">
+      <div class="ft26-text">
+        <h2>Join Our <span>Newsletter</span></h2>
+        <p>Get latest news and updates from us</p>
+      </div>
 
-              <!-- Left Content -->
-              <div class="col-lg-6 col-md-6">
-                <div class="newsletter-content">
-                  <h2>
-                    Join Our <span style="color:#7a0d7d;">Newsletter</span>
-                  </h2>
-                  <p>Get latest news and updates from us</p>
-                </div>
-              </div>
+      <div class="ft26-formwrap">
+        <form class="newsletter-form">
+          <input type="email"
+            placeholder="Enter your email"
+            aria-label="Enter your email"
+            name="email"
+            class="newsletter-input"
+            id="email">
 
-              <!-- Right Form -->
-              <div class="col-lg-6 col-md-6">
-                @if (request()->route()->uri!='p/{code}')
-                <form class="newsletter-form" style="margin-top: 20px">
-                  <input type="email"
-                    placeholder="Enter your email"
-                    name="email"
-                    class="newsletter-input"
-                    id="email">
+          <button type="submit" class="newsletter-btn">
+            Subscribe <i class="fa fa-angle-right"></i>
+          </button>
+        </form>
 
-                  <button type="submit" class="newsletter-btn">
-                    <i class="fa fa-angle-right"></i>
-                  </button>
-                </form>
-
-                <div id="subsmessage"
-                  class="text-white mt-3" style="background-color: white">
-                </div>
-                @endif
-              </div>
-
-            </div>
-          </div>
-        </div>
+        <div id="subsmessage" class="text-white mt-3"></div>
       </div>
     </div>
-  </section>
+    @endif
 
-  {{-- Quick links (hidden on the public product page, like the newsletter form) --}}
-  @if (request()->route()->uri!='p/{code}')
-  <section class="footer-links-section">
-    <div class="container">
-      <ul class="footer-links">
+    {{-- Links --}}
+    <div class="ft26-links">
+      {{-- Quick links (hidden on the public product page, like the newsletter form) --}}
+      @if (request()->route()->uri!='p/{code}')
+      <ul class="ft26-main">
         <!-- <li><a href="{{ route('home') }}">Home</a></li> -->
         <li><a href="{{ url('/about') }}">About</a></li>
         <li><a href="{{ route('blog') }}">Blogs</a></li>
         <li><a href="{{ route('contact-us') }}">Get In Touch</a></li>
       </ul>
-    </div>
-  </section>
-  @endif
+      @endif
 
-  <div class="footer-bottom">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12">
-          <div class="footer-bottom-content clearfix">
-            <div class="col-sm-6 col-md-6 no-padding-left">
-              <div class="footer-bottom-left">
-                <a class="text-white" href="{{ url('/privacy-policy') }}"> Privacy Policy |</a>
-                <a class="text-white" href="{{ url('/terms-of-use') }}"> Terms of Use |</a>
-                <a class="text-white" href="{{ url('/cancellation-or-refund-policy') }}"> Cancellation/Refund Policy </a>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-6 no-padding-right">
-              <div class="footer-bottom-right">
-                <p>© {{$year}}. All rights reserved by <a class="text-white" href="{{route('home')}}">tracesci.</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ul>
+        <li><a href="{{ url('/privacy-policy') }}">Privacy Policy</a></li>
+        <li><a href="{{ url('/terms-of-use') }}">Terms of Use</a></li>
+        <li><a href="{{ url('/cancellation-or-refund-policy') }}">Cancellation/Refund Policy</a></li>
+      </ul>
     </div>
+
+    <p class="ft26-copy">© {{$year}}. All rights reserved by <a href="{{route('home')}}">tracesci.</a></p>
+
   </div>
 </div>

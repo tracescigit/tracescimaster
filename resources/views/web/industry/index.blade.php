@@ -357,8 +357,8 @@
 
     /* Product identity band */
     .id-section {
-        background: #111;
-        color: #fff;
+        background: #c9c9c9; /* SECTION BACKGROUND */
+        color: #14130f;
         padding: var(--section-space) 0;
         position: relative;
     }
@@ -368,12 +368,12 @@
         letter-spacing: .22em;
         text-transform: uppercase;
         font-weight: 700;
-        color: #bdbdbd;
+        color: #343434;
         margin-bottom: 18px;
     }
 
     .id-section h2 {
-        color: #fff;
+        color: #14130f;
         font-size: 38px;
         font-weight: 800;
         line-height: 1.15;
@@ -382,11 +382,11 @@
     }
 
     .id-section h2 span {
-        color: #d98ae0;
+        color: #7a0d7d;
     }
 
     .id-section p.id-text {
-        color: #cfcfcf;
+        color: #343434;
         font-size: 16px;
         line-height: 1.8;
         margin: 0 0 32px;
@@ -394,28 +394,29 @@
     }
 
     .id-actions .industry-cta.outline {
-        background: transparent;
-        color: #fff !important;
-        border: 1px solid #fff;
-        padding: 11px 24px;
+        background: #fff;
+        color: #7a0d7d !important;
+        border: 0;
+        padding: 12px 25px; /* 1px more each side, so the size stays the same without the border */
     }
 
     .id-actions .industry-cta.outline:hover {
-        background: #fff;
-        color: #000 !important;
+        background: #7a0d7d;
+        color: #fff !important;
     }
 
     .id-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        border-top: 1px solid rgba(255, 255, 255, .18);
-        border-left: 1px solid rgba(255, 255, 255, .18);
+        gap: 1px;
+        background: #bdbdbd; /* thin lines between the cards */
+        border-radius: 8px;
+        overflow: hidden;
     }
 
     .id-tile {
         padding: 28px 24px 30px;
-        border-right: 1px solid rgba(255, 255, 255, .18);
-        border-bottom: 1px solid rgba(255, 255, 255, .18);
+        background: #fff; /* CARD BACKGROUND */
         transition: background .3s ease;
         min-height: 190px;
     }
@@ -429,7 +430,7 @@
         font-size: 13px;
         font-weight: 700;
         letter-spacing: .12em;
-        color: #d98ae0;
+        color: #7a0d7d;
         margin-bottom: 26px;
         transition: color .3s ease;
     }
@@ -439,7 +440,7 @@
     }
 
     .id-tile h3 {
-        color: #fff;
+        color: #14130f;
         font-size: 18px;
         font-weight: 800;
         line-height: 1.25;
@@ -447,7 +448,7 @@
     }
 
     .id-tile p {
-        color: #b5b5b5;
+        color: #5c5a52;
         font-size: 13px;
         line-height: 1.6;
         margin: 0;
@@ -455,7 +456,7 @@
     }
 
     .id-tile:hover p {
-        color: #f0e0f1;
+        color: #fff;
     }
 
     @media (max-width: 991px) {
@@ -749,18 +750,28 @@
         padding-top: 0 !important;
     }
 
-    /* Packaging image: same height as the text (heading -> Discuss button) on desktop */
-    #corrugation .pack-img {
-        display: block;
-        object-fit: cover; /* crops instead of squashing */
-        object-position: center;
-    }
-
-    @media (max-width: 991px) {
-        #corrugation .pack-img {
-            height: auto !important;
-            margin-top: 0 !important;
+    /* PICTURE HEIGHT (Wood, Pharma, Foam, Packaging), desktop only:
+       the picture starts level with the heading and ends level with the button.
+       It follows the text by itself; the picture is cropped to fit, never squashed. */
+    @media (min-width: 992px) {
+        .industry-section .row > .img-fit {
+            position: relative;
+            align-self: stretch;
         }
+
+        .industry-section .row > .img-fit .industry-img {
+            position: absolute;
+            top: 0;
+            left: 15px;
+            width: calc(100% - 30px) !important;
+            max-width: none !important;
+            height: 100% !important;
+            margin: 0 !important;
+            object-fit: cover;
+            object-position: center; /* PART SHOWN: center, left, right, top or bottom */
+        }
+
+        .industry-section .main-title .industry-cta { vertical-align: top; }
     }
 
     /* =====================================================================
@@ -1114,17 +1125,17 @@
         text-transform: uppercase !important;
     }
 
-    body:not(#_) #overview #application :is(h2, h3) {
+    /* "More Than Track & Trace": dark text on the grey section, white text on a card's purple hover */
+    body:not(#_) #overview #application h2 span {
+        color: var(--ts-accent) !important;
+    }
+
+    body:not(#_) #overview #application :is(.id-eyebrow, .id-text) {
+        color: #343434 !important;
+    }
+
+    body:not(#_) #overview #application .id-tile:hover :is(h3, p, .num) {
         color: #fff !important;
-    }
-
-    body:not(#_) #overview #application h2 span,
-    body:not(#_) #overview #application .id-eyebrow {
-        color: var(--ts-light) !important;
-    }
-
-    body:not(#_) #overview #application p {
-        color: rgba(255, 255, 255, .85) !important;
     }
 
     /* banner: dark text and #7a0d7d on the whitish panel */
@@ -1262,7 +1273,7 @@
             <div class="row align-items-center">
 
                 <div class="col-md-5 wow fadeInLeft">
-                    <div class="id-eyebrow" style="color: #fff !important;">Print · Identify · Authenticate · Track · Trace</div>
+                    <div class="id-eyebrow">Print · Identify · Authenticate · Track · Trace</div>
                     <h2>
                         More Than Track &amp; Trace. <span>A Complete Product Identity Solution.</span>
                     </h2>
@@ -1341,7 +1352,7 @@
 <div id="wood" class="software-screen-section industry-section" style="background:#fff;">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6 wow fadeInLeft">
+            <div class="col-md-6 wow fadeInLeft img-fit">
                 <img src="{{ asset('web/images/wood_interior.webp') }}" alt="Wood and interior panels with variable data marking" class="industry-img zoomable">
             </div>
             <div class="col-md-6 wow fadeInRight" style="padding-left:40px;">
@@ -1388,9 +1399,9 @@
                     </a>
                 </div>
             </div>
-            <div class="col-md-6 wow fadeInRight">
+            <div class="col-md-6 wow fadeInRight img-fit">
                 {{-- Replace with a dedicated pharma image if you have one --}}
-                <img src="{{ asset('web/images/pharma_image.jpg') }}" alt="Pharmaceutical serialization and authentication" class="industry-img zoomable">
+                <img src="{{ asset('dist/images/pharma2.webp') }}" alt="Pharmaceutical serialization and authentication" class="industry-img zoomable">
             </div>
         </div>
     </div>
@@ -1401,7 +1412,7 @@
 <div id="foam" class="software-screen-section industry-section" style="background:#fff;">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6 wow fadeInLeft">
+            <div class="col-md-6 wow fadeInLeft img-fit">
                 {{-- Add this image to public/dist/images/ --}}
                 <img src="{{ asset('dist/images/industry-foam.webp') }}" alt="Variable data marking on foam and industrial products" class="industry-img zoomable">
             </div>
@@ -1431,7 +1442,7 @@
         <div class="row align-items-center">
             <div class="col-md-6 wow fadeInLeft" style="padding-right:40px;">
                 <div class="main-title text-left">
-                    <h2 class="pack-heading">Corrugation <span style="color:#7a0d7d;">&amp; Packaging</span></h2>
+                    <h2>Corrugation <span style="color:#7a0d7d;">&amp; Packaging</span></h2>
                     <p style="color:#555; font-size:16px; margin-top:15px;">
                         Turn every carton into a traceable unit. Tracesci prints sharp CMYK colour graphics or crisp monochrome text and codes directly on corrugated cartons and packaging, along with a unique QR code on each one, so every carton can be identified, authenticated and tracked from the line to the customer.
                     </p>
@@ -1458,14 +1469,13 @@
                     <div class="app-chips">
                         <span>Carton Printing</span><span>CMYK &amp; Monochrome</span><span>QR on Carton</span><span>Serial / Batch Numbers</span><span>Product Identification</span><span>Traceability</span>
                     </div>
-                    <a href="mailto:connect@tracesci.in?subject=Corrugation%20%26%20Packaging%20Enquiry" class="industry-cta pack-cta">
+                    <a href="mailto:connect@tracesci.in?subject=Corrugation%20%26%20Packaging%20Enquiry" class="industry-cta">
                         <i class="fa fa-envelope"></i> Discuss Your Application
                     </a>
                 </div>
             </div>
-            <div class="col-md-6 wow fadeInRight pack-media">
-                {{-- Height is set by the script at the bottom: heading top -> "Discuss" button bottom --}}
-                <img src="{{ asset('/dist/images/carton3.webp') }}" alt="QR code printed on a corrugated carton" class="industry-img zoomable pack-img">
+            <div class="col-md-6 wow fadeInRight img-fit">
+                <img src="{{ asset('/dist/images/carton4.webp') }}" alt="QR code printed on a corrugated carton" class="industry-img zoomable">
             </div>
         </div>
     </div>
@@ -1525,99 +1535,99 @@
     <div class="marquee">
         <div class="marquee-track">
             <div class="marquee-item">
-                <img src="{{asset('web/images/industry-apparel.jpg')}}" alt="Apparel">
+                <img src="{{ asset('/dist/images/apparel3.webp') }}" alt="Apparel">
                 <h3>Apparel</h3>
             </div>
             <div class="marquee-item">
-                <img src="{{asset('web/images/Picture2.jpg')}}" alt="Food">
+                <img src="{{ asset('/dist/images/food_product.webp') }}" alt="Food">
                 <h3>Food</h3>
             </div>
             <div class="marquee-item">
-                <img src="{{asset('web/images/Picture3.jpg')}}" alt="Automobile">
+                <img src="{{ asset('/dist/images/automobile3.webp') }}" alt="Automobile">
                 <h3>Automobile</h3>
             </div>
             <div class="marquee-item">
-                <img src="{{asset('web/images/Picture4.jpg')}}" alt="Tobacco">
+                <img src="{{ asset('/dist/images/tobbaco2.webp') }}" alt="Tobbacoo">
                 <h3>Tobacco</h3>
             </div>
             <div class="marquee-item">
-                <img src="{{asset('web/images/industry-pharma.jpg')}}" alt="Pharma">
+                <img src="{{ asset('/dist/images/pharma_bullet.webp') }}" alt="Pharma">
                 <h3>Pharma</h3>
             </div>
             <div class="marquee-item">
-                <img src="{{asset('web/images/Picture6.jpg')}}" alt="Beverages">
+                <img src="{{ asset('/dist/images/drink2.webp') }}" alt="Beverages">
                 <h3>Beverages</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture1.jpg')}}" alt="Apparel">
+                <img src="{{ asset('/dist/images/apparel3.webp') }}" alt="Apparel">
                 <h3>Apparel</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture2.jpg')}}" alt="Food">
+                <img src="{{ asset('/dist/images/food_product.webp') }}" alt="Food">
                 <h3>Food</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture3.jpg')}}" alt="Automobile">
+                <img src="{{ asset('/dist/images/automobile3.webp') }}" alt="Automobile">
                 <h3>Automobile</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture4.jpg')}}" alt="Tobacco">
+                <img src="{{ asset('/dist/images/tobbaco2.webp') }}" alt="Tobbacoo">
                 <h3>Tobacco</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture5.jpg')}}" alt="Pharma">
+                <img src="{{ asset('/dist/images/pharma_bullet.webp') }}" alt="Pharma">
                 <h3>Pharma</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture6.jpg')}}" alt="Beverages">
+                <img src="{{ asset('/dist/images/drink2.webp') }}" alt="Beverages">
                 <h3>Beverages</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture1.jpg')}}" alt="Apparel">
+                <img src="{{ asset('/dist/images/apparel3.webp') }}" alt="Apparel">
                 <h3>Apparel</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture2.jpg')}}" alt="Food">
+                <img src="{{ asset('/dist/images/food_product.webp') }}" alt="Food">
                 <h3>Food</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture3.jpg')}}" alt="Automobile">
+                <img src="{{ asset('/dist/images/automobile3.webp') }}" alt="Automobile">
                 <h3>Automobile</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture4.jpg')}}" alt="Tobacco">
+                <img src="{{ asset('/dist/images/tobbaco2.webp') }}" alt="Tobbacoo">
                 <h3>Tobacco</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture5.jpg')}}" alt="Pharma">
+                <img src="{{ asset('/dist/images/pharma_bullet.webp') }}" alt="Pharma">
                 <h3>Pharma</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture6.jpg')}}" alt="Beverages">
+                <img src="{{ asset('/dist/images/drink2.webp') }}" alt="Beverages">
                 <h3>Beverages</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture1.jpg')}}" alt="Apparel">
+                <img src="{{ asset('/dist/images/apparel3.webp') }}" alt="Apparel">
                 <h3>Apparel</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture2.jpg')}}" alt="Food">
+                <img src="{{ asset('/dist/images/food_product.webp') }}" alt="Food">
                 <h3>Food</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture3.jpg')}}" alt="Automobile">
+                <img src="{{ asset('/dist/images/automobile3.webp') }}" alt="Automobile">
                 <h3>Automobile</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture4.jpg')}}" alt="Tobacco">
+                <img src="{{ asset('/dist/images/tobbaco2.webp') }}" alt="Tobbacoo">
                 <h3>Tobacco</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture5.jpg')}}" alt="Pharma">
+                <img src="{{ asset('/dist/images/pharma_bullet.webp') }}" alt="Pharma">
                 <h3>Pharma</h3>
             </div>
             <div class="marquee-item" aria-hidden="true">
-                <img src="{{asset('web/images/Picture6.jpg')}}" alt="Beverages">
+                <img src="{{ asset('/dist/images/drink2.webp') }}" alt="Beverages">
                 <h3>Beverages</h3>
             </div>
         </div>
@@ -1667,46 +1677,6 @@
 
 
 @section('script')
-<script>
-    // Packaging section: image top = heading top, image bottom = "Discuss Your Application" bottom
-    (function() {
-        var sec = document.getElementById('corrugation');
-        if (!sec) return;
-        var img = sec.querySelector('.pack-img');
-        var col = sec.querySelector('.pack-media');
-        var heading = sec.querySelector('.pack-heading');
-        var cta = sec.querySelector('.pack-cta');
-        if (!img || !col || !heading || !cta) return;
-
-        // distance from the top of the section, ignoring animation transforms
-        function offTop(el) {
-            var t = 0;
-            while (el && el !== sec) {
-                t += el.offsetTop;
-                el = el.offsetParent;
-            }
-            return t;
-        }
-
-        function fit() {
-            if (window.innerWidth < 992) {
-                img.style.removeProperty('height');
-                img.style.removeProperty('margin-top');
-                return;
-            }
-            var headTop = offTop(heading);
-            var ctaBottom = offTop(cta) + cta.offsetHeight;
-            img.style.setProperty('margin-top', (headTop - offTop(col)) + 'px', 'important');
-            img.style.setProperty('height', (ctaBottom - headTop) + 'px', 'important');
-        }
-
-        document.addEventListener('DOMContentLoaded', fit);
-        window.addEventListener('load', fit);
-        window.addEventListener('resize', fit);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-        fit();
-    })();
-</script>
 <script>
     // Image lightbox: click an industry image to view it full size
     (function() {

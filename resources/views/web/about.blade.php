@@ -507,7 +507,7 @@
     body:not(#_):not(#__) .ab .our-story-2-head > h3 { margin: 0 0 6px !important; padding: 0 !important; }
 
     /* card titles and card text (colours of the picture blocks and slider come from the theme) */
-    body:not(#_):not(#__) .ab :is(.abt26-card h3, .abt26-step h4, .our-philosophy-inner h2, .our-story-inner h2, .client-2-slider > h2) {
+    body:not(#_):not(#__) .ab :is(.abt26-card h3, .abt26-step h4, .our-philosophy-inner h2, .our-story-inner h2, .client-person h2) {
         font-size: var(--h3) !important;
         font-weight: 700 !important;
         line-height: 1.35 !important;
@@ -551,11 +551,147 @@
     /* our story picture: starts level with the text and ends level with it */
     .ab .story-img { border-radius: var(--radius); }
     @media (min-width: 992px) {
-        .ab .story-img { margin-top: calc(var(--section-space) + 128px); height: calc(100% - 128px - var(--section-space) * 2); }
+        /* two columns under the heading; the picture follows the height of the text column by itself */
+        body:not(#_) .ab .our-story-2 > .container > .row {
+            position: relative;
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+        }
+        .ab .our-story-2 > .container > .row::before,
+        .ab .our-story-2 > .container > .row::after { display: none; }
+        .ab .our-story-2 > .container > .row > .our-story-2-head { grid-column: 1 / -1; grid-row: 1; }
+        body:not(#_) .ab .our-story-2 > .container > .row > .col-md-6 { grid-column: 2; grid-row: 2; width: 100% !important; max-width: none; float: none; }
+        body:not(#_) .ab .our-story-2 .contact-photo {
+            grid-column: 1 / 2;
+            grid-row: 2 / 3;
+            position: absolute !important;
+            top: 7px; /* level with the first line of text */
+            bottom: auto;
+            left: 15px;  /* same left margin as the page content, equal to the right margin of the text */
+            right: 30px; /* GAP between the picture and the text: raise for more space */
+            width: auto;
+            height: calc(100% - 14px); /* level with the last line of text */
+            margin: 0 !important;
+        }
+        body:not(#_) .ab .our-story-2 .story-img {
+            display: block;
+            width: 100% !important;
+            max-width: none;
+            height: 100% !important;
+            margin: 0 !important;
+        }
+        /* no extra space above the first line or below the last line */
+        body:not(#_) .ab .our-story-2 .col-md-6 > p { margin-top: 0 !important; }
+        body:not(#_) .ab .our-story-2 .col-md-6 > .row { margin-bottom: 0 !important; }
+        body:not(#_) .ab .our-story-2 .col-md-6 > .row > .col-sm-6:nth-last-child(-n+2),
+        body:not(#_) .ab .our-story-2 .col-md-6 > .row > .col-sm-6:nth-last-child(-n+2) :is(.our-story-inner, p) {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+        }
+    }
+
+    /* tablets and phones: picture has the same left and right margin as the text */
+    @media (max-width: 991px) {
+        .ab .our-story-2 .contact-photo { width: 100%; padding: 0 15px; }
+        .ab .our-story-2 .story-img { display: block; width: 100%; margin-left: 0; }
     }
 
     /* client slider */
-    .ab .client-2-slider-content { border-radius: var(--radius); }
+    body:not(#_) .ab .client-2-area { background: #c9c9c9 !important; } /* SECTION BACKGROUND */
+    .ab .client-2-area::before,
+    .ab .client-2-area::after { display: none !important; }
+    body:not(#_):not(#__) .ab .client-2-area .main-title > h3 { color: #343434 !important; }
+
+    .ab .client-2-area .client-2-slider {
+        --photo: 96px; /* PERSON PHOTO SIZE */
+        position: relative;
+        padding: 14px 10px; /* room for the ring and shadows */
+        text-align: center;
+    }
+    /* person photo: top centre, half above the card and half on it */
+    .ab .client-2-area .client-photo {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--photo);
+        height: var(--photo);
+        margin: 0 auto calc(var(--photo) / -2);
+        border-radius: 50%;
+        background: #e6e6e6;
+        box-shadow: 0 0 0 5px #fff, 0 6px 16px rgba(0, 0, 0, .28);
+        overflow: hidden;
+    }
+    body:not(#_) .ab .client-2-area .client-photo img {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 50% !important;
+        object-fit: cover;
+        object-position: center top; /* keeps the face in view */
+    }
+    .ab .client-2-area .client-photo i { font-size: 46px; line-height: 1; color: #8a8a8a; } /* shown until a photo is added */
+
+    body:not(#_) .ab .client-2-area .client-2-slider-content {
+        position: relative;
+        margin: 0 !important;
+        padding: calc(var(--photo) / 2 + 22px) 26px 28px !important;
+        background: #fff !important;
+        border: 0 !important;
+        border-radius: var(--radius);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .16);
+    }
+    .ab .client-2-area .client-2-slider-content::before,
+    .ab .client-2-area .client-2-slider-content::after { display: none !important; }
+
+    /* inverted commas: brand colour */
+    body:not(#_) .ab .client-2-area .client-2-slider-content > span {
+        position: static !important;
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 0 12px !important;
+        padding: 0 !important;
+        text-align: left !important; /* COMMA POSITION: left, center or right */
+        background: none !important;
+        border: 0 !important;
+        line-height: 1 !important;
+    }
+    body:not(#_) .ab .client-2-area .client-2-slider-content > span i { font-size: 26px !important; line-height: 1 !important; color: #7a0d7d !important; }
+
+    body:not(#_):not(#__) .ab .client-2-area .client-2-slider-content h3 { margin: 0 !important; padding: 0 !important; color: #5c5a52 !important; }
+    /* person name and designation, inside the card under the quote */
+    .ab .client-2-area .client-person { margin-top: auto; padding-top: 18px; }
+    body:not(#_):not(#__) .ab .client-2-area .client-person :is(h2, h3) {
+        position: static !important;
+        float: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: center !important;
+        text-indent: 0 !important;
+    }
+    body:not(#_):not(#__) .ab .client-2-area .client-person h2 { margin: 0 0 2px !important; color: #14130f !important; }
+    body:not(#_):not(#__) .ab .client-2-area .client-person h3 { color: #616161 !important; }
+
+    /* all cards the same height */
+    .ab .client-2-area .owl-stage { display: flex; }
+    .ab .client-2-area .owl-item { flex: 0 0 auto; display: flex; }
+    .ab .client-2-area .owl-item .client-2-slider { display: flex; flex-direction: column; width: 100%; }
+    .ab .client-2-area .owl-item .client-2-slider-content { flex: 1; display: flex; flex-direction: column; }
+    @media (min-width: 768px) {
+        .ab .client-2-area .client-person h3 { min-height: 54px; } /* room for a two-line job title */
+    }
+
+    /* slider dots: easy to see on the grey */
+    body:not(#_) .ab .client-2-area :is(.owl-dot, .owl-page) span { background: #8a8a8a !important; }
+    body:not(#_) .ab .client-2-area :is(.owl-dot, .owl-page).active span { background: #7a0d7d !important; }
 
     @media (max-width: 767px) {
         .ab { --h3: 18px; }
@@ -687,21 +823,21 @@ START OUR SOLUTIONS SECTION
         <div class="abt26-group"><span>Printing Systems</span></div>
         <div class="abt26-cards c3">
             <div class="abt26-card wow fadeInUp">
-                <span class="abt26-tag">Printer</span>
+                <!-- <span class="abt26-tag">Printer</span> -->
                 <h3>Hyperloop</h3>
                 <h5>Slit. Inspect. Print. All in one loop.</h5>
                 <p>Automated digital slitting, 100% online inspection and variable data printing in a single pass. It reads 1D, 2D, QR and security codes and generates inspection reports automatically.</p>
                 <a href="{{ route('product-hyperloop') }}">Explore Hyperloop <span>&rarr;</span></a>
             </div>
             <div class="abt26-card wow fadeInUp">
-                <span class="abt26-tag">Printer</span>
+                <!-- <span class="abt26-tag">Printer</span> -->
                 <h3>Elite 4</h3>
                 <h5>High-speed inkjet for 24&times;7 production.</h5>
                 <p>Multicolor variable data printing built for non-stop production, running at up to 200 m/min depending on the substrate. Dependable output with easy operation and quick return on investment.</p>
                 <a href="{{ route('product-elite4') }}">Explore Elite 4 <span>&rarr;</span></a>
             </div>
             <div class="abt26-card wow fadeInUp">
-                <span class="abt26-tag">Printer</span>
+                <!-- <span class="abt26-tag">Printer</span> -->
                 <h3>Razor 6</h3>
                 <h5>Sharp, high-resolution variable data printing.</h5>
                 <p>UV-curable and aqueous ink systems deliver high-speed printing at 600&times;600 and 600&times;300 dpi and more, with sharp, consistent print quality and simple operation.</p>
@@ -713,14 +849,14 @@ START OUR SOLUTIONS SECTION
         <div class="abt26-group"><span>Software Platforms</span></div>
         <div class="abt26-cards c2">
             <div class="abt26-card wow fadeInUp">
-                <span class="abt26-tag">Software</span>
+                <!-- <span class="abt26-tag">Software</span> -->
                 <h3>Cloud</h3>
                 <h5>One platform. Every stakeholder. Zero counterfeits.</h5>
                 <p>A ready-to-use cloud platform for serialization, authentication and supply chain traceability. Brands, inspectors and authorities share one view of every product, with real-time fraud alerts and GS1-compliant codes.</p>
                 <a href="{{ route('cloud-solution') }}">Explore Cloud <span>&rarr;</span></a>
             </div>
             <div class="abt26-card wow fadeInUp">
-                <span class="abt26-tag">Software</span>
+                <!-- <span class="abt26-tag">Software</span> -->
                 <h3>Enterprise</h3>
                 <h5>Full control. Every stakeholder. Zero counterfeits.</h5>
                 <p>A fully customized, large-scale platform for governments, large brands and enterprises. Choose hosted, on-premise or a dedicated portal, with role-based access and support for unlimited brands, SKUs and volumes.</p>
@@ -768,12 +904,11 @@ START OUR PHILOSOPHY SECTION
     <div class="container">
         <div class="row align-items-center">
             <div class="our-story-2-head" style="margin-bottom: 60px;">
-                <h3>Our Story</h3>
                 <h2>How It All <span style="color: #7a0d7d;">Began!</span></h2>
             </div>
             <div class="contact-photo reveal">
-                <img src="{{asset('web/images/how_started.jpg')}}"
-                    alt="Man and woman working together"
+                <img src="{{ asset('dist/images/about_last.webp') }}"
+                    alt="Product journey from the production line to the consumer"
                     class="story-img">
             </div>
             <!-- Empty space for image on desktop -->
@@ -821,6 +956,18 @@ END OUR STORY 2 SECTION
 <!-- =========================
 START CLIENT 2 SECTION
 ============================== -->
+{{-- PERSON PHOTOS: put each photo in public/dist/images/ and write its path between the quotes,
+     for example 'dist/images/client_1.webp'. Leave '' to show the grey person icon. --}}
+@php
+    $clientPhotos = [
+        'Rajesh Sharma'    => '',
+        'Priya Nair'       => '',
+        'Michael Anderson' => '',
+        'Sophia Williams'  => '',
+        'Neha Agarwal'     => '',
+        'Vikram Reddy'     => '',
+    ];
+@endphp
 <section class="client-2-area">
     <!-- MAIN TITLE AREA -->
     <div class="container">
@@ -839,58 +986,106 @@ START CLIENT 2 SECTION
             <div class="col-md-12">
                 <div id="client-bg-2-slider" class="owl-carousel all-carousel owl-theme">
                     <div class="client-2-slider">
+                        <div class="client-photo">
+                            @if ($clientPhotos['Rajesh Sharma'])
+                                <img src="{{ asset($clientPhotos['Rajesh Sharma']) }}" alt="Rajesh Sharma">
+                            @else
+                                <i class="fa fa-user"></i>
+                            @endif
+                        </div>
                         <div class="client-2-slider-content">
                             <span><i class="fa fa-quote-left"></i></span>
                             <h3>TRACESCI helped us eliminate blind spots in our distribution network. With end-to-end traceability, we can now verify every product movement and quickly identify supply chain issues.</h3>
-                            <img src="images/client/client-user-1.png" alt="">
+                            <div class="client-person">
+                                <h2>Rajesh Sharma</h2>
+                                <h3>Supply Chain Director, FMCG Company</h3>
+                            </div>
                         </div>
-                        <h2>Rajesh Sharma</h2>
-                        <h3>Supply Chain Director, FMCG Company</h3>
                     </div>
                     <div class="client-2-slider">
+                        <div class="client-photo">
+                            @if ($clientPhotos['Priya Nair'])
+                                <img src="{{ asset($clientPhotos['Priya Nair']) }}" alt="Priya Nair">
+                            @else
+                                <i class="fa fa-user"></i>
+                            @endif
+                        </div>
                         <div class="client-2-slider-content">
                             <span><i class="fa fa-quote-left"></i></span>
                             <h3>The serialization and authentication platform has significantly strengthened our anti-counterfeiting efforts. Our customers can now verify products instantly using a simple scan.</h3>
-                            <img src="images/client/client-user-2.png" alt="">
+                            <div class="client-person">
+                                <h2>Priya Nair</h2>
+                                <h3>Brand Protection Manager, Pharmaceutical Company</h3>
+                            </div>
                         </div>
-                        <h2>Priya Nair</h2>
-                        <h3>Brand Protection Manager, Pharmaceutical Company</h3>
                     </div>
                     <div class="client-2-slider">
+                        <div class="client-photo">
+                            @if ($clientPhotos['Michael Anderson'])
+                                <img src="{{ asset($clientPhotos['Michael Anderson']) }}" alt="Michael Anderson">
+                            @else
+                                <i class="fa fa-user"></i>
+                            @endif
+                        </div>
                         <div class="client-2-slider-content">
                             <span><i class="fa fa-quote-left"></i></span>
                             <h3>TRACESCI's tax stamp and track-and-trace solution has improved compliance monitoring and provided greater visibility into product movement across multiple regions and supply chains.</h3>
-                            <img src="images/client/client-user-3.png" alt="">
+                            <div class="client-person">
+                                <h2>Michael Anderson</h2>
+                                <h3>Compliance Officer, Government Revenue Authority</h3>
+                            </div>
                         </div>
-                        <h2>Michael Anderson</h2>
-                        <h3>Compliance Officer, Government Revenue Authority</h3>
                     </div>
                     <div class="client-2-slider">
+                        <div class="client-photo">
+                            @if ($clientPhotos['Sophia Williams'])
+                                <img src="{{ asset($clientPhotos['Sophia Williams']) }}" alt="Sophia Williams">
+                            @else
+                                <i class="fa fa-user"></i>
+                            @endif
+                        </div>
                         <div class="client-2-slider-content">
                             <span><i class="fa fa-quote-left"></i></span>
                             <h3>The platform enabled us to monitor our agricultural products from production to retail shelves. This transparency has significantly strengthened customer confidence in our brand.</h3>
-                            <img src="images/client/client-user-1.png" alt="">
+                            <div class="client-person">
+                                <h2>Sophia Williams</h2>
+                                <h3>Operations Head, Agro Company</h3>
+                            </div>
                         </div>
-                        <h2>Sophia Williams</h2>
-                        <h3>Operations Head, Agro Company</h3>
                     </div>
                     <div class="client-2-slider">
+                        <div class="client-photo">
+                            @if ($clientPhotos['Neha Agarwal'])
+                                <img src="{{ asset($clientPhotos['Neha Agarwal']) }}" alt="Neha Agarwal">
+                            @else
+                                <i class="fa fa-user"></i>
+                            @endif
+                        </div>
                         <div class="client-2-slider-content">
                             <span><i class="fa fa-quote-left"></i></span>
                             <h3>Implementing TRACESCI's blockchain-powered traceability system has improved product authentication and helped us build stronger trust with distributors and retailers.</h3>
-                            <img src="images/client/client-user-2.png" alt="">
+                            <div class="client-person">
+                                <h2>Neha Agarwal</h2>
+                                <h3>Quality Assurance Director, Cosmetics Company</h3>
+                            </div>
                         </div>
-                        <h2>Neha Agarwal</h2>
-                        <h3>Quality Assurance Director, Cosmetics Company</h3>
                     </div>
                     <div class="client-2-slider">
+                        <div class="client-photo">
+                            @if ($clientPhotos['Vikram Reddy'])
+                                <img src="{{ asset($clientPhotos['Vikram Reddy']) }}" alt="Vikram Reddy">
+                            @else
+                                <i class="fa fa-user"></i>
+                            @endif
+                        </div>
                         <div class="client-2-slider-content">
                             <span><i class="fa fa-quote-left"></i></span>
                             <h3>Our manufacturing and logistics teams now have access to real-time product tracking. The insights generated by TRACESCI have improved efficiency and reduced operational risks.</h3>
-                            <img src="images/client/client-user-3.png" alt="">
+                            <div class="client-person">
+                                <h2>Vikram Reddy</h2>
+                                <h3>Logistics Manager, Consumer Electronics Company</h3>
+                            </div>
                         </div>
-                        <h2>Vikram Reddy</h2>
-                        <h3>Logistics Manager, Consumer Electronics Company</h3>
                     </div>
                 </div>
             </div>

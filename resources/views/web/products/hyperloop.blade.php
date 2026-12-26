@@ -1231,10 +1231,10 @@
     .rz-contact-inner {
         max-width: 1140px;
         margin: 0 auto;
-        padding-left: 60px;             /* extra space on the left of the image */
+        padding-left: 0;                /* extra space on the left of the image */
         display: flex !important;
         align-items: center;            /* image and text vertically centred */
-        gap: 60px;
+        gap: 45px;                      /* SPACE between the image and the text */
     }
 
     .rz-contact-photo,
@@ -1259,7 +1259,7 @@
     @media (min-width: 992px) {
         .rz-contact .rz-contact-inner .rz-contact-photo.visible,
         .rz-contact .rz-contact-inner .rz-contact-photo {
-            left: -100px !important;    /* negative = moves left; use a positive value to move right */
+            left: 0 !important;         /* negative = moves left; use a positive value to move right */
         }
     }
 
@@ -1601,6 +1601,31 @@
     .hl .env-card { background: #fff; }
     .hl .env-card:hover { background: #e9d6ea; }
     .hl .specs-table { overflow: hidden; box-shadow: 0 3px 12px rgba(0, 0, 0, .16); }
+    /* TECHNICAL SPECIFICATIONS: all three cards the same height, same spacing in every row */
+    .hl .tech-grid { align-items: stretch; }
+    .hl .tech-grid > .reveal { display: flex; }
+    .hl .tech-grid .specs-table { display: flex; flex-direction: column; }
+    .hl .tech-grid .specs-table-header { padding: 18px 22px; }
+    .hl .tech-grid .spec-row {
+        flex: 1 0 auto; /* rows grow to fill the card, and always fit their text */
+        min-height: 58px; /* ROW HEIGHT: smallest height of a row */
+    }
+    .hl .tech-grid :is(.spec-key, .spec-key1, .spec-key2) {
+        display: flex;
+        align-items: center;
+        padding: 10px 22px; /* ROW SPACING: top/bottom, left/right */
+        line-height: 1.5;
+    }
+    .hl .tech-grid .spec-val {
+        display: block; /* keeps "220-240 V, 3 KW" and "Up to 200 m/min" on one line */
+        align-self: center;
+        padding: 10px 22px;
+        line-height: 1.5;
+    }
+    @media (min-width: 961px) and (max-width: 1199px) {
+        .hl .tech-grid :is(.specs-table-header, .spec-key, .spec-key1, .spec-key2, .spec-val) { padding-left: 14px; padding-right: 14px; }
+        .hl .tech-grid :is(.spec-key, .spec-key1, .spec-key2) { font-size: 11px; letter-spacing: 0; }
+    }
     .hl .rz-contact-photo { border-radius: var(--radius); }
 
     /* banner card and buttons */
@@ -1623,6 +1648,109 @@
         .hl { --card-text: 14px; }
         body:not(#_) .hl #ind26-hero .ind26-title { font-size: 26px !important; }
     }
+
+    /* IMAGE ZOOM: click a picture to open it full size (same as the Industries page) */
+    .hl .zoomable {
+        cursor: zoom-in;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .hl .zoomable:hover {
+        transform: scale(1.02);
+        box-shadow: 0 16px 48px rgba(122, 13, 125, 0.28) !important;
+    }
+
+    .img-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: rgba(10, 10, 10, 0.88);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .img-modal.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .img-modal-figure {
+        margin: 0;
+        max-width: 100%;
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: scale(.94);
+        transition: transform .3s ease;
+    }
+
+    .img-modal.open .img-modal-figure {
+        transform: scale(1);
+    }
+
+    .img-modal-figure img {
+        display: block;
+        max-width: 92vw;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .img-modal-caption {
+        font-family: 'Raleway', sans-serif;
+        margin-top: 14px;
+        color: #e8e8e8;
+        font-size: 14px;
+        text-align: center;
+        max-width: 760px;
+    }
+
+    .img-modal-close {
+        position: absolute;
+        top: 18px;
+        right: 22px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #000000;
+        font-size: 35px;
+        line-height: 44px;
+        text-align: center;
+        cursor: pointer;
+
+    }
+
+    .img-modal-close:hover {
+        background: #f9f9f9;
+
+    }
+
+    body.img-modal-open {
+        overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .img-modal,
+        .img-modal-figure,
+        .hl .zoomable {
+            transition: none;
+        }
+    }
+    /* both pictures sit in a frame, so the hover shadow goes on the frame */
+    .hl :is(.sb-photo, .rz-contact-photo):hover { box-shadow: 0 16px 48px rgba(122, 13, 125, 0.28); }
 </style>
 
 <div class="hl">
@@ -2026,7 +2154,7 @@
         <div class="sb-photo wow fadeInRight">
             <picture>
                 <source media="(max-width: 767px)" srcset="{{ asset('dist/images/hyperloop_mobile_small.webp') }}">
-                <img src="{{ asset('dist/images/hyperloop_side.webp') }}" alt="Hyperloop inline finishing system">
+                <img src="{{ asset('dist/images/hyperloop_side.webp') }}" alt="Hyperloop inline finishing system" class="zoomable">
             </picture>
         </div>
     </div>
@@ -2203,7 +2331,7 @@
 
         <!-- LEFT: image -->
         <div class="rz-contact-photo reveal">
-            <img src="{{ asset('dist/images/hyperloop_check.webp') }}" alt="Man and woman working together" />
+            <img src="{{ asset('dist/images/hyperloop_check.webp') }}" alt="Man and woman working together" class="zoomable" />
         </div>
 
         <!-- RIGHT: text -->
@@ -2254,6 +2382,15 @@
 </div>
 
 </div>{{-- /.hl --}}
+
+{{-- IMAGE LIGHTBOX MODAL --}}
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+    <button type="button" class="img-modal-close" id="imgModalClose" aria-label="Close image preview">&times;</button>
+    <figure class="img-modal-figure">
+        <img src="" alt="" id="imgModalImg">
+        <figcaption class="img-modal-caption" id="imgModalCaption"></figcaption>
+    </figure>
+</div>
 
 @section('script')
 <script>
@@ -2357,6 +2494,60 @@
             }
         });
     });
+</script>
+
+<script>
+    // Image lightbox: click a picture to view it full size
+    (function() {
+        var modal = document.getElementById('imgModal');
+        var modalImg = document.getElementById('imgModalImg');
+        var caption = document.getElementById('imgModalCaption');
+        var closeBtn = document.getElementById('imgModalClose');
+        var lastFocus = null;
+
+        function openModal(img) {
+            lastFocus = document.activeElement;
+            modalImg.src = img.currentSrc || img.src;
+            modalImg.alt = img.alt || '';
+            caption.textContent = img.alt || '';
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('img-modal-open');
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('img-modal-open');
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        document.querySelectorAll('.hl .zoomable').forEach(function(img) {
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
+            img.addEventListener('click', function() {
+                openModal(img);
+            });
+            img.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(img);
+                }
+            });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+
+        // Click on the dark backdrop (not the image) closes it
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+    })();
 </script>
 @endsection
 @endsection

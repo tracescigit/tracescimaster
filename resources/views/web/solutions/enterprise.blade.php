@@ -9,7 +9,6 @@
         --head: #14130f;
         --body: #5c5a52;
         --accent: #7a0d7d;
-        --light: #e08ee3;
         --h1: 44px;
         --h2: 28px;      /* SECTION HEADING SIZE (same on tablets and phones) */
         --subhead: #343434;
@@ -59,7 +58,6 @@
         line-height: 1.8 !important;
         color: #616161 !important;
     }
-    body:not(#_):not(#__) #ent .dark .subhead { color: rgba(255, 255, 255, .85) !important; } /* white on the black section */
     body:not(#_):not(#__) #ent .subhead { margin: 0 0 8px !important; }
     body:not(#_) #ent :is(.num, .app-chips span, .btn-ts) {
         font-size: var(--small) !important;
@@ -218,22 +216,19 @@
         box-shadow: 0 14px 34px rgba(122, 13, 125, 0.15);
     }
 
-    /* dark capability band */
-    #ent .dark { background: #111; }
-    body:not(#_) #ent .dark :is(h2, h3, .subhead) { color: #fff !important; }
-    body:not(#_) #ent .dark h2 span,
-    body:not(#_) #ent .dark .num { color: var(--light) !important; }
-    body:not(#_) #ent .dark p { color: #c4c4c4 !important; }
+    /* CORE CAPABILITIES: grey section, white boxes, purple on hover */
+    #ent .dark { background: #c9c9c9; } /* SECTION BACKGROUND */
+    body:not(#_):not(#__) #ent .dark .subhead { color: #343434 !important; } /* darker text on the darker grey */
     #ent .tiles {
         grid-template-columns: repeat(3, 1fr);
         gap: 1px;
-        background: rgba(255, 255, 255, .18);
-        border: 1px solid rgba(255, 255, 255, .18);
+        background: #bdbdbd; /* thin lines between the boxes */
+        border: 0;
         border-radius: var(--radius);
         overflow: hidden;
     }
     #ent .tile {
-        background: #111;
+        background: #fff; /* BOX BACKGROUND */
         padding: 28px 24px 30px;
         transition: background .3s ease;
     }
@@ -242,7 +237,7 @@
         display: block;
         margin-bottom: 14px;
     }
-    body:not(#_) #ent .tile:hover :is(p, .num) { color: #fff !important; }
+    body:not(#_) #ent .tile:hover :is(h3, p, .num) { color: #fff !important; }
 
     /* image + text rows */
     #ent .split {
