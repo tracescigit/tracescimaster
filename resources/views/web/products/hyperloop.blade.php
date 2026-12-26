@@ -2331,7 +2331,7 @@
 
         <!-- LEFT: image -->
         <div class="rz-contact-photo reveal">
-            <img src="{{ asset('dist/images/hyperloop_check.webp') }}" alt="Man and woman working together" class="zoomable" />
+            <img src="{{ asset('dist/images/hyperloop_check.webp') }}" alt="Hyperloop Printing" class="zoomable" />
         </div>
 
         <!-- RIGHT: text -->

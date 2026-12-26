@@ -40,7 +40,7 @@ $industryTabs = [
     'id'          => 'ind-apparel',
     'label'       => 'Apparel',
     'title'       => 'Apparel Brand Protection',
-    'image'       => 'dist/images/apparel2.webp',
+    'image'       => 'dist/images/apprel4.webp',
     'description' => 'Add unique, scannable identities to tags and labels so customers can confirm a product is genuine. Track goods from factory to store, detect grey-market diversion, and turn every scan into consumer insight and a direct connection with your brand.',
   ],
 ];

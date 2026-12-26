@@ -3006,7 +3006,7 @@
 
         <!-- LEFT: image -->
         <div class="rz-contact-photo reveal">
-            <img src="{{ asset('dist/images/elite2_sm.webp') }}" alt="Man and woman working together" class="zoomable" />
+            <img src="{{ asset('dist/images/elite2_sm.webp') }}" alt="Elite 4 printing" class="zoomable" />
         </div>
 
         <!-- RIGHT: text -->

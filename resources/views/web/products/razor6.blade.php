@@ -2745,7 +2745,7 @@
 
              <!-- LEFT: image -->
              <div class="rz-contact-photo reveal">
-                 <img src="{{ asset('dist/images/razor_bottom.webp') }}" alt="Man and woman working together" class="zoomable" />
+                 <img src="{{ asset('dist/images/razor_bottom.webp') }}" alt="Razor6 printing" class="zoomable" />
              </div>
 
              <!-- RIGHT: text -->
