@@ -371,6 +371,7 @@
     @media (max-width: 991px) {
         #ent { --h1: 36px; }
         #ent .split { grid-template-columns: 1fr; gap: 30px; }
+        #ent #pricing .split > div:last-child { order: -1; } /* ENTERPRISE PRICING: image first, then the text */
         #ent .cards, #ent .tiles { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 767px) {

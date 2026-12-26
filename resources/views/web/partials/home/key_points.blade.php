@@ -246,17 +246,88 @@ transition: transform 0.2s ease, background 0.2s ease;
 transform: scale(1.08);
 background: #85B9E0;
 }
+/* ---------- TABLETS AND PHONES: one full card at a time; the card grows with its text ---------- */
 @media (max-width: 1100px){
 .integ-main{
+min-height: 0;
 padding: 20px 40px 80px 40px;
 }
-}
-@media (max-width: 700px){
 .integ-stage{
-height: 320px;
+display: grid; /* all cards share one space, so the height always fits the longest text */
+justify-items: center;
+height: auto;
 }
 .integ-card{
-width: 52%;
+grid-area: 1 / 1;
+position: relative;
+left: auto;
+width: 100%;
+max-width: 620px; /* CARD WIDTH on tablets */
+height: auto;
+transform:
+translateX(calc(var(--x) * 0.3)) /* how far the side cards look out */
+scale(calc(1 - var(--abs) * 0.08));
+}
+.integ-cardText,
+.integ-pointersection{
+padding: 0;
+}
+.integ-pointer{
+width: 100%;
+box-sizing: border-box;
+margin: 10px 0 0;
+}
+/* side cards: same layout as the open card, with the text hidden */
+.integ-card:not(.integ-cardActive){
+align-items: stretch;
+justify-content: flex-start;
+text-align: left;
+}
+.integ-card:not(.integ-cardActive) .integ-cardTitle{
+flex-direction: row;
+gap: 12px;
+margin: 0 0 10px;
+visibility: hidden;
+}
+.integ-card:not(.integ-cardActive) .integ-cardLogo{
+font-size: 32px;
+}
+.integ-card:not(.integ-cardActive) .integ-cardText,
+.integ-card:not(.integ-cardActive) .integ-pointersection{
+display: block;
+visibility: hidden;
+}
+}
+@media (max-width: 767px){
+.integ-main{
+padding: 0 30px 50px 30px;
+}
+.integ-crousal{
+margin-top: 40px;
+}
+.integ-card{
+padding: 24px 20px;
+border-radius: 20px;
+transform:
+translateX(calc(var(--x) * 0.12))
+scale(calc(1 - var(--abs) * 0.06));
+}
+.integ-card:not(.integ-cardActive){
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* softer, because the cards sit close together */
+}
+.integ-cardActive{
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+.integ-card::before,
+.integ-card::after{
+display: none; /* only a thin edge of the side cards shows, so no drawing on phones */
+}
+.integ-controls{
+margin-top: 30px;
+}
+.integ-arrow{
+width: 48px;
+height: 48px;
 }
 }
 </style>
