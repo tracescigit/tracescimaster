@@ -1262,6 +1262,14 @@ padding: 0 24px;
 @include('web.partials.home.description')
 
 <!-- refresh-phone -->
+<style>
+  /* SPACE BELOW THE CARDS in "Integrated Printing, Software & Traceability Solutions" (same as the space above the headings) */
+  #printing-systems { padding-bottom: 0 !important; }
+  #printing-systems #wk26-work { padding-bottom: 60px; }
+  @media (max-width: 767px) {
+    #printing-systems #wk26-work { padding-bottom: 40px; }
+  }
+</style>
 <div id="printing-systems" class="refresh-phone padding-content" style="padding-top: 0px !important;">
   <div class="container">
     <div class="row">
@@ -1281,7 +1289,6 @@ padding: 0 24px;
   </div>
   <div class="spacer-20"></div>
   @include('web.partials.home.work')
-  <div class="spacer-100"></div>
 </div>
 </div>
 <!-- features -->

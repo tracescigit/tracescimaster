@@ -181,6 +181,37 @@ font-size: 24px;
 .integ-card:not(.integ-cardActive) .integ-cardLogo{
 font-size: 90px; /* enlarged logo */
 }
+/* BACKGROUND GRAPHICS: a small printing line on the side cards only; it fades out when a card comes to the centre */
+.integ-card::before,
+.integ-card::after{
+content: "";
+position: absolute;
+z-index: -1; /* behind the logo and title */
+pointer-events: none;
+opacity: 0;
+transition: opacity 0.5s ease;
+}
+.integ-card::before{ /* left: paper roll and print head; right: barcode labels and finished roll; line: the paper */
+inset: 0 16px 16px;
+background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='100' viewBox='0 0 190 100'%3E%3Cg fill='none' stroke='%237a0d7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='36' cy='50' r='34'/%3E%3Ccircle cx='36' cy='50' r='26'/%3E%3Ccircle cx='36' cy='50' r='18'/%3E%3Ccircle cx='36' cy='50' r='7' fill='%237a0d7d' stroke='none'/%3E%3Cpath d='M36 84H190'/%3E%3Ccircle cx='92' cy='91' r='6'/%3E%3Ccircle cx='160' cy='91' r='6'/%3E%3Crect x='104' y='12' width='44' height='32' rx='5'/%3E%3Cpath d='M112 22h28M112 44l5 9h18l5-9'/%3E%3Cg fill='%237a0d7d' stroke='none'%3E%3Ccircle cx='119' cy='62' r='2'/%3E%3Ccircle cx='119' cy='72' r='2'/%3E%3Ccircle cx='126' cy='62' r='2'/%3E%3Ccircle cx='126' cy='72' r='2'/%3E%3Ccircle cx='133' cy='62' r='2'/%3E%3Ccircle cx='133' cy='72' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left bottom no-repeat,
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='100' viewBox='0 0 190 100'%3E%3Cg fill='none' stroke='%237a0d7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='154' cy='50' r='34'/%3E%3Ccircle cx='154' cy='50' r='26'/%3E%3Ccircle cx='154' cy='50' r='18'/%3E%3Ccircle cx='154' cy='50' r='7' fill='%237a0d7d' stroke='none'/%3E%3Cpath d='M0 84H154'/%3E%3Ccircle cx='30' cy='91' r='6'/%3E%3Ccircle cx='98' cy='91' r='6'/%3E%3Crect x='12' y='42' width='36' height='34' rx='3'/%3E%3Cg fill='%237a0d7d' stroke='none'%3E%3Crect x='18' y='49' width='3' height='20'/%3E%3Crect x='23' y='49' width='1.5' height='20'/%3E%3Crect x='27' y='49' width='3' height='20'/%3E%3Crect x='32' y='49' width='1.5' height='20'/%3E%3Crect x='36' y='49' width='1.5' height='20'/%3E%3Crect x='40' y='49' width='3' height='20'/%3E%3C/g%3E%3Crect x='62' y='42' width='36' height='34' rx='3'/%3E%3Cg fill='%237a0d7d' stroke='none'%3E%3Crect x='68' y='49' width='3' height='20'/%3E%3Crect x='73' y='49' width='1.5' height='20'/%3E%3Crect x='77' y='49' width='3' height='20'/%3E%3Crect x='82' y='49' width='1.5' height='20'/%3E%3Crect x='86' y='49' width='1.5' height='20'/%3E%3Crect x='90' y='49' width='3' height='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right bottom no-repeat,
+linear-gradient(#7a0d7d, #7a0d7d) center bottom 15px / calc(100% - 378px) 2px no-repeat;
+}
+.integ-card::after{ /* print registration marks in the top corners */
+inset: 22px;
+background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg fill='none' stroke='%237a0d7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='15' cy='15' r='8'/%3E%3Cpath d='M15 1v28M1 15h28'/%3E%3C/g%3E%3C/svg%3E") left top no-repeat,
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg fill='none' stroke='%237a0d7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='15' cy='15' r='8'/%3E%3Cpath d='M15 1v28M1 15h28'/%3E%3C/g%3E%3C/svg%3E") right top no-repeat;
+}
+.integ-card:not(.integ-cardActive)::before,
+.integ-card:not(.integ-cardActive)::after{ opacity: 0.3; } /* GRAPHICS STRENGTH: higher = darker */
+@media (max-width: 1330px){ /* narrower cards: the drawing gets smaller to fit */
+.integ-card::before{ background-size: 50% auto, 50% auto, 0 0; }
+}
+@media (max-width: 700px){
+.integ-card::after{ display: none; }
+}
 /* active card's text fades in when the card comes to the centre */
 .integ-cardActive .integ-cardText,
 .integ-cardActive .integ-pointersection{

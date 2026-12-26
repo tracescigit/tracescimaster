@@ -74,7 +74,7 @@ $workTabs = [
 [
 'title' => 'Cloud',
 'subtitle' => 'One platform. Every stakeholder. Zero counterfeits.',
-'image' => 'dist/images/analytics.webp',
+'image' => 'dist/images/cloud2.webp',
 'description' => 'Serialize every product unit with a unique QR code and track its complete journey from manufacturer to end consumer. Accessible by brands, inspectors and governments, with real-time fraud alerts and blockchain-backed traceability on one unified platform.',
 'tags' => [
 'Anti-Counterfeiting and Verification',
@@ -87,7 +87,7 @@ $workTabs = [
 [
 'title' => 'Enterprise',
 'subtitle' => 'Full control. Every stakeholder. Zero counterfeits.',
-'image' => 'dist/images/enterprise.webp',
+'image' => 'dist/images/analytics2.webp',
 'description' => 'A fully customized, large-scale serialization and authentication platform for governments, large brands and enterprises. Hosted, on-premise or dedicated portal, with role-based access and support for unlimited brands, SKUs and product volumes.',
 'tags' => [
 'Fully Customized Platform',
@@ -137,7 +137,7 @@ $workTabs = [
   /* TAB COLOURS: white with black text and a shadow; the open tab is purple */
   #wk26-work .wk26-tab {
     width: 100%;
-    text-align: left;
+    text-align: center;
     padding: 16px 22px;
     border: 0;
     border-radius: 30px;
@@ -159,7 +159,7 @@ $workTabs = [
   #wk26-work .wk26-tab.is-active:hover {
     background: #7a0d7d;
     color: #fff;
-  }
+  } 
 
   #wk26-work .wk26-tab:focus-visible {
     outline: 2px solid #7a0d7d;

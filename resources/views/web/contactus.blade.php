@@ -171,6 +171,82 @@
     }
 
     /* =====================================================================
+       PARTNER WITH US
+       ===================================================================== */
+    .ct .pw {
+        padding: var(--section-space) 0;
+        background: #c9c9c9; /* SECTION BACKGROUND */
+    }
+    body:not(#_):not(#__) .ct .pw .riven-heading p { color: #343434 !important; } /* darker text on the grey */
+    .ct .pw-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+    .ct .pw-card {
+        padding: 32px 24px;
+        text-align: center;
+        background: #fff; /* CARD BACKGROUND */
+        border-radius: var(--radius);
+        transition: background .3s ease;
+    }
+    .ct .pw-card i {
+        display: block;
+        margin-bottom: 18px;
+        font-size: 34px;
+        line-height: 1;
+        color: #7a0d7d;
+        transition: color .3s ease;
+    }
+    body:not(#_):not(#__) .ct .pw-card h3 {
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #343434 !important;
+        margin: 0 0 12px !important;
+        padding: 0 !important;
+    }
+    body:not(#_):not(#__) .ct .pw :is(.pw-card p, .pw-end p) {
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.8 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #5c5a52 !important;
+        margin: 0 !important;
+    }
+    .ct .pw-card:hover { background: #7a0d7d; }
+    body:not(#_):not(#__) .ct .pw .pw-card:hover :is(h3, p, i) { color: #fff !important; }
+    .ct .pw-end { margin-top: 36px; text-align: center; }
+    body:not(#_):not(#__) .ct .pw .pw-end p { color: #343434 !important; margin: 0 0 22px !important; }
+    body:not(#_):not(#__) .ct .pw-btn {
+        display: inline-block;
+        height: 52px;
+        padding: 0 40px;
+        line-height: 48px !important;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        letter-spacing: .06em !important;
+        text-transform: uppercase !important;
+        text-decoration: none !important;
+        color: #fff !important;
+        background: #7a0d7d;
+        border: 2px solid #7a0d7d;
+        border-radius: var(--radius);
+        transition: all .2s ease;
+    }
+    body:not(#_):not(#__) .ct .pw-btn:hover { background: #14130f; border-color: #14130f; }
+    @media (max-width: 1199px) {
+        .ct .pw-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+        .ct .pw-cards { grid-template-columns: 1fr; gap: 16px; }
+        body:not(#_):not(#__) .ct .pw-card h3 { font-size: 18px !important; }
+    }
+
+    /* =====================================================================
        GET IN TOUCH
        ===================================================================== */
     body:not(#_) .ct .contact-box {
@@ -268,6 +344,43 @@
         </div>
     </div>
 </section>
+
+{{-- PARTNER WITH US --}}
+<section id="partner_with_us" class="pw">
+    <div class="container">
+        <div class="riven-heading text-center">
+            <h2><span>Partner</span> With Us</h2>
+            <p class="text">Join Tracesci to bring secure printing, product authentication and traceability to more businesses.</p>
+        </div>
+        <div class="pw-cards">
+            <div class="pw-card">
+                <i class="fa fa-users" aria-hidden="true"></i>
+                <h3>Resellers and Distributors</h3>
+                <p>Offer our printing systems and traceability software to customers in your region.</p>
+            </div>
+            <div class="pw-card">
+                <i class="fa fa-cogs" aria-hidden="true"></i>
+                <h3>System Integrators</h3>
+                <p>Connect our platform with ERP, warehouse and production systems for your clients.</p>
+            </div>
+            <div class="pw-card">
+                <i class="fa fa-print" aria-hidden="true"></i>
+                <h3>Printers and Converters</h3>
+                <p>Add serialized QR codes, barcodes and security printing to the labels and packaging you already produce.</p>
+            </div>
+            <div class="pw-card">
+                <i class="fa fa-plug" aria-hidden="true"></i>
+                <h3>Technology Partners</h3>
+                <p>Combine your hardware or software with our authentication and traceability platform.</p>
+            </div>
+        </div>
+        <div class="pw-end">
+            <p>Have a market, a customer or an idea in mind? Tell us about your business, and our team will contact you.</p>
+            <a class="pw-btn" href="#get_in_touch">Become a Partner</a>
+        </div>
+    </div>
+</section>
+
 <div id="get_in_touch" class="contact-box padding-content content-section">
     <div class="container">
         <div class="row">

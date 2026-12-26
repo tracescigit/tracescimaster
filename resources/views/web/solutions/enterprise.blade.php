@@ -256,6 +256,18 @@
         transition: transform .3s ease;
     }
     #ent .industry-img:hover { transform: scale(1.02); }
+    /* IMAGE HEIGHT = TEXT HEIGHT on computers. "center" is the part of the picture that stays visible */
+    @media (min-width: 1200px) {
+        #ent .split { align-items: stretch; }
+        #ent .split > div { position: relative; }
+        #ent .split .industry-img {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
     #ent .sub-list { padding-left: 22px; margin: 0 0 22px; }
     #ent .sub-list li { list-style: disc; }
     #ent .app-chips { display: flex; flex-wrap: wrap; gap: 12px 10px; margin: 18px 0 0; }
@@ -529,7 +541,7 @@
                 <a href="mailto:wecare@tracesci.in" class="btn-ts"><i class="fa fa-envelope"></i> wecare@tracesci.in</a>
             </div>
             <div class="wow fadeInRight">
-                <img src="{{ asset('dist/images/enterprise_pricing.jpg') }}" alt="Tracesci Enterprise Pricing" class="industry-img">
+                <img src="{{ asset('dist/images/pricing.webp') }}" alt="Tracesci Enterprise Pricing" class="industry-img">
             </div>
             </div>
         </div>
@@ -568,9 +580,9 @@
         <div class="marquee">
             <div class="marquee-track">
                 @foreach (range(1, 4) as $copy)
-                    @foreach (['Apparel', 'Food', 'Automobile', 'Tobacco', 'Pharma', 'Beverages'] as $i => $name)
+                    @foreach (['Apparel' => 'apparel3.webp', 'Food' => 'food_product.webp', 'Automobile' => 'automobile3.webp', 'Tobacco' => 'tobbaco2.webp', 'Pharma' => 'pharma_bullet.webp', 'Beverages' => 'drink2.webp'] as $name => $image)
                         <div class="marquee-item">
-                            <img src="{{ asset('web/images/Picture'.($i + 1).'.jpg') }}" alt="{{ $name }}">
+                            <img src="{{ asset('/dist/images/'.$image) }}" alt="{{ $name }}">
                             <h3>{{ $name }}</h3>
                         </div>
                     @endforeach

@@ -7,6 +7,14 @@
 @php
 // BANNER VIDEO: file lives in public/web/videos/. Change only this line to swap the video.
 $bannerVideo  = 'web/videos/banner_video_3.mp4';
+
+// FLOATING CARD: products shown one after another, in this order.
+// 'label' = purple label on computers, 'short' = the same label on phones.
+$promoCards = [
+  ['name' => 'Elite 4',   'label' => 'Color Variable Data Printing', 'short' => 'Color VDP'],
+  ['name' => 'Razor 6',   'label' => 'Variable Data Printing',       'short' => 'VDP'],
+  ['name' => 'Hyperloop', 'label' => 'Color Variable Data Printing', 'short' => 'Color VDP'],
+];
 @endphp
 
 <style>
@@ -413,6 +421,35 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     font-family: "Raleway", sans-serif;
   }
 
+  /* CHANGING CONTENT: the old product moves up and out, the next one comes in from below */
+  #bn26-banner .bn26-roll {
+    display: grid;       /* all products share one space, so the card never changes height */
+    overflow: hidden;
+  }
+
+  #bn26-banner .bn26-roll-item {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transform: translateY(100%);   /* waiting below */
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  #bn26-banner .bn26-roll-item.is-on,
+  #bn26-banner .bn26-roll-item.is-out {
+    transition: transform .5s ease, opacity .5s ease, visibility .5s; /* MOVE SPEED */
+  }
+
+  #bn26-banner .bn26-roll-item.is-on {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #bn26-banner .bn26-roll-item.is-out {
+    transform: translateY(-100%);  /* moves up */
+  }
+
   /* label pill: purple capsule with a barcode icon and a soft light sweep */
   #bn26-banner .bn26-promo-present small {
     position: relative;
@@ -540,6 +577,11 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     #bn26-banner .bn26-contact-tag i,
     #bn26-banner .bn26-promo-present small:after {
       animation: none;
+    }
+
+    #bn26-banner .bn26-roll-item {
+      transform: none !important;
+      transition: none !important;
     }
   }
 
@@ -702,18 +744,24 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     <div class="bn26-veil"></div>
   </div>
 
-  {{-- Product info card: right corner, sticky on scroll (static Elite 4 content for now) --}}
+  {{-- Product info card: right corner, sticky on scroll (products come from $promoCards at the top) --}}
   <div class="bn26-contact">
     <div class="bn26-contact-tag"><i></i> At a glance</div>
-    <div class="bn26-promo-present">
-      <small>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12" /></svg>
-        <span class="vdp-full">Color Variable Data Printing</span>
-        <span class="vdp-short" aria-label="Variable Data Printing">Color VDP</span>
-      </small>
-      <strong>Elite 4</strong>
+    <div class="bn26-roll">
+      @foreach ($promoCards as $promo)
+      <div class="bn26-roll-item {{ $loop->first ? 'is-on' : '' }}">
+        <div class="bn26-promo-present">
+          <small>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12" /></svg>
+            <span class="vdp-full">{{ $promo['label'] }}</span>
+            <span class="vdp-short">{{ $promo['short'] }}</span>
+          </small>
+          <strong>{{ $promo['name'] }}</strong>
+        </div>
+        <p>Questions about {{ $promo['name'] }}? Talk to our experts and learn everything in detail.</p>
+      </div>
+      @endforeach
     </div>
-    <p>Questions about Elite4? Talk to our experts and learn everything in detail.</p>
     <a class="bn26-contact-btn" href="{{ \Illuminate\Support\Facades\Route::has('get_in_touch') ? route('get_in_touch') : route('contact-us') }}">Contact Us</a>
   </div>
 
@@ -803,6 +851,26 @@ $bannerVideo  = 'web/videos/banner_video_3.mp4';
     v.addEventListener('error', function() {
       console.log('Banner video error', v.error && v.error.code, v.currentSrc);
     });
+  })();
+</script>
+
+<script>
+  /* Floating card: shows the next product every 2 seconds */
+  (function() {
+    var EVERY = 2000; // CHANGE TIME in ms: 2000 = 2 seconds
+    var items = document.querySelectorAll('#bn26-banner .bn26-roll-item');
+    if (items.length < 2) return;
+    var now = 0;
+
+    setInterval(function() {
+      if (document.hidden) return;
+      var old = items[now];
+      now = (now + 1) % items.length;
+      items.forEach(function(item) { item.classList.remove('is-out'); }); // back below, ready for its next turn
+      old.classList.remove('is-on');
+      old.classList.add('is-out');
+      items[now].classList.add('is-on');
+    }, EVERY);
   })();
 </script>
 
