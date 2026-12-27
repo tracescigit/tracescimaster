@@ -468,8 +468,11 @@
     }
 
     @media (max-width: 767px) {
-        /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
-        #ind26-hero .ind26-inner { align-items: flex-end; }
+        /* PHONE BANNER IMAGE: change the file name here (computers and tablets keep the theme's picture) */
+        #ind26-hero .ind26-bg { background-image: url('{{ asset('dist/images/about_banner_mobile.webp') }}') !important; }
+
+        /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
+        #ind26-hero .ind26-inner { align-items: center; padding: 84px var(--side-space) calc(84px - 5vh); } /* top space keeps the card clear of the menu */
         #ind26-hero .ind26-card { padding: 10px 0; }
         #ind26-hero .ind26-textbox { padding: 22px 18px; }
         body:not(#_) #ind26-hero .ind26-title { font-size: 30px !important; margin-bottom: 14px !important; }
@@ -695,6 +698,39 @@
 
     @media (max-width: 767px) {
         .ab { --h3: 18px; }
+        .ab { --side-space: 24px; } /* SIDE SPACE ON PHONES: left and right, for the banner card and every section */
+
+        /* the same left and right margin for every section below the banner */
+        body:not(#_):not(#__) .ab .container {
+            padding-left: var(--side-space) !important;
+            padding-right: var(--side-space) !important;
+        }
+        body:not(#_):not(#__) .ab .container > .row {
+            margin-left: -15px !important;
+            margin-right: -15px !important;
+        }
+        body:not(#_):not(#__) .ab .container > .row > :is([class*="col-"], .our-story-2-head) {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+        body:not(#_):not(#__) .ab .our-story-2 .our-story-inner {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        body:not(#_):not(#__) .ab .our-philosophy-inner {
+            padding-left: var(--side-space) !important;
+            padding-right: var(--side-space) !important;
+        }
+        body:not(#_):not(#__) .ab :is(.welcome-2-right-content, .our-philosophy-area .row) > [class*="col-"] {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        /* client cards: level with the other sections (the 10px at each side keeps room for the shadow) */
+        body:not(#_):not(#__) .ab #client-bg-2-slider {
+            width: calc(100% + 20px) !important;
+            margin-left: -10px !important;
+            margin-right: -10px !important;
+        }
     }
     @media (max-width: 480px) {
         .ab { --card-text: 14px; }

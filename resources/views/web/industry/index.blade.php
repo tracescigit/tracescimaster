@@ -742,6 +742,77 @@
         }
     }
 
+    /* PHONES AND TABLETS: picture first, then the heading and text (Pharma, Packaging), same as Wood and Foam */
+    @media (max-width: 991px) {
+        :is(#pharmaceutical, #corrugation) .row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        :is(#pharmaceutical, #corrugation) .row > [class*="col-"] {
+            width: 100%;
+        }
+
+        :is(#pharmaceutical, #corrugation) .row > .img-fit {
+            order: -1;
+            margin-top: 0 !important;
+            margin-bottom: 25px;
+        }
+    }
+
+    /* PHONES AND TABLETS: the same left and right margin for every section below the banner */
+    :root { --side-space: 15px; }
+    @media (max-width: 767px) {
+        :root { --side-space: 24px; } /* SIDE SPACE ON PHONES: left and right, change this one value */
+    }
+    @media (max-width: 991px) {
+        body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) .container {
+            padding-left: var(--side-space) !important;
+            padding-right: var(--side-space) !important;
+        }
+
+        body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) .container > .row {
+            margin-left: -15px !important;
+            margin-right: -15px !important;
+        }
+
+        body:not(#_) :is(#overview, .industry-section, #other-industries, .product_demo) .container > .row > [class*="col-"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        body:not(#_) .industry-section .main-title {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* bullets start level with the text above them */
+        .industry-section .sub-list { padding-left: 18px; }
+    }
+
+    /* PHONES: buttons in the centre */
+    @media (max-width: 767px) {
+        .industry-section .main-title .industry-cta {
+            display: flex;
+            width: fit-content;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* grey section: both buttons in the centre, 12px apart */
+        .id-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .id-actions .sol-dd { margin-right: 0; }
+    }
+
     /* OTHER INDUSTRIES: no extra theme space above the heading */
     #other-industries .title-block,
     #other-industries .riven-heading,
@@ -805,6 +876,12 @@
         background-position: center;
         background-repeat: no-repeat;
         pointer-events: none;
+    }
+
+    /* BANNER IMAGES: the two file names are set in the HTML below (--bg = computers and tablets, --bg-phone = phones) */
+    #ind26-hero .ind26-bg { background-image: var(--bg); }
+    @media (max-width: 767px) {
+        #ind26-hero .ind26-bg { background-image: var(--bg-phone); }
     }
 
     /* DARK FILM over the image: flat 30% black (raise .3 to darken) */
@@ -976,6 +1053,12 @@
     }
 
     @media (max-width: 767px) {
+
+        /* BANNER CARD: left and right margin on phones, same as the sections below (--side-space) */
+        #ind26-hero .ind26-inner {
+            padding-left: var(--side-space);
+            padding-right: var(--side-space);
+        }
 
         #ind26-hero .ind26-card {
             padding: 10px 0;
@@ -1162,7 +1245,7 @@
 
 {{-- HERO (styled like the home banner: soft white see-through panel, Raleway, #7a0d7d highlights) --}}
 <section class="ind26-hero" id="ind26-hero">
-    <div class="ind26-bg" style="background-image:url('{{ asset('dist/images/industry_banner.webp') }}');"></div>
+    <div class="ind26-bg" style="--bg:url('{{ asset('dist/images/industry_banner.webp') }}'); --bg-phone:url('{{ asset('dist/images/industry_banner_mobile.webp') }}');"></div>
     <div class="ind26-veil"></div>
 
     <div class="ind26-inner">

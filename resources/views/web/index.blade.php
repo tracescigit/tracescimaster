@@ -495,12 +495,84 @@
     padding: 0 !important;
   }
 
+  /* "Integrated Printing..." section: same space between the heading and the subheading as the other sections.
+     The theme styles this block separately, so everything that can move the two lines is cleared here. */
+  body:not(#_):not(#__):not(#___):not(#____) #printing-systems .main-title > :is(h2, h3) {
+    display: block !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    float: none !important;
+    transform: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border: 0 !important;
+  }
+
+  body:not(#_):not(#__):not(#___):not(#____) #printing-systems .main-title > h2 { margin: 0 0 14px !important; } /* SPACE BETWEEN HEADING AND SUBHEADING */
+
+  body:not(#_):not(#__):not(#___):not(#____) #printing-systems .main-title > h2 span {
+    display: inline !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: inherit !important;
+  }
+
+  body:not(#_):not(#__):not(#___):not(#____) #printing-systems .main-title > :is(h2, h3)::before,
+  body:not(#_):not(#__):not(#___):not(#____) #printing-systems .main-title > :is(h2, h3)::after { display: none !important; }
+
   @media (max-width: 991px) {
     :root { --ts-h1: 36px; } /* banner title on tablets */
   }
 
   @media (max-width: 767px) {
     body:not(#_):not(#__):not(#___) .main-title { padding: 40px 0 20px !important; }
+  }
+
+  /* PHONES: the same left and right space for the banner cards and every section (also covers the included sections) */
+  @media (max-width: 767px) {
+    :root { --side-space: 24px; } /* SIDE SPACE ON PHONES: left and right, change this one value */
+
+    body:not(#_):not(#__):not(#___):not(#____) :is(#printing-systems, .solution-area, #howitworks, #home-blogs) .container {
+      padding-left: var(--side-space) !important;
+      padding-right: var(--side-space) !important;
+    }
+
+    body:not(#_):not(#__):not(#___):not(#____) :is(#printing-systems, .solution-area, #howitworks, #home-blogs) .container > .row {
+      margin-left: -15px !important;
+      margin-right: -15px !important;
+    }
+
+    body:not(#_):not(#__):not(#___):not(#____) :is(#printing-systems, .solution-area, #howitworks, #home-blogs) .container > .row > [class*="col-"] {
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+    }
+
+    body:not(#_):not(#__):not(#___):not(#____) :is(#bn26-banner .bn26-inner, .tsci-problem, #wk26-work .wk26-wrap, #it26-industries .it26-tabs, #it26-industries .it26-overlay, #custom-software-integration, #help26) {
+      padding-left: var(--side-space) !important;
+      padding-right: var(--side-space) !important;
+    }
+
+    body:not(#_):not(#__):not(#___):not(#____) #bn26-banner .bn26-contact { right: var(--side-space) !important; } /* small "At a glance" card */
+
+    /* BANNER CARD ON PHONES: center = middle of the screen; flex-end = near the bottom */
+    body:not(#_):not(#__):not(#___):not(#____) #bn26-banner .bn26-inner {
+      align-items: center !important;
+      padding-top: 84px !important; /* keeps the card clear of the menu */
+      padding-bottom: 84px !important;
+    }
+
+    /* small card on phones: only "At a glance" and the Contact Us button */
+    body:not(#_):not(#__):not(#___):not(#____) #bn26-banner .bn26-contact { width: auto !important; }
+    body:not(#_):not(#__):not(#___):not(#____) #bn26-banner .bn26-contact .bn26-roll { display: none !important; }
+
+    /* the small "At a glance" card waits until the banner card has scrolled away, so the two never overlap */
+    body:not(#_):not(#__):not(#___):not(#____) #bn26-banner .bn26-contact.is-waiting {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
   }
 </style>
 @php
@@ -1257,6 +1329,22 @@ padding: 0 24px;
 
 <!-- BANNER (video hero) -->
 @include('web.partials.home.banner')
+<script>
+  // PHONES: show the small "At a glance" card only after the banner card has scrolled away (the hiding itself is in the CSS above)
+  (function() {
+    var card = document.querySelector('#bn26-banner .bn26-contact');
+    var main = document.querySelector('#bn26-banner .bn26-textbox');
+    if (!card || !main) return;
+
+    function check() {
+      card.classList.toggle('is-waiting', main.getBoundingClientRect().bottom > 70); // 70 = where the small card sticks
+    }
+
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+  })();
+</script>
 
 <!-- the content -->
 @include('web.partials.home.description')
@@ -1268,6 +1356,9 @@ padding: 0 24px;
   #printing-systems #wk26-work { padding-bottom: 60px; }
   @media (max-width: 767px) {
     #printing-systems #wk26-work { padding-bottom: 40px; }
+    /* SPACE ABOVE THE "SYSTEMS" AND "SOFTWARE" BUTTONS on phones */
+    body:not(#_) #printing-systems #wk26-work { margin-top: 0 !important; padding-top: 20px !important; }
+    #printing-systems > .spacer-20 { display: none; }
   }
 </style>
 <div id="printing-systems" class="refresh-phone padding-content" style="padding-top: 0px !important;">
@@ -1292,6 +1383,59 @@ padding: 0 24px;
 </div>
 </div>
 <!-- features -->
+<style>
+  /* "COMPLETE SOLUTIONS" ON PHONES: icon and heading on one line, text below */
+  @media (max-width: 767px) {
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content {
+      display: grid !important;
+      grid-template-columns: 32px minmax(0, 1fr);
+      column-gap: 12px; /* SPACE BETWEEN ICON AND HEADING */
+      row-gap: 10px; /* SPACE BETWEEN HEADING AND TEXT */
+      align-items: center;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0 0 32px !important; /* SPACE BETWEEN THE SIX ITEMS */
+      padding: 0 !important;
+      border: 0 !important;
+      text-align: left !important;
+    }
+
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content::before,
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content::after,
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content > a { display: none !important; } /* the links are empty */
+
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content > :is(span, h2, p) {
+      position: static !important;
+      float: none !important;
+      transform: none !important;
+      width: auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+    }
+
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content > span { grid-area: 1 / 1; display: block !important; line-height: 1 !important; }
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content > h2 { grid-area: 1 / 2; font-size: 18px !important; line-height: 1.35 !important; } /* HEADING SIZE: same as the other card titles on phones */
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content > p { grid-area: 2 / 1 / auto / -1; }
+
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-single-content > span i {
+      position: static !important;
+      display: block !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font-size: 30px !important; /* ICON SIZE */
+      line-height: 1 !important;
+    }
+
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-content .row > div { margin-bottom: 0 !important; }
+    body:not(#_):not(#__):not(#___):not(#____) .solution-area .solution-content .row > div:last-child .solution-single-content { margin-bottom: 40px !important; } /* SPACE BELOW THE LAST ITEM */
+  }
+</style>
 <div class="solution-area" style="padding: 0px 0;background-color:#fff;">
   <!-- MAIN TITLE AREA -->
   <div class="container">

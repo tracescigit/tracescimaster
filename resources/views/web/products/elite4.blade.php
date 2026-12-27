@@ -1832,8 +1832,8 @@
     }
 
     @media (max-width: 767px) {
-        /* PHONE POSITION: flex-end = near the bottom, so more of the machine shows; center = same as desktop */
-        #ind26-hero .ind26-inner { align-items: flex-end; }
+        /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
+        #ind26-hero .ind26-inner { align-items: center; padding: 84px var(--side-space) calc(84px - 5vh); } /* top space keeps the card clear of the menu */
         #ind26-hero .ind26-card { padding: 10px 0; }
         #ind26-hero .ind26-textbox { padding: 22px 18px; }
         body:not(#_) #ind26-hero .ind26-eyebrow { margin-bottom: 14px !important; }
@@ -2145,9 +2145,10 @@
         #ancillary { padding-top: 20px; }
         .sb-section { padding: 50px 20px !important; }
         .sb-panel { grid-template-columns: 1fr; height: auto; gap: 18px; }
-        .sb-photo { order: -1; height: 230px; }
-        .sb-photo picture { display: block; height: 100%; }
-        .sb-photo img { object-fit: contain; }
+        /* PHONE IMAGE: the box takes the shape of the picture, so there is no white space at the sides */
+        .sb-photo { order: -1; height: auto; }
+        .sb-photo picture { display: block; }
+        .sb-photo img { height: auto !important; aspect-ratio: 3 / 2; object-fit: cover; } /* 3 / 2 = shape of the phone picture (1200 x 800) */
     }
 
     /* tablets: one table / card per row, so nothing runs off the screen */
@@ -2269,12 +2270,87 @@
 
     @media (max-width: 767px) {
         .hl { --h3: 18px; }
+        .hl { --side-space: 24px; } /* SIDE SPACE ON PHONES: left and right, for the banner card and every section */
+
+        /* the same left and right margin for every section below the banner */
+        body:not(#_):not(#__) .hl :is(#different, #ancillary, .sb-section, .rz-contact, .product_demo) {
+            padding-left: var(--side-space) !important;
+            padding-right: var(--side-space) !important;
+        }
+        body:not(#_):not(#__) .hl :is(.solution-area > .container, .solution-content > .container) {
+            padding-left: var(--side-space) !important;
+            padding-right: var(--side-space) !important;
+        }
+        body:not(#_):not(#__) .hl :is(#different, .product_demo) .container {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        body:not(#_):not(#__) .hl .container > .row {
+            margin-left: -15px !important;
+            margin-right: -15px !important;
+        }
+        body:not(#_):not(#__) .hl .container > .row > [class*="col-"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
         body:not(#_) .hl #ind26-hero .ind26-title { font-size: 30px !important; }
         body:not(#_) .hl #ind26-hero .ind26-text { font-size: 16px !important; }
     }
     @media (max-width: 480px) {
         .hl { --card-text: 14px; }
         body:not(#_) .hl #ind26-hero .ind26-title { font-size: 26px !important; }
+    }
+
+    /* "CORE SOLUTIONS" ON PHONES: icon and heading on one line, text below (same as Complete Solutions on the home page) */
+    @media (max-width: 767px) {
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content {
+            display: grid !important;
+            grid-template-columns: 32px minmax(0, 1fr);
+            column-gap: 12px; /* SPACE BETWEEN ICON AND HEADING */
+            row-gap: 10px; /* SPACE BETWEEN HEADING AND TEXT */
+            align-items: center;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 0 32px !important; /* SPACE BETWEEN THE SIX ITEMS */
+            padding: 0 !important;
+            border: 0 !important;
+            text-align: left !important;
+        }
+
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content::before,
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content::after,
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content > a { display: none !important; } /* the links are empty */
+
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content > :is(span, h2, p) {
+            position: static !important;
+            float: none !important;
+            transform: none !important;
+            width: auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: left !important;
+        }
+
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content > span { grid-area: 1 / 1; display: block !important; line-height: 1 !important; }
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content > h2 { grid-area: 1 / 2; }
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content > p { grid-area: 2 / 1 / auto / -1; }
+
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-single-content > span i {
+            position: static !important;
+            display: block !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 30px !important; /* ICON SIZE */
+            line-height: 1 !important;
+        }
+
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-content .row > div { margin-bottom: 0 !important; }
+        body:not(#_):not(#__):not(#___) .hl .solution-area .solution-content .row > div:last-child .solution-single-content { margin-bottom: 0 !important; }
     }
 
     /* IMAGE ZOOM: click a picture to open it full size (same as the Industries page) */
@@ -2837,7 +2913,7 @@
         <!-- RIGHT: image -->
         <div class="sb-photo wow fadeInRight">
             <picture>
-                <source media="(max-width: 767px)" srcset="{{ asset('dist/images/elite4_mobile.png') }}">
+                <source media="(max-width: 767px)" srcset="{{ asset('dist/images/elite4_mobile_new.webp') }}">
                 <img src="{{ asset('dist/images/elite4_new.webp') }}" alt="Elite4 multicolor inkjet printing system" class="zoomable">
             </picture>
         </div>

@@ -148,8 +148,8 @@
   }
 
   @media (max-width: 767px) {
-    /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
-    #ind26-hero .ind26-inner { align-items: flex-end; }
+    /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
+    #ind26-hero .ind26-inner { align-items: center; padding: 84px var(--side-space) calc(84px - 5vh); } /* top space keeps the card clear of the menu */
     #ind26-hero .ind26-card { padding: 10px 0; }
     #ind26-hero .ind26-textbox { padding: 22px 18px; }
     body:not(#_) #ind26-hero .ind26-title { font-size: 30px !important; margin-bottom: 14px !important; }
@@ -192,6 +192,25 @@
 
   @media (max-width: 767px) {
     .pl { --h3: 18px; }
+    .pl { --side-space: 24px; } /* SIDE SPACE ON PHONES: left and right, for the banner card and the policy text */
+
+    /* headings, text and lists all start and end at the same place */
+    body:not(#_):not(#__) .pl .wrapper > .container {
+      padding-left: var(--side-space) !important;
+      padding-right: var(--side-space) !important;
+    }
+    body:not(#_):not(#__) .pl .wrapper > .container :is(div, h4, p, li) {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    body:not(#_):not(#__) .pl .wrapper > .container ul {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 18px !important; /* bullets start level with the text above them */
+      padding-right: 0 !important;
+    }
   }
 </style>
 

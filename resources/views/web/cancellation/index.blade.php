@@ -149,8 +149,8 @@
   }
 
   @media (max-width: 767px) {
-    /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
-    #ind26-hero .ind26-inner { align-items: flex-end; }
+    /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
+    #ind26-hero .ind26-inner { align-items: center; padding: 84px 15px calc(84px - 5vh); } /* top space keeps the card clear of the menu */
     #ind26-hero .ind26-card { padding: 10px 0; }
     #ind26-hero .ind26-textbox { padding: 22px 18px; }
     body:not(#_) #ind26-hero .ind26-title { font-size: 30px !important; margin-bottom: 14px !important; }
@@ -187,6 +187,9 @@
     color: #7a0d7d !important;
     margin-top: 0 !important;
   }
+  /* GAP between a heading and its text (the empty line after each heading is hidden) */
+  body:not(#_):not(#__) .pl .wrapper h4 { margin-bottom: 10px !important; padding-bottom: 0 !important; }
+  body:not(#_) .pl .wrapper li > br { display: none; }
   body:not(#_):not(#__) .pl .wrapper li a { font-weight: 700 !important; color: #7a0d7d !important; }
   body:not(#_):not(#__) .pl .wrapper li a:hover { color: #14130f !important; }
 

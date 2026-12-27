@@ -287,8 +287,11 @@
   }
 
   @media (max-width: 767px) {
-    /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
-    #ind26-hero .ind26-inner { align-items: flex-end; }
+    /* PHONE BANNER IMAGE: change the file name here (computers and tablets keep the theme's picture) */
+    #ind26-hero .ind26-bg { background-image: url('{{ asset('dist/images/blog_banner_mobile.webp') }}') !important; }
+
+    /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
+    #ind26-hero .ind26-inner { align-items: center; padding: 84px 15px calc(84px - 5vh); } /* top space keeps the card clear of the menu */
     #ind26-hero .ind26-card { padding: 10px 0; }
     #ind26-hero .ind26-textbox { padding: 22px 18px; }
     body:not(#_) #ind26-hero .ind26-title { font-size: 30px !important; margin-bottom: 14px !important; }

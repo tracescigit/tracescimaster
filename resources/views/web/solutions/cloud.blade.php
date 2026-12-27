@@ -592,6 +592,12 @@
         pointer-events: none;
     }
 
+    /* BANNER IMAGES: the two file names are set in the HTML below (--bg = computers and tablets, --bg-phone = phones) */
+    #ind26-hero .ind26-bg { background-image: var(--bg); }
+    @media (max-width: 767px) {
+        #ind26-hero .ind26-bg { background-image: var(--bg-phone); }
+    }
+
     /* BLACK FILM over the image: .1 = 10% (raise to darken) */
     #ind26-hero .ind26-veil {
         position: absolute;
@@ -862,6 +868,7 @@
         --small: 13px;
         --section-space: 110px; /* SECTION SPACING: top and bottom space of every section */
         --radius: 8px;          /* CORNERS: cards, images and buttons */
+        --side-space: 15px;
     }
     /* icons are left alone */
     body:not(#_) .cl *:not(i) {
@@ -1000,9 +1007,10 @@
     }
     @media (max-width: 767px) {
         .cl { --h1: 30px; --h3: 18px; }
+        .cl { --side-space: 24px; } /* SIDE SPACE ON PHONES: left and right, for the banner card and every section */
 
-        /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
-        .cl #ind26-hero .ind26-inner { align-items: flex-end; padding: 84px 12px 14px; }
+        /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
+        .cl #ind26-hero .ind26-inner { align-items: center; padding: 84px var(--side-space) calc(84px - 5vh); } /* top space keeps the card clear of the menu */
         .cl #ind26-hero .ind26-textbox { padding: 20px 16px; }
         body:not(#_) .cl #ind26-hero .ind26-eyebrow { margin-bottom: 12px !important; }
         body:not(#_) .cl #ind26-hero h1 { margin-bottom: 14px !important; }
@@ -1076,6 +1084,106 @@
     @media (max-width: 991px) {
         .cl .software-screen-section .align-items-center > [class*="col-"] { margin-bottom: 0; }
         .cl .software-screen-section .align-items-center > [class*="col-"] + [class*="col-"] { margin-top: 25px; }
+    }
+
+    /* PHONES AND TABLETS: same style as the Industries page */
+    @media (max-width: 991px) {
+        /* the same left and right margin for every section below the banner */
+        body:not(#_) .cl .product_demo {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        body:not(#_) .cl .container {
+            padding-left: var(--side-space) !important;
+            padding-right: var(--side-space) !important;
+        }
+
+        body:not(#_) .cl .container > .row {
+            margin-left: -15px !important;
+            margin-right: -15px !important;
+        }
+
+        body:not(#_) .cl .container > .row > [class*="col-"] {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        body:not(#_) .cl .main-title {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* picture first, then the heading and text (Analytics Dashboard, Anti-Counterfeit Intelligence) */
+        .cl .software-screen-section .align-items-center {
+            display: flex;
+            flex-direction: column;
+        }
+
+        body:not(#_) .cl .software-screen-section .align-items-center > .img-first {
+            order: -1;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+    }
+
+    /* phones: pricing cards fill the width, one below the other */
+    @media (max-width: 767px) {
+        body:not(#_) .cl .pricing-row > .pricing-col { width: 100%; }
+    }
+
+    /* "PLATFORM FEATURES" ON PHONES: icon and heading on one line, text below (same as Complete Solutions on the home page) */
+    @media (max-width: 767px) {
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content {
+            display: grid !important;
+            grid-template-columns: 32px minmax(0, 1fr);
+            column-gap: 12px; /* SPACE BETWEEN ICON AND HEADING */
+            row-gap: 10px; /* SPACE BETWEEN HEADING AND TEXT */
+            align-items: center;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 0 32px !important; /* SPACE BETWEEN THE SIX ITEMS */
+            padding: 0 !important;
+            border: 0 !important;
+            text-align: left !important;
+        }
+
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content::before,
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content::after,
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content > a { display: none !important; } /* the links are empty */
+
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content > :is(span, h3, p) {
+            position: static !important;
+            float: none !important;
+            transform: none !important;
+            width: auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: left !important;
+        }
+
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content > span { grid-area: 1 / 1; display: block !important; line-height: 1 !important; }
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content > h3 { grid-area: 1 / 2; }
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content > p { grid-area: 2 / 1 / auto / -1; }
+
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-single-content > span i {
+            position: static !important;
+            display: block !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 30px !important; /* ICON SIZE */
+            line-height: 1 !important;
+        }
+
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-content .row > div { margin-bottom: 0 !important; }
+        body:not(#_):not(#__):not(#___) .cl .solution-area .solution-content .row > div:last-child .solution-single-content { margin-bottom: 0 !important; }
     }
 
     /* PRODUCT SERIALIZATION + ANTI-COUNTERFEIT INTELLIGENCE IMAGES:
@@ -1210,7 +1318,7 @@
 
 {{-- HERO (same style as the Industries page banner) --}}
 <section class="ind26-hero" id="ind26-hero">
-    <div class="ind26-bg" style="background-image:url('{{ asset('dist/images/cloud_dashboard3.webp') }}');"></div>
+    <div class="ind26-bg" style="--bg:url('{{ asset('dist/images/cloud_dashboard3.webp') }}'); --bg-phone:url('{{ asset('dist/images/cloud_banner_small.webp') }}');"></div>
     <div class="ind26-veil"></div>
 
     <div class="ind26-inner">
@@ -1394,7 +1502,7 @@
                     </p>
                 </div>
             </div>
-            <div class="col-md-6 wow fadeInRight">
+            <div class="col-md-6 wow fadeInRight img-first">
                 <img src="{{ asset('dist/images/analytics.webp') }}" alt="Tracesci Dashboard Screenshot" class="zoomable" style="width:100%; height:80%; border-radius:8px; box-shadow: 0 10px 40px rgba(122,13,125,0.15);">
             </div>
         </div>
@@ -1634,7 +1742,7 @@
                     </p>
                 </div>
             </div>
-            <div class="col-md-6 wow fadeInRight">
+            <div class="col-md-6 wow fadeInRight img-first">
                 {{-- same size as the Interactive Analytics Dashboard image --}}
                 <div class="same-size">
                     <img class="same-size-guide" src="{{ asset('dist/images/analytics.webp') }}" alt="" aria-hidden="true">

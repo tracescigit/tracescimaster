@@ -107,6 +107,11 @@
         background: center / cover no-repeat;
         pointer-events: none;
     }
+    /* BANNER IMAGES: the two file names are set in the HTML below (--bg = computers and tablets, --bg-phone = phones) */
+    #ent .hero-bg { background-image: var(--bg); }
+    @media (max-width: 767px) {
+        #ent .hero-bg { background-image: var(--bg-phone); }
+    }
     #ent .hero-veil {
         position: absolute;
         inset: 0;
@@ -371,14 +376,16 @@
     @media (max-width: 991px) {
         #ent { --h1: 36px; }
         #ent .split { grid-template-columns: 1fr; gap: 30px; }
-        #ent #pricing .split > div:last-child { order: -1; } /* ENTERPRISE PRICING: image first, then the text */
+        #ent :is(#analytics, #pricing) .split > div:last-child { order: -1; } /* ANALYTICS DASHBOARD and ENTERPRISE PRICING: image first, then the text */
         #ent .cards, #ent .tiles { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 767px) {
         #ent { --h1: 30px; --h3: 18px; }
+        #ent { --side-space: 24px; } /* SIDE SPACE ON PHONES: left and right, for the banner card and every section */
+        body:not(#_) #ent .container { padding-left: var(--side-space) !important; padding-right: var(--side-space) !important; }
         #ent .cards, #ent .tiles { grid-template-columns: 1fr; }
-        /* PHONE POSITION: flex-end = near the bottom, so more of the picture shows; center = same as desktop */
-        #ent .hero { align-items: flex-end; padding: 84px 12px 14px; }
+        /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
+        #ent .hero { align-items: center; padding: 84px var(--side-space) calc(84px - 5vh); } /* top space keeps the card clear of the menu */
         #ent .hero-card { padding: 10px 0; }
         #ent .hero-box { padding: 20px 16px; }
         body:not(#_) #ent .hero .hero-eyebrow { margin-bottom: 12px !important; }
@@ -386,6 +393,8 @@
         body:not(#_) #ent .hero .hero-text { font-size: 16px !important; }
         #ent .hero-btns { flex-direction: column; gap: 10px; margin-top: 20px; }
         body:not(#_) #ent .hero .hero-btn { padding: 0 16px; }
+        #ent .sub-list { padding-left: 18px; } /* bullets start level with the text above them */
+        body:not(#_) #ent .split .btn-ts { display: flex; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; } /* purple button in the centre */
     }
     @media (max-width: 480px) {
         #ent { --h1: 26px; --text: 14px; }
@@ -399,7 +408,7 @@
 
     {{-- HERO --}}
     <section class="hero">
-        <div class="hero-bg" style="background-image:url('{{ asset('dist/images/enterprise_banner5.webp') }}');"></div>
+        <div class="hero-bg" style="--bg:url('{{ asset('dist/images/enterprise_banner5.webp') }}'); --bg-phone:url('{{ asset('dist/images/enterprise_banner_mobile.webp') }}');"></div>
         <div class="hero-veil"></div>
         <div class="hero-card">
             <div class="hero-box hero-in" style="animation-delay:.2s">
