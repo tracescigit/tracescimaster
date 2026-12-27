@@ -17,7 +17,7 @@
     /* banner picture on phones */
     @media (max-width: 767px) {
         .aboout-1-head-area {
-            background-image: url('/dist/images/contact_us_mobile.png');
+            background-image: url('/dist/images/contactus_mobile.webp');
         }
     }
 

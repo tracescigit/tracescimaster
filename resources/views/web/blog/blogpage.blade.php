@@ -288,7 +288,7 @@
 
   @media (max-width: 767px) {
     /* PHONE BANNER IMAGE: change the file name here (computers and tablets keep the theme's picture) */
-    #ind26-hero .ind26-bg { background-image: url('{{ asset('dist/images/blog_banner_mobile.webp') }}') !important; }
+    #ind26-hero .ind26-bg { background-image: url('{{ asset('dist/images/blog_mobile.webp') }}') !important; }
 
     /* PHONE POSITION: center = middle of the screen; flex-end = near the bottom */
     #ind26-hero .ind26-inner { align-items: center; padding: 84px 15px calc(84px - 5vh); } /* top space keeps the card clear of the menu */

@@ -1330,6 +1330,30 @@ padding: 0 24px;
 <!-- BANNER (video hero) -->
 @include('web.partials.home.banner')
 <script>
+  // PHONES: use a separate banner video (tablets and computers keep the video set in banner.blade.php)
+  (function() {
+    var PHONE_VIDEO = "{{ asset('dist/images/banner_mobile3.mp4') }}"; // PHONE VIDEO: change the file name here
+    var v = document.querySelector('#bn26-banner .bn26-video');
+    if (!v || !window.matchMedia('(max-width: 767px)').matches) return;
+
+    function start() {
+      var p = v.play();
+      if (p && p.catch) p.catch(function() {});
+    }
+
+    // if the phone video cannot be loaded, go back to the normal banner video
+    v.addEventListener('error', function() {
+      v.removeAttribute('src');
+      v.load();
+      start();
+    }, { once: true });
+
+    v.src = PHONE_VIDEO;
+    v.load();
+    start();
+  })();
+</script>
+<script>
   // PHONES: show the small "At a glance" card only after the banner card has scrolled away (the hiding itself is in the CSS above)
   (function() {
     var card = document.querySelector('#bn26-banner .bn26-contact');
