@@ -163,7 +163,7 @@
     text-align: center;
   }
 
-  body:not(#_) .ft26 .ft26-copy a { font-weight: 700; color: #14130f; text-decoration: none; }
+  body:not(#_) .ft26 .ft26-copy a { font-weight: 700; color: #7a0d7d; text-decoration: none; }
 
   /* tablets */
   @media (max-width: 991px) {
@@ -234,7 +234,7 @@
       </ul>
     </div>
 
-    <p class="ft26-copy">© {{$year}}. All rights reserved by <a href="{{route('home')}}">tracesci.</a></p>
+    <p class="ft26-copy">© {{$year}}. All rights reserved by <a href="{{route('home')}}">tracesci.in</a></p>
 
   </div>
 </div>

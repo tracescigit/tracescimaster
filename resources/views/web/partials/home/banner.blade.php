@@ -539,36 +539,10 @@ $promoCards = [
     100% { box-shadow: 0 0 0 9px rgba(31, 174, 98, 0); }
   }
 
+  /* phones: the "At a glance" card is hidden */
   @media (max-width: 767px) {
     #bn26-banner .bn26-contact {
-      top: 80px;
-      right: 12px;
-      left: auto;
-      width: 200px;
-      padding: 12px 14px 14px;
-    }
-
-    #bn26-banner .bn26-contact p {
-      font-size: 12px;
-      line-height: 18px;
-      margin-bottom: 10px;
-    }
-
-    #bn26-banner .bn26-promo-present small {
-      font-size: 8.5px;
-      padding: 2px 8px 2px 6px;
-    }
-
-    #bn26-banner .bn26-promo-present .vdp-full {
       display: none;
-    }
-
-    #bn26-banner .bn26-promo-present .vdp-short {
-      display: inline;
-    }
-
-    #bn26-banner .bn26-promo-present strong {
-      font-size: 22px;
     }
   }
 
@@ -620,10 +594,10 @@ $promoCards = [
       min-height: 100svh;
     }
 
-    /* PHONE POSITION: the card sits near the bottom, below the "At a glance" card */
+    /* PHONE POSITION: the card sits near the bottom */
     #bn26-banner .bn26-inner {
       align-items: flex-end;
-      padding: 302px 12px 12px;
+      padding: 110px 12px 12px; /* top space keeps the card clear of the menu */
     }
 
     #bn26-banner .bn26-card {
@@ -674,17 +648,6 @@ $promoCards = [
   }
 
   /* ---------- Keeps the main card clear of the "At a glance" card on the right ---------- */
-  /* short phones: the small card drops its sentence, so both cards fit */
-  @media (max-width: 767px) and (max-height: 760px) {
-    #bn26-banner .bn26-contact p {
-      display: none;
-    }
-
-    #bn26-banner .bn26-inner {
-      padding-top: 236px;
-    }
-  }
-
   /* laptops: a narrower card, still centred */
   @media (min-width: 1200px) and (max-width: 1679px) {
     #bn26-banner .bn26-card {

@@ -10,7 +10,7 @@
         <!-- BEGIN: Login Info -->
         <div class="hidden xl:flex flex-col min-h-screen">
             <a href="{{ url('/') }}" class="-intro-x flex items-center pt-5">
-                <img width="20%"  alt="Tracesci" src="{{asset('dist/images/tracesci logo_white.png')}}" class=""></a>
+                <img width="30%"  alt="Tracesci" src="{{asset('dist/images/tracesci_New_Logo_2026_Dec.jpg')}}" class=""></a>
             </a>
             <div class="my-auto">
                 <img alt="Midone Tailwind HTML Admin Template" class="-intro-x w-1/2 -mt-16" src="{{ asset('dist/images/illustration.png') }}">
@@ -78,7 +78,7 @@
                 </div>
 
                 <div class="intro-x mt-3 xl:mt-4 text-center xl:text-left px-2">
-                    <button id="btn-signup" class="btn btn-primary py-3 px-4 w-full xl:w-32 xl:mr-3 align-top">Next</button>
+                    <button style="background-color: #000000;;" id="btn-signup" class="btn btn-primary py-3 px-4 w-full xl:w-32 xl:mr-3 align-top">Next</button>
                 </div>
 
             </div>

@@ -262,7 +262,7 @@
         <!-- LOGO -->
         <a href="{{ url('/') }}" class="menuzord-brand">
           @if (request()->route()->uri!='p/{code}')
-          <img src="{{ asset('dist/images/tracesci_new_logo.png') }}" alt="Tracesci" style="height:45px; width:auto; display:block;">
+          <img src="{{ asset('dist/images/tracesci_New_Logo_2026_Dec.png') }}" alt="Tracesci" style="height:65px; width:auto; display:block;">
         </a>
         @else
         <a href="#" class="menuzord-brand" style="display: none;">

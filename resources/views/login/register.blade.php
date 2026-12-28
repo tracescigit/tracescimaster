@@ -101,7 +101,7 @@
                         </form>
                     </div>
                     <div class="intro-x mt-3 xl:mt-4 text-center xl:text-left px-2">
-                        <button id="btn-signup" class="tab active w-full xl:w-32">
+                        <button style="background-color: #000000;" id="btn-signup" class="tab active w-full xl:w-32">
                             NEXT
                         </button>
                     </div>
